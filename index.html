@@ -255,6 +255,7 @@ main{max-width:560px;margin:0 auto;padding:18px 16px 40px}
 .cl b{margin-right:6px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
+<script>if('serviceWorker' in navigator&&location.protocol==='https:'){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script>
 </head>
 <body>
 <header class="lid">
@@ -285,6 +286,7 @@ main{max-width:560px;margin:0 auto;padding:18px 16px 40px}
   <div class="msg" id="msg" aria-live="polite"></div>
   <div id="stage"></div>
 </main>
+<script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js" onload="window.__sbReady&&window.__sbReady()"></script>
 <script>
 {
 const $=s=>document.querySelector(s), stage=$('#stage');
@@ -1392,9 +1394,9 @@ const CODY_SCEN=[
  {role:'tech',q:'A co-worker tells you they saw someone pocket a vial of a controlled drug.',a:'Report it to the Owner, Manager or DEA Registrant — reports are confidential and protected',w:['Keep quiet to avoid drama','Confront the person in front of everyone','Wait to see if it happens again']}
 ];
 /* Emergency-call triage from the Small Animal and Equine Emergency Flowcharts */
-const CALL_SA=['Emergency — come in now','Sick visit — today or tomorrow','Routine — next available visit'];
-const CALL_EQ=['Emergency — page the on-call doctor now','Book the next available visit'];
-const CALL_CAT=['Emergency — page the on-call doctor now','Call the doctor today','Book the next available visit'];
+const CALL_SA=['Emergency — come in now','Could be an emergency — ask more questions','Sick visit — today or tomorrow','Routine — next available visit'];
+const CALL_EQ=['Emergency — page the on-call doctor now','Could be an emergency — ask more questions','Call the doctor today','Book in the next 1–2 days','Book the next available visit'];
+const CALL_CAT=['Emergency — page the on-call doctor now','Could be an emergency — ask more questions','Call the doctor today','Book in the next 1–2 days','Book the next available visit'];
 const CALLS=[
  ['sa','Her 12-year-old cat isn’t responding to her at all.',0,'Sudden onset + not responding to the owner = emergency.'],
  ['sa','Her male cat has been in and out of the litter box all day, crying, and nothing comes out.',0,'Straining but can’t urinate is life-threatening.'],
@@ -1404,56 +1406,57 @@ const CALLS=[
  ['sa','His cat is breathing with her mouth open.',0,'Open-mouth breathing in a cat is an emergency.'],
  ['sa','Her dog’s face swelled up suddenly and he’s breathing hard.',0,'Facial swelling with trouble breathing — come in now.'],
  ['sa','Her unspayed dog has discharge from her vulva and is drinking a lot.',0,'Possible pyometra — come in now.'],
- ['sa','His dog was hit by a car but is walking now.',0,'Any trauma — come in immediately, don’t wait.'],
+ ['sa','His dog was hit by a car but is walking now.',1,'Ask more: Is he breathing hard? Are his gums pale? Is he bleeding, limping or crying in pain? Any yes = come in now. Injuries inside can show up hours later, so offer a same-day check.'],
+ ['sa','His dog was just bitten on the face by a rattlesnake.',0,'Rattlesnake bites are emergencies — come in now. We use antivenin in every case, so let them know to expect about $1,000.'],
  ['sa','Her dog hasn’t urinated in over 24 hours.',0,'Ongoing problem + no urine in 24 hours = emergency.'],
- ['sa','His dog was in a fight and has a bleeding cut on his leg.',0,'Bite wounds and cuts can need repair and get infected — come in now.'],
- ['sa','Her dog has been coughing for three days but is eating and acting normal.',1,'A sick visit — and tell them we’ll isolate on arrival.'],
- ['sa','His cat has green discharge from the eyes and nose but is still eating.',1,'An upper respiratory infection won’t clear on its own — book a sick visit; we’ll isolate on arrival.'],
- ['sa','Her dog vomited twice yesterday but is eating, drinking and playing today.',1,'Eating, drinking and responding, not worse in 24 hours, no new sudden signs — a sick visit, not an emergency.'],
- ['sa','His dog has been scratching his ears for a week and is otherwise normal.',2,'No emergency signs — book the next available visit.'],
- ['sa','Her cat is due for vaccines next month.',2,'Wellness — book the next available visit.'],
+ ['sa','His dog was in a fight and has a bleeding cut on his leg.',1,'Ask more: Is it still bleeding after 5 minutes of pressure? Is it deep or gaping? Any bites on the chest, belly or neck? Any yes = come in now. Otherwise book a same-day visit — bites get infected.'],
+ ['sa','Her dog has been coughing for three days but is eating and acting normal.',2,'A sick visit — and tell them we’ll isolate on arrival.'],
+ ['sa','His cat has green discharge from the eyes and nose but is still eating.',2,'An upper respiratory infection won’t clear on its own — book a sick visit; we’ll isolate on arrival.'],
+ ['sa','Her dog vomited twice yesterday but is eating, drinking and playing today.',2,'Eating, drinking and responding, not worse in 24 hours, no new sudden signs — a sick visit, not an emergency.'],
+ ['sa','His dog has been scratching his ears for a week and is otherwise normal.',3,'No emergency signs — book the next available visit.'],
+ ['sa','Her cat is due for vaccines next month.',3,'Wellness — book the next available visit.'],
  ['eq','Her gelding has been pawing and rolling for 45 minutes and walking isn’t helping.',0,'Colic that lasts over 15–30 minutes or doesn’t improve with walking = emergency.'],
  ['eq','There’s feed and saliva coming out of his mare’s nose and she keeps stretching her neck.',0,'That’s choke — page the doctor. Tell them to pull feed and water.'],
- ['eq','His horse has a cut right over the front of the fetlock joint.',0,'A wound near a joint or tendon sheath is always an emergency.'],
- ['eq','Her horse won’t put any weight on his left hind.',0,'Won’t bear weight = emergency.'],
- ['eq','His horse is squinting and tearing from one eye.',0,'Eye problems are emergencies in horses.'],
+ ['eq','His horse has a cut right over the front of the fetlock joint.',1,'Ask more: Is it deep or gaping? Is clear or yellow fluid leaking? Is he lame on that leg? Any yes = page the doctor now — a wound into a joint is an emergency.'],
+ ['eq','Her horse won’t put any weight on his left hind.',1,'Ask more: Did it start suddenly? Any wound, swelling or heat? Is the leg at an odd angle, or is he sweating and in pain? Odd angle, a wound or severe pain = page now. Otherwise call the doctor — it may be a hoof abscess.'],
+ ['eq','His horse is squinting and tearing from one eye.',2,'Call the doctor today and try to get him in the same day — a drop-off is fine. Horse eyes can get worse fast; keep him out of bright sun and wind, and don’t put anything in the eye.'],
  ['eq','Her mare has been in hard labor for 30 minutes with no progress.',0,'Over 20 minutes of hard labor without progress = emergency.'],
  ['eq','He says a red sac is showing before the foal.',0,'“Red bag” delivery — page the doctor now.'],
- ['eq','His horse’s temperature is 103.5 °F.',0,'Over 102.5 °F = emergency.'],
+ ['eq','His horse’s temperature is 103.5 °F.',2,'A fever — call the doctor today and ask more questions (is he eating, how is he acting, any cough?). Get him in soon; it’s not necessarily an emergency. Keep him away from other horses.'],
  ['eq','Her horse’s resting heart rate is 64.',0,'Heart rate over 50 at rest = emergency.'],
- ['eq','His horse is stumbling and has a head tilt.',0,'Neuro signs = emergency.'],
- ['eq','Three horses in her barn are coughing and running fevers.',0,'Several horses sick at once could be an outbreak or toxin — emergency.'],
+ ['eq','His horse is stumbling and has a head tilt.',2,'Neuro signs — call the doctor today and ask more questions (how long, is it getting worse, can he eat and drink?). Keep people safe around a wobbly horse and keep him in a small, safe space.'],
+ ['eq','Three horses in her barn are coughing and running fevers.',3,'Book in the next 1–2 days, and we isolate them on arrival. Keep the sick horses away from the others and don’t share buckets or tack until they’re seen.'],
  ['eq','His horse is down and won’t get up.',0,'A down horse that can’t or won’t rise = emergency.'],
- ['eq','Her horse has a small skin-deep scrape on the cannon, not bleeding, and he’s sound.',1,'No YES on the chart — book the next available visit and call back if anything changes.'],
- ['eq','His horse needs spring shots and a Coggins.',1,'Routine — book the next available visit.'],
+ ['eq','Her horse has a small skin-deep scrape on the cannon, not bleeding, and he’s sound.',4,'No YES on the chart — book the next available visit and call back if anything changes.'],
+ ['eq','His horse needs spring shots and a Coggins.',4,'Routine — book the next available visit.'],
  ['cat','A heifer has been pushing hard for over an hour and nothing is coming.',0,'Hard labor with no progress — about 1 hour for a heifer, 30 minutes for a cow that’s calved before — page the doctor.'],
  ['cat','He can see the calf’s head but only one front foot.',0,'A leg back is an abnormal presentation — page the doctor.'],
- ['cat','A cow due next month has a pink ball of tissue showing under her tail when she lies down.',1,'Prolapse before calving — call the doctor today. Keep her in a small, clean pen away from the other cattle.'],
- ['cat','A heavy cow that hasn’t calved has a prolapse, and now she’s straining hard and the tissue looks torn and dirty.',0,'A pre-calving prolapse with hard straining or torn, dirty tissue becomes an emergency — page now.'],
+ ['cat','A cow due next month has a pink ball of tissue showing under her tail when she lies down.',2,'Prolapse before calving — call the doctor today. Keep her in a small, clean pen away from the other cattle.'],
+ ['cat','A heavy cow that hasn’t calved has a prolapse, and now she’s straining hard and the tissue looks torn and dirty.',2,'Call the doctor today. Keep her in a small, clean pen and the tissue clean and wet, like with a clean wet sheet.'],
  ['cat','A cow just calved and a big red mass is hanging out behind her.',0,'Could be a uterine prolapse — page now. Keep her quiet and the tissue clean and wet.'],
  ['cat','A steer’s left side is swollen up high like a drum and he’s struggling to breathe.',0,'That’s bloat — page the doctor now.'],
  ['cat','A cow that calved yesterday is down and can’t get up.',0,'A down cow after calving could be milk fever — emergency.'],
  ['cat','Her calf has watery diarrhea and is too weak to stand or nurse.',0,'A weak, down calf with scours can die of dehydration fast — emergency.'],
  ['cat','On spring grass, one cow is twitchy and staggering and another is down and paddling.',0,'Could be grass tetany — emergency.'],
- ['cat','He found two cows dead in the pasture this morning.',0,'Sudden death in a herd = emergency. Move the rest away until the doctor sees it.'],
- ['cat','A cow is drooling, bellowing and pressing her head into the fence.',0,'Neuro signs = emergency, and rabies is possible — tell them to keep people and dogs away from her.'],
- ['cat','A bull went through a wire fence and has a deep, bleeding cut on his leg.',0,'A deep, bleeding wound = page the doctor.'],
- ['cat','A cow has one cloudy, squinting eye but is eating and acting normal.',2,'Pinkeye — book a visit soon. Fly control and shade help.'],
- ['cat','A steer is limping and swollen between the toes but still eating.',2,'Likely foot rot — book the next available visit.'],
- ['cat','She wants her cows preg-checked this fall.',2,'Routine — book the next available visit.'],
- ['cat','He wants his calves vaccinated before turnout.',2,'Routine — book the next available visit.']
+ ['cat','He found two cows dead in the pasture this morning.',1,'Sudden death in a herd is a possible emergency — ask more questions (are others sick, any new feed, water or pasture?). Move the rest away until the doctor sees it.'],
+ ['cat','A cow is drooling, bellowing and pressing her head into the fence.',0,'Neuro signs = emergency, and rabies is possible — keep people and dogs away from her. If they bring her in, she stays in the trailer.'],
+ ['cat','A bull went through a wire fence and has a deep, bleeding cut on his leg.',2,'Call the doctor today and ask more questions (how deep, still bleeding, can he walk on it?). Keep him penned and quiet until he’s seen.'],
+ ['cat','A cow has one cloudy, squinting eye but is eating and acting normal.',3,'Pinkeye — book in the next 1–2 days; it spreads. Fly control and shade help.'],
+ ['cat','A steer is limping and swollen between the toes but still eating.',3,'Likely foot rot — book in the next 1–2 days.'],
+ ['cat','She wants her cows preg-checked this fall.',4,'Routine — book the next available visit.'],
+ ['cat','He wants his calves vaccinated before turnout.',4,'Routine — book the next available visit.']
 ].map(([s,q,a,why])=>({s,q,a,why}));
 function gCalls(only){return r=>{
   if(SMALL())only='sa';
   if(only!=='sa'&&only!=='eq'&&r()<.08){const x=pick(r,[
     {q:'A rancher calls about a calving problem. Before you hang up, what do you get?',a:'Name, 2 phone numbers, where the cattle are, whether they have a chute or can haul in, and what they see',w:['Just the ranch name','The cow’s ear tag number only','Nothing — just page the doctor']},
     {q:'While waiting for the vet, what should a prolapse caller do?',a:'Keep the cow quiet and the tissue clean and wet, like with a clean wet sheet',w:['Push it back in right away','Walk her up to the barn','Let her up and moving around the pen']},
-    {q:'A caller has a bloated steer. What do you do?',a:'Page the doctor now and tell them not to feed him anything more',w:['Book him for next week','Tell them to give him water and hay','Tell them to wait and see if it goes down']}]);
+    {q:'A caller has a bloated steer. What do you do?',a:'Page the doctor now, tell them not to feed him anything more, and bring him in the same day if they can',w:['Book him for next week','Tell them to give him water and hay','Tell them to wait and see if it goes down']}]);
     return{cat:'Cattle emergency calls',q:x.q,a:x.a,ch:shuffle(r,[x.a,...x.w]),why:''}}
   if(only!=='sa'&&only!=='cat'&&r()<.12){const x=pick(r,[
     {q:'An equine emergency call is coming in. Before you hang up, what do you get?',a:'Owner name, 2 phone numbers, where the horse is, whether they can haul in, and what they see',w:['Just the owner’s name','The horse’s registered name and breeding','Their payment method']},
     {q:'A colic caller asks if they should give Banamine while they wait.',a:'Not unless the doctor says to — it can hide signs the vet needs to see',w:['Yes, a full dose right away','Yes, and some Bute too','Any pain medicine is fine']},
-    {q:'While waiting for the vet, what should a choke caller do with feed and water?',a:'Take away all feed and water',w:['Offer a soaked mash','Let the horse drink to wash it down','Feed hay to keep the horse calm']}]);
+    {q:'A caller’s horse is choking. What do you tell them?',a:'Take away all feed and water and bring the horse in — and ask what it was eating and when the signs started',w:['Offer a soaked mash','Let the horse drink to wash it down','Feed hay to keep the horse calm']}]);
     return{cat:'Equine emergency calls',q:x.q,a:x.a,ch:shuffle(r,[x.a,...x.w]),why:''}}
   const grp=only||(x=>x<.4?'sa':x<.7?'eq':'cat')(r()),pool=CALLS.filter(c=>c.s===grp),c=pick(r,pool),opts=c.s==='sa'?CALL_SA:c.s==='cat'?CALL_CAT:CALL_EQ;
   return{cat:c.s==='sa'?'Small animal emergency calls':c.s==='eq'?'Equine emergency calls':'Cattle emergency calls',q:'A caller says: <b>'+soEsc(c.q)+'</b>',a:opts[c.a],ch:opts.slice(),why:c.why}}}
@@ -1692,6 +1695,7 @@ function trDraw(){
   h+=mcHTML(TR.q,TR.res,TR.pick,'tr');
   if(TR.res)h+='<div class="row"><button class="btn solid" data-a="trnext">Next question</button></div>';
   h+=`<div class="mscore">${TR.right} of ${TR.total} right${TR.total?'':' · '+(trKind==='calls'?'small animal, horse & cattle calls':trKind==='vitals'?'Merck & Extension resting values':'dogs, cats, horses and cattle')}</div>`;
+  h+='<p class="fine" style="text-align:center">For training only — on a real call, always follow the doctor on duty.</p>';
   stage.innerHTML=h;
 }
 function triageAct(d){
@@ -1726,15 +1730,16 @@ const PATHS=[
 function gBank(cat,items){return r=>{const x=pick(r,items);return{cat,q:x.q,a:x.a,ch:shuffle(r,[x.a,...x.w]),why:x.why||''}}}
 const VQ=(q,a,w,why)=>({q,a,w,why});
 const VAX_DOG=[
- VQ('An 8-week-old puppy comes in for its first shots. What does it get?','DHPP + CPV — no lepto yet',['DHLP + CPV and a 1-year rabies','Rabies only','DAP 3-year and lepto'],'Puppies start at 6–8 weeks with DHPP + CPV. Lepto waits until 10 weeks.'),
- VQ('A 12-week-old puppy is back for its booster. What does it get?','DHLP + CPV — lepto starts at 10 weeks',['DHPP + CPV only','DAP 3-year','A 3-year rabies'],'From 10 weeks on, lepto goes in with the boosters.'),
+ VQ('An 8-week-old puppy comes in for its first shots. What does it get?','DHPP + CPV — no lepto yet',['DHLP + CPV and a 1-year rabies','Rabies only','DAP 3-year and lepto'],'Puppies start at 6–8 weeks with DHPP + CPV. Lepto waits until after 10 weeks.'),
+ VQ('A 12-week-old puppy is back for its booster. What does it get?','DHLP + CPV — lepto starts after 10 weeks',['DHPP + CPV only','DAP 3-year','A 3-year rabies'],'At 10 weeks it’s still DHPP + CPV. After 10 weeks (like at 12 weeks), lepto goes in with the boosters.'),
  VQ('How far apart are the puppy boosters?','Every 3–4 weeks',['Every week','Every 2 months','Once a year'],'Boosters every 3–4 weeks until the series is done.'),
  VQ('How many lepto doses does a puppy need in its series?','2',['1','3','None'],'The puppy series needs 2 lepto doses.'),
  VQ('When does a puppy get its first rabies?','At 16 weeks — always a 1-year rabies',['At 8 weeks','At 16 weeks — a 3-year rabies','At 1 year old'],'First rabies is always a 1-year, given at 16 weeks.'),
  VQ('When is the puppy series done?','At 16 weeks, or when the 2nd lepto is done',['After the first visit','At 6 months','At 1 year'],'The series ends at 16 weeks or once the 2nd lepto is in.'),
  VQ('A 1-year-old dog with no vaccine history comes in. What does it get on the first visit?','DHLP + CPV and a 1-year rabies',['DAP 3-year and a 3-year rabies','DHPP + CPV only','Just a rabies'],'Over 16 weeks with no vaccine history: DHLP + CPV and a 1-year rabies.'),
  VQ('A 1-year-old dog with no vaccine history got DHLP + CPV and a 1-year rabies on its first visit. What comes next?','A DHLP + CPV booster 3–4 weeks later',['Nothing until next year','A booster in 6 months','Another rabies in 1 month'],'Adults with no vaccine history get one booster, 3–4 weeks later.'),
- VQ('A Chihuahua (or an owner who declines lepto) — what changes?','They get DHPP + CPV instead of DHLP + CPV',['They skip parvo','They skip rabies','Nothing changes'],'Toy breeds or owners who decline lepto get DHPP + CPV.'),
+ VQ('A Chihuahua (or an owner who declines lepto) — what changes?','They may get DHPP + CPV instead — the DVM decides based on breed and situation',['They skip parvo','They skip rabies','Nothing changes'],'Some toy breeds, or owners who decline lepto, get DHPP + CPV instead of DHLP + CPV. It depends on the breed and situation, after a discussion with the DVM.'),
+  VQ('A puppy is in for its 10-week shots. Does it get lepto today?','Not yet — still DHPP + CPV. Lepto starts after 10 weeks, like at 12 weeks',['Yes, lepto starts at exactly 10 weeks','Lepto was given at 6 weeks','Lepto waits until 1 year'],'Lepto starts after 10 weeks.'),
  VQ('A dog finished its puppy series last year. What’s due this year?','DAP 3-year, lepto 1-year and a 3-year rabies',['DHPP + CPV again','Only a rabies','Nothing until 3 years'],'The year after the series: DAP 3-year, lepto and a 3-year rabies.'),
  VQ('An adult dog is past its puppy series and its 1-year boosters. How often is each vaccine due?','DAP every 3 years, lepto every year, rabies every 3 years',['Everything every year','Everything every 3 years','Lepto every 3 years, DAP every year'],'Lepto is the yearly one.'),
  VQ('Which dog vaccine is OPTIONAL (lifestyle)?','Bordetella',['Distemper/parvo','Rabies','Lepto'],'Bordetella, rattlesnake and influenza are optional. The rest are core.'),
@@ -1752,7 +1757,7 @@ const VAX_CAT=[
  VQ('Which cats is the leukemia (FeLV) vaccine mainly for?','Outdoor cats — it’s optional/lifestyle',['Every cat — it’s core','Only indoor cats','Only senior cats'],'FeLV is optional, mainly for outdoor kitties.'),
  VQ('An outdoor kitten is starting FeLV. What’s the plan?','2 doses 3–4 weeks apart, after 10 weeks old, then 1 a year',['1 dose at 6 weeks','3 doses a week apart','1 dose every 3 years'],'FeLV: 2 doses after 10 weeks, 3–4 weeks apart, then yearly.'),
  VQ('Before the first FeLV vaccine, what do we offer?','A FeLV test — if the owner says no, note that they declined',['Nothing','A heartworm test','A fecal test only'],'Testing is optional. Document if they decline.'),
- VQ('An owner says their dog or cat doesn’t need rabies. What do you tell them?','Rabies must be current for us to work on their pet — and it’s Wyoming law',['That’s fine, we’ll skip it','Only dogs need rabies','Rabies is optional for indoor pets'],'Rabies is required to work on the pet.')];
+ VQ('An owner says their dog or cat doesn’t need rabies. What do you tell them?','Rabies must be current for us to work on their pet — it’s Wyoming law, and it keeps our team and clients safe',['That’s fine, we’ll skip it','Only dogs need rabies','Rabies is optional for indoor pets'],'Rabies is required to work on the pet: it’s Wyoming law and protects our team and clients.')];
 const VAX_HORSE=[
  VQ('When do we start a foal’s vaccines if the mare is up to date?','At 6 months',['At birth','At 2 weeks','At 1 year'],'Foals of up-to-date mares start at 6 months.'),
  VQ('What does a foal get when it starts?','EWT/WNV/Rhino/Flu, with or without Potomac/Rabies',['Just a Coggins','Only rabies','Strangles only'],'EWT/WNV/Rhino/Flu, plus or minus Potomac Horse Fever/Rabies.'),
@@ -1773,11 +1778,11 @@ const VAX_HORSE=[
  VQ('What do we recommend before deworming a horse?','A fecal test',['A Coggins','Bloodwork','Nothing'],'A fecal shows whether and what to deworm.')];
 const VAX_ABBR=[['DHLP','Distemper, Hepatitis, Lepto, Parainfluenza'],['CPV','Canine parvovirus'],['DAP 3-year','Distemper, Adenovirus, Parvo — the 3-year dog booster'],['EWT','Eastern & Western equine encephalitis + tetanus'],['WNV','West Nile virus'],['Rhino/Flu','Equine herpesvirus (rhinopneumonitis) and equine influenza'],['PHF','Potomac Horse Fever']].map(([t,d])=>({c:'vax',t,d}));
 function vaxChart(){const T=(h,rows)=>`<h3 class="vxh">${h}</h3><table class="tprt vxt">${rows.map(([a,b])=>`<tr><th>${a}</th><td style="white-space:normal">${b}</td></tr>`).join('')}</table>`;
- return T('Dogs — core',[['Puppy, 6–8 wk','DHPP + CPV (no lepto)'],['Boosters','Every 3–4 weeks. From 10 wk: DHLP + CPV. Needs 2 lepto in the series.'],['16 weeks','1-year rabies. Series done at 16 wk or when the 2nd lepto is in.'],['Adult, no vaccine history','DHLP + CPV + 1-year rabies; DHLP + CPV booster 3–4 wk later'],['Toy breed / no lepto','DHPP + CPV instead'],['Next year','DAP 3-year, lepto 1-year, rabies 3-year'],['Then','DAP every 3 yr · lepto every year · rabies every 3 yr'],['Exams','First visit, then every year']])
+ return T('Dogs — core',[['Puppy, 6–8 wk','DHPP + CPV (no lepto)'],['10 weeks','Still DHPP + CPV (no lepto yet)'],['Boosters after 10 wk (like 12 wk)','Every 3–4 weeks: DHLP + CPV. Needs 2 lepto in the series.'],['16 weeks','1-year rabies. Series done at 16 wk or when the 2nd lepto is in.'],['Adult, no vaccine history','DHLP + CPV + 1-year rabies; DHLP + CPV booster 3–4 wk later'],['Toy breed / no lepto','Sometimes DHPP + CPV instead — depends on breed and situation; DVM decides'],['Next year','DAP 3-year, lepto 1-year, rabies 3-year'],['Then','DAP every 3 yr · lepto every year · rabies every 3 yr'],['Exams','First visit, then every year']])
  +T('Dogs — optional',[['Bordetella','Intranasal, 1 a year'],['Rattlesnake','2 doses 1 month apart, then 1 a year'],['Influenza','Bivalent: 2 doses 1 month apart, then 1 a year']])
  +T('Cats',[['Kitten','3 FVRCP, 3–4 weeks apart'],['Adult, no vaccine history','2 FVRCP, 1 month apart'],['16 weeks','1-year rabies'],['Next year','FVRCP (now 3-year) + 3-year rabies'],['Then','FVRCP and rabies every 3 years'],['FeLV (optional, outdoor)','After 10 wk: 2 doses 3–4 weeks apart, then 1 a year. Offer a FeLV test; note if declined.']])
- +(SMALL()?'':''+T('Horses (recommended)',[['Foal, mare up to date','Start at 6 months: EWT/WNV/Rhino/Flu ± Potomac/Rabies; booster in 1 month'],['Mare not up to date','Tetanus at 4 months, then start at 6 months'],['Adult, no vaccine history','2 doses, 1 month apart'],['Adults — spring','EWT/WNV/Rhino/Flu'],['Adults — late summer','Potomac Horse Fever/Rabies'],['Show, travel or high risk','Separate Rhino/Flu booster in the fall'],['Strangles','Lifestyle — younger horses in training, traveling or showing'],['Pregnant mares','Pneumabort-K at 5, 7 and 9 months; EWT/WNV/Rhino/Flu at 11 months'],['Deworming','Twice a year, fecal first. Panacur (or similar, safe for babies) one season, Equimax the other']]))
- +'<p class="fine">Rabies must be current for us to work on a dog or cat. Cody Veterinary Hospital protocol — ask a doctor about any patient that doesn’t fit.</p>'}
+ +(SMALL()?'':''+T('Horses (recommended)',[['Foal, mare up to date','Start at 6 months: we recommend EWT/WNV/Rhino/Flu ± Potomac/Rabies; booster in 1 month'],['Mare not up to date','Tetanus at 4 months, then start at 6 months'],['Adult, no vaccine history','2 doses, 1 month apart'],['Adults — spring','EWT/WNV/Rhino/Flu'],['Adults — late summer','Potomac Horse Fever/Rabies'],['Show, travel or high risk','Separate Rhino/Flu booster in the fall'],['Strangles','Lifestyle — younger horses in training, traveling or showing'],['Pregnant mares','Pneumabort-K at 5, 7 and 9 months; EWT/WNV/Rhino/Flu at 11 months'],['Deworming','Twice a year; we recommend a fecal first. Panacur (or similar, safe for babies) one season, Equimax the other']]))
+ +'<p class="fine">Rabies must be current for us to work on a dog or cat — Wyoming law, and for the safety of our team and clients. Cody Veterinary Hospital protocol — ask a doctor about any patient that doesn’t fit.</p>'}
 TERMS.push(...VAX_ABBR);
 const FARM_INTAKE=[
  {q:'A horse owner calls for a farm call. What do you need before you hang up?',a:'Name, 2 phone numbers, the address or directions, what’s going on and how many animals',w:['Just the owner’s name','Only the horse’s name and age','Nothing — the doctor will call them back'],why:'The doctor needs to know who, where, what and how many before heading out.'},
@@ -1817,7 +1822,10 @@ const CSR_PHONES=QS([
  ['How should you offer a drop-off?','Offer to have them leave their pet in our care',['“Just drop it off.”','“Leave it in the lobby.”','“We’re too busy, try tomorrow.”'],'Wording matters — “in our care.”'],
  ['A message is urgent. What do you do?','Follow up with the doctor until it’s handled',['Leave it on the desk','Wait for the doctor to find it','Tell the client to call back tomorrow'],'Urgent messages need follow-up.'],
  ['A caller asks what medicine to give their dog. What do you do?','Don’t give veterinary advice without a doctor’s okay — take a message or offer a visit',['Suggest something from home','Tell them to give aspirin','Read them a dose from the internet'],'No medical advice without a doctor.'],
- ['A worried caller is upset. What helps most?','Show empathy and try to solve the problem before taking a message',['Tell them to calm down','Put them on hold right away','Read the price list'],'They’re calling with concerns — give them direction.']]);
+ ['A worried caller is upset. What helps most?','Show empathy and try to solve the problem before taking a message',['Tell them to calm down','Put them on hold right away','Read the price list'],'They’re calling with concerns — give them direction.'],
+  ['A non-client calls with what sounds like an emergency. What do you do?','Check with a doctor whether we can fit them in',['Book them right away like any client','Turn them away without asking','Tell them to come in and wait'],'Our clients come first. For a non-client, a doctor decides whether it’s a true emergency we can fit in.'],
+  ['One of our clients has a daytime emergency and the schedule is full. What can happen?','We may reschedule other appointments to fit them in',['They wait until tomorrow','We send them to another clinic','They take the next opening next week'],'Our clients get priority — we will move appointments to fit in a client’s emergency.'],
+  ['A client’s dog was bitten by a rattlesnake and they ask what it will cost. What do you tell them?','About $1,000 — we use antivenin in every case, and they should come in now',['About $100 for a shot','Nothing — the vaccine covers it','We can’t say until next week'],'Rattlesnake bites are emergencies. We use antivenin in 100% of cases, so it runs about $1,000.']]);
 const CSR_SCHED=QS([
  ['How long do you book a cat neuter?','10 minutes',['30 minutes','1 hour','45 minutes'],'Cat neuter 10 · cat spay 25 · dog neuter 30 · dog spay 45.'],
  ['How long do you book a cat spay?','25 minutes',['10 minutes','45 minutes','2 hours'],'Cat spay is 25 minutes.'],
@@ -1839,7 +1847,9 @@ const CSR_SCHED=QS([
  ['Two doctors want large animal procedures at the same time. What’s the rule?','Don’t book large animal procedures for 2 doctors at the same time',['Book them both','Book them back to back in the same pen','Let the doctors sort it out'],'One large animal procedure at a time.'],
  ['Where do next-day drop-offs go?','In the doctor’s drop-off section, booked the day before',['In the surgery block','In the lobby notes','Nowhere — just let them show up'],'Same-day drop-offs are for sick patients that need to be seen.'],
  ['We’re slammed. Which can we still fit in as a drop-off?','An ear infection, a cat abscess or a UTI',['A TPLO','A new-puppy exam','A dental'],'Ear infections, cat abscesses, UTIs and ADRs not drinking can usually be fit in.'],
- ['An existing client needs a Coggins. What can you do?','Squeeze it in without a drop-off',['Book it 3 weeks out','Send them elsewhere','Make it a drop-off for the day'],'Coggins, health certificates, Bordetella, tetanus and flu can usually be squeezed in.']]);
+ ['An existing client needs a Coggins. What can you do?','Squeeze it in without a drop-off',['Book it 3 weeks out','Send them elsewhere','Make it a drop-off for the day'],'Coggins, health certificates, Bordetella, tetanus and flu can usually be squeezed in.'],
+  ['A breeder wants dewclaws removed and tails docked on a new litter. When do you book it?','When the puppies are 2–3 days old',['At 8 weeks with their first shots','At 6 months with the spay or neuter','Any time — age doesn’t matter'],'Newborn dewclaws and tails get an appointment at about 2–3 days old.'],
+  ['The litter is now 8 weeks old and the owner still wants dewclaws removed. What do we recommend?','Keeping them — surgery later is tough on the patient',['Book it for tomorrow','Remove them during the first vaccines','Wait until they’re 1 year old'],'If the 2–3 day window is missed, we recommend keeping the dewclaws and tails.']]);
 const CSR_REFILL=QS([
  ['When can you refill a medication without asking a doctor?','We’ve seen the patient within the last year, there’s a history of refilling it, and no doctor note says otherwise',['Any time the client asks','Only if the client paid last time','Never — always ask a doctor'],'Don’t bother the doctors for routine refills that meet the rules.'],
  ['A client wants a refill of an NSAID, thyroid med or phenobarbital. What do you check first?','Whether testing is required before the refill — ask if you’re not sure',['Nothing — just refill it','Only the price','The client’s address'],'Some drugs need bloodwork before refills.'],
@@ -1902,15 +1912,15 @@ const CSR_MEDRULES=QS([
  ['You’re not sure a medication can be refilled. What do you do?','Ask — always ask if you’re not sure',['Refill it anyway','Tell the client no','Guess'],'The cheat sheets help, but always ask.']]);
 const EMQ=QS([
  ['Any emergency call — what do you ask first?','Have we seen this animal before?',['What’s your credit card number?','Can you come in next week?','What breed is it?'],'Always start there.'],
- ['A horse stepped on a nail. What do you tell the owner?','Don’t pull it out — then ask when, which foot, and what they’ve given',['Pull it out right away','Walk the horse around','Wrap it and wait a week'],'Leave the nail in for the doctor.'],
+ ['A horse stepped on a nail. What do you tell the owner?','Don’t pull it out — ask when, which foot, and what they’ve given, and get the horse in the same day for X-rays and treatment',['Pull it out right away','Walk the horse around','Wrap it and wait a week'],'Leave the nail in for the doctor. The horse should come in the same day for rads and treatment.'],
  ['A dog was hit by a car. Which questions do you ask?','How far away are you, is it conscious, where is it bleeding, can it walk, how big is it, and when did it happen',['What color is it?','Is it spayed?','When was its last bath?'],'Get what the doctor needs to prepare.'],
- ['A large animal has a bad laceration. What else do you ask?','Has it had a recent tetanus shot?',['Has it been shod?','What does it eat?','Is it registered?'],'Large animal lacerations: ask about tetanus.'],
+ ['A large animal has a bad laceration. What else do you ask?','Has it had a recent tetanus shot?',['Has it been shod?','What does it eat?','Is it registered?'],'Large animal lacerations: ask about tetanus, when it happened and where it is — and ask them to send a photo.'],
  ['A small animal has a bad laceration. What else do you ask?','Is it okay to sedate?',['What’s its favorite toy?','Has it been groomed?','Is it microchipped?'],'Small animal lacerations: can we sedate?'],
  ['A caller’s horse has colic. Which question matters most for bringing it in?','Can you load the horse and bring it here?',['What saddle do you use?','When was the last farrier visit?','Is the horse for sale?'],'We can treat colic more easily in the clinic.'],
- ['A dog may have eaten a poison. What do you tell the owner?','Bring the package — and don’t make it vomit unless a doctor says to',['Make it vomit right away','Wait and see','Give it milk'],'Active ingredients matter; vomiting only on doctor’s orders.'],
+ ['A dog may have eaten a poison. What do you tell the owner?','Ask when and how much, bring the package and come right in — don’t make it vomit unless a doctor says to',['Make it vomit right away','Wait and see','Give it milk'],'Ask when and how much they ingested. Active ingredients matter; vomiting only on doctor’s orders.'],
  ['A dog’s belly looks bloated. What do you ask?','When it started, could it have gotten into trash or bones, is it eating, drinking, passing stool and urine, and is the belly painful',['When it was last groomed','What brand of food','How many toys it has'],'Then page the doctor.'],
- ['A client calls about an eye problem. What do you do?','Ask when it happened, discharge, one eye or both — and try to get them in that day',['Book them next month','Tell them to rinse with soap','Say eyes aren’t urgent'],'Eyes get seen the same day.'],
- ['A mare or cow is having trouble giving birth. What do you ask?','When labor started, how they noticed, and what they’ve given',['What the sire’s name is','When she was bred last year','What color the baby will be'],'Then page the doctor.']]);
+ ['A client calls about an eye problem. What do you do?','Ask when it happened, discharge, one eye or both — and try to get them in that day (a drop-off is fine)',['Book them next month','Tell them to rinse with soap','Say eyes aren’t urgent'],'Eyes get seen the same day.'],
+ ['A mare or cow is having trouble giving birth. What do you ask?','When labor started, how they noticed, and what they’ve given or tried',['What the sire’s name is','When she was bred last year','What color the baby will be'],'Then page the doctor.']]);
 const ASST_DUTIES=QS([
  ['What’s the very first thing you do when you get to work?','Clock in',['Start laundry','Feed the boarders','Check email'],'Clock in first, then greet the team.'],
  ['What are morning jobs for an assistant?','Kennels if scheduled, oxygen on, clean the hospital area, TPR and walk patients',['Run the register','Weigh the controlled drugs','Book surgeries'],'Then prepare rooms and stock supplies.'],
@@ -1935,9 +1945,9 @@ const ASST_DRUGS=QS([
  ['Which of these is an antibiotic?','Convenia',['Trazodone','Cerenia','Galliprant'],'Others: cephalexin, amoxicillin, Clavamox, Baytril, penicillin and more.'],
  ['What is trazodone usually used for?','Calming anxious pets',['Killing fleas','Infections','Thyroid problems'],'Anti-anxiety and calming.'],
  ['What is Cerenia (Emeprev) for?','Nausea and vomiting',['Pain','Itching','Worms'],'Anti-nausea.'],
- ['What is Simparica Trio?','A monthly chew for fleas, ticks, heartworm and some intestinal worms',['A pain reliever','An antibiotic','A sedative'],'Plain Simparica is fleas and ticks.'],
+ ['What is Simparica Trio?','A monthly chew for fleas, ticks, heartworm and some intestinal parasites',['A pain reliever','An antibiotic','A sedative'],'Plain Simparica is fleas and ticks.'],
  ['What is Proin ER for?','Urinary incontinence (leaking urine) in dogs',['Pain','Seizures','Fleas'],'DES is also used for incontinence.'],
- ['What is Galliprant for?','Arthritis pain in dogs',['Infections','Vomiting','Fleas'],'A newer arthritis medication.'],
+ ['What is Galliprant for?','Arthritis pain in dogs',['Infections','Vomiting','Fleas'],'A newer arthritis NSAID that’s not as hard on the patient’s liver.'],
  ['What is Droncit for?','Tapeworms',['Fleas','Ear mites','Heartworm'],'Praziquantel.'],
  ['What should you watch for after a vaccine?','Signs of a reaction, like facial swelling, hives, vomiting or collapse — tell a doctor right away',['Nothing — reactions never happen','Only sneezing','Hair growing back'],'Know the signs of a vaccine reaction.']]);
 const ASST_SURG=QS([
@@ -1960,7 +1970,7 @@ const LABQ=QS([
  ['What do you do with a red top tube?','Wait about 10 minutes for it to clot, then spin and pull the serum off',['Invert and agitate it','Run it right away','Freeze it'],'Red tops need to clot first.'],
  ['What do you always do with a tiny green tube?','Spin it and pull the serum off',['Let it clot 10 minutes','Freeze it','Send it to WSVL'],'Tiny greens go on the in-house chemistry machine.'],
  ['Which in-house chemistry is the pre-op panel?','Chem 10',['Chem 25','Senior panel','Thyroid panel'],'Chem 10 = pre-op.'],
- ['Which panel is the full send-out chemistry?','Chem 25 to IDEXX',['Chem 10 in house','PCV/TP','Lytes'],'Red top, clot, spin, FedEx.'],
+ ['Which panel is the full chemistry?','Chem 25 — in house or to IDEXX',['Chem 10 in house','PCV/TP','Lytes'],'Chem 25 can run in house or go out to IDEXX (red top, clot, spin, FedEx).'],
  ['Where does a T4/SDMA go right now?','Out to Antech by FedEx, in a serum separator tube with a handwritten requisition on our account',['In house only','WSVL by UPS','Nowhere — we don’t run it'],'A send-out until further notice.'],
  ['A senior panel is ordered. Where do the T4 and SDMA go right now?','Antech, by FedEx — until further notice',['In house on the chemistry machine','WSVL by UPS','They’re skipped'],'T4/SDMA are going to Antech for now, even as part of a senior panel.'],
  ['How do Antech samples ship?','FedEx',['UPS Ground','The mail','A courier pickup only'],'Antech goes FedEx, like IDEXX.'],
@@ -2104,19 +2114,43 @@ let rolePick=false;
 function myRole(){try{return localStorage.getItem('cdx-role')}catch(e){return null}}
 function certified(id){try{if(typeof KIB!=='undefined'&&KIB.once&&KIB.once['cert:'+id])return true;const st=JSON.parse(localStorage.getItem(pKey())||'{}')[id]||{},p=PATHS.find(x=>x.id===id);return p.mods.every((m,i)=>(st[i]||0)>=80)}catch(e){return false}}
 /* Manager mode: PIN-protected preview that unlocks every tab, module and level (honor-system until real logins) */
-const MGR_PIN='4321';
-function isMgr(){try{return localStorage.getItem('cdx-mgr')==='1'}catch(e){return false}}
+/* Clinic setup: names a manager can change without editing the app. Swapped into every screen as it's drawn. */
+const CFG_DEF={name:'Cody Veterinary Hospital',software:'Pulse',pharmacy:'Covetrus',payplan:'Cherry',pin:'4321'};
+let CFG=(()=>{try{return Object.assign({},CFG_DEF,JSON.parse(localStorage.getItem('cdx-cfg')||'{}'))}catch(e){return Object.assign({},CFG_DEF)}})();
+function cfgSave(){try{localStorage.setItem('cdx-cfg',JSON.stringify(CFG))}catch(e){}}
+const MGR_PIN_DEF='4321';const mgrPin=()=>String(CFG.pin||MGR_PIN_DEF);
+function cfgPairs(){const P=[];if(CFG.name&&CFG.name!==CFG_DEF.name){P.push([/Cody Veterinary Hospital/g,CFG.name]);P.push([/Cody Vet\b/g,CFG.name])}
+  if(CFG.software&&CFG.software!==CFG_DEF.software)P.push([/\bPulse\b/g,CFG.software]);
+  if(CFG.pharmacy&&CFG.pharmacy!==CFG_DEF.pharmacy)P.push([/\bCovetrus\b/g,CFG.pharmacy]);
+  if(CFG.payplan&&CFG.payplan!==CFG_DEF.payplan)P.push([/\bCherry\b/g,CFG.payplan]);return P}
+function cfgSwap(root){const P=cfgPairs();if(!P.length||!root)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode())){let t=n.nodeValue,o=t;P.forEach(([re,v])=>{t=t.replace(re,v)});if(t!==o)n.nodeValue=t}}
+if(typeof MutationObserver!=='undefined'&&stage&&stage.nodeType){new MutationObserver(()=>cfgSwap(stage)).observe(stage,{childList:true,subtree:true})}
+function isMgr(){if(typeof ME!=='undefined'&&ME&&ME.is_manager&&ME.clinic_id)return true;try{return localStorage.getItem('cdx-mgr')==='1'}catch(e){return false}}
 function myLevel(){if(isMgr())return 2;const r=myRole();let lv=r?RLV[r]:0;if(certified('front'))lv=Math.max(lv,1);if(certified('assistant'))lv=Math.max(lv,2);return lv}
 const lockMsg=lv=>`Unlocks with <b>${TRACK[lv]}</b> — finish the ${TRACK[lv-1]} path in Onboarding.`;
 function vetCat(size){const S=STK.cat,c='#ff2e7e',AQc='#00d1c1',st=d=>`<path d="${d}"/>`;
   return `<svg viewBox="0 0 120 120" width="${size}" height="${size}" role="img" aria-label="Stick cat wearing a stethoscope"><circle cx="60" cy="60" r="60" fill="#000"/>`
    +`<g fill="none" stroke="${c}" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">${S.s.concat([STK_BODY]).map(st).join('')}</g><g fill="${c}">${(S.f||[]).map(st).join('')}</g>${stkEyes(...(S.e||[46,9]),c)}`
    +`<g fill="none" stroke="${AQc}" stroke-width="3" stroke-linecap="round"><path d="M44 64 C42 80 54 84 60 84 C66 84 78 80 76 64"/><path d="M74 78 C84 84 86 94 80 100"/></g><circle cx="44" cy="63" r="2.6" fill="${AQc}"/><circle cx="76" cy="63" r="2.6" fill="${AQc}"/><circle cx="79" cy="103" r="5.5" fill="#000" stroke="${AQc}" stroke-width="3"/><circle cx="79" cy="103" r="1.8" fill="${AQc}"/></svg>`}
+function cfgDraw(){
+  const f=(id,label,val,help,type)=>`<label class="cfgf"><span>${label}</span><input id="${id}" type="${type||'text'}" value="${soEsc(String(val||''))}" ${type==='tel'?'inputmode="numeric" maxlength="8"':''}><small>${help}</small></label>`;
+  let h=`<div class="cfgbox"><h2>⚙️ Clinic setup</h2><p class="fine">These change the wording staff see everywhere in VetPawzzle on this phone. Leave a box as it is to keep the Cody wording.</p>`;
+  h+=f('cfg-name','Clinic name',CFG.name,'Replaces “Cody Veterinary Hospital” in scripts and SOPs.');
+  h+=f('cfg-sw','Practice software',CFG.software,'Replaces “Pulse”.');
+  h+=f('cfg-ph','Online pharmacy',CFG.pharmacy,'Replaces “Covetrus”.');
+  h+=f('cfg-pp','Payment plan',CFG.payplan,'Replaces “Cherry”.');
+  h+=`<div class="cfgf"><span>Clinic type</span><div class="roles">${[['small','🐶🐱 Small animal'],['mixed','🐶🐱🐴🐄 Mixed animal']].map(([k,l])=>`<button data-clinic="${k}" class="${CLINIC===k?'on':''}">${l}</button>`).join('')}</div><small>Small animal hides horse and cattle content. Each type keeps its own progress.</small></div>`;
+  h+=`<div class="cfgf"><span>SOP content</span><div class="roles">${[['cody','Our clinic’s SOPs (Cody)'],['starter','Starter SOPs (any clinic)']].map(([k,l])=>`<button data-sp="${k}" class="${soPack===k?'on':''}">${l}</button>`).join('')}</div><small>Starter SOPs avoid Cody-only details like doctor names and booking rules.</small></div>`;
+  h+=f('cfg-pin','Manager PIN',CFG.pin,'4–8 digits. Needed to turn on Manager mode on this phone.','tel');
+  h+=`<div class="row"><button class="btn solid" data-a="cfgsave">Save setup</button><button class="btn" data-a="cfgreset">Back to Cody defaults</button></div></div>`;
+  stage.innerHTML=h;
+}
 function roleDraw(){
   const cur=myRole();
-  let h=`<div class="rolehi"><div class="rolewave">${vetCat(118)}</div><h2>Which part of the pack are you?</h2><p><b>Tap your role and let’s get rolling!</b></p></div><div class="plist2 rolepick">`;
+  let h=`<div class="rolehi"><div class="rolewave">${vetCat(118)}</div><h2>Which part of the pack are you?</h2><p><b>Tap your role and let’s get rolling!</b></p></div>${typeof acctCard==='function'?acctCard():''}<div class="plist2 rolepick">`;
   h+=[['front','CSR','Critter Liaison','Check-in, phones, triage calls, invoices'],['assistant','Assistant','Kennel Crew','Rooms, isolation, vitals, anatomy'],['tech','Tech','Scrubbed In: The Tech Track','TPRs, drug logs, vaccines, dose math']].map(([k,l,t,d])=>`<button class="pcard rc-${k} ${cur===k?'cur':''}" data-role="${k}"><b>${l}</b><span><em>${t}</em>${d}</span><i aria-hidden="true">${cur===k?'✓ You':'That’s me →'}</i></button>`).join('')+'</div>';
-  h+=`<div class="clinicpick"><h3>Manager or trainer?</h3><div class="roles"><button data-mgr="1" class="${isMgr()?'on':''}">${isMgr()?'🔑 Manager mode is ON — tap to turn off':'🔑 Manager mode'}</button></div><p class="fine">${isMgr()?'Every tab, module and level is unlocked on this phone. Turn it off to see exactly what your role sees.':'Unlocks everything to preview and test. Needs the manager PIN.'}</p></div>`;
+  if(typeof ME!=='undefined'&&ME&&ME.is_manager&&ME.clinic_id)h+=`<div class="clinicpick"><h3>Manager</h3><div class="roles"><button data-ac="dash">📊 Staff dashboard</button><button data-cfg="1">⚙️ Clinic setup</button></div><p class="fine">You’re a manager on your account, so everything is unlocked.</p></div>`;
+  else h+=`<div class="clinicpick"><h3>Manager or trainer?</h3><div class="roles"><button data-mgr="1" class="${isMgr()?'on':''}">${isMgr()?'🔑 Manager mode is ON — tap to turn off':'🔑 Manager mode'}</button>${isMgr()?'<button data-cfg="1">⚙️ Clinic setup</button>':''}</div><p class="fine">${isMgr()?'Every tab, module and level is unlocked on this phone. Turn it off to see exactly what your role sees.':'Unlocks everything to preview and test. Needs the manager PIN.'}</p></div>`;
   h+=isMgr()?`<div class="clinicpick"><h3>What kind of clinic?</h3><div class="roles">${[['small','🐶🐱 Small animal'],['mixed','🐶🐱🐴🐄 Mixed animal']].map(([k,l])=>`<button data-clinic="${k}" class="${CLINIC===k?'on':''}">${l}</button>`).join('')}</div><p class="fine">${SMALL()?'Dogs, cats & pocket pets only — horse and cattle questions are hidden.':'Dogs, cats, horses & cattle.'} Each setting keeps its own training progress.</p></div>`:`<p class="fine" style="text-align:center;margin-top:16px">Clinic: <b>${SMALL()?'🐶🐱 Small animal':'🐶🐱🐴🐄 Mixed animal'}</b> · set by your manager</p>`;
   h+='<p class="fine">Honor system for now — once logins arrive, your manager confirms your role.</p>';
   stage.innerHTML=h;
@@ -2324,14 +2358,203 @@ $('#new').addEventListener('click',fresh);
 $('#rolechip').addEventListener('click',()=>{rolePick=true;start()});
 $('#avbtn').addEventListener('click',()=>{avEdit=true;kibView=false;start()});
 $('#kibchip').addEventListener('click',()=>{kibView=true;avEdit=false;start()});
-document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b&&myRole())rolePick=false;if(b&&(kibView||avEdit||(!rolePick&&b.dataset.m===mode&&stage.querySelector('.rolepick')))&&b.dataset.m===mode){kibView=avEdit=false;return start()}if(b&&b.dataset.m!==mode){kibView=false;avEdit=false;mode=b.dataset.m;fresh()}});
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b&&myRole())rolePick=false;if(b&&typeof acctOpen!=='undefined'){acctOpen=false;DASH=null}if(b&&(kibView||avEdit||(!rolePick&&b.dataset.m===mode&&stage.querySelector('.rolepick')))&&b.dataset.m===mode){kibView=avEdit=false;return start()}if(b&&b.dataset.m!==mode){kibView=false;avEdit=false;mode=b.dataset.m;fresh()}});
 stage.addEventListener('input',e=>{if(avEdit&&AV&&(e.target.dataset.avn||e.target.dataset.avi)){if(e.target.dataset.avn){AV.nick=e.target.value;const p=document.querySelector('.avprev b');if(p)p.textContent=e.target.value||'Your name'}else AV.ini=e.target.value;const pic=$('#avpic');if(pic)pic.innerHTML=avatarSVG(AV,150);return}if(mode==='path'&&PA&&e.target.dataset.pn){PA[e.target.dataset.pn]=e.target.value;PA.st['_'+e.target.dataset.pn]=e.target.value;paSave();const c=e.target.dataset.pn==='name'?$('#cname'):null;if(c)c.textContent=e.target.value||'Your name';else{const m=document.querySelector('.cert .cmeta');if(m)m.textContent=(PA.clinic||'Your clinic')+' · '+new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})}}if(mode==='team'&&TM&&e.target.dataset.ti!=null)TM.names[+e.target.dataset.ti]=e.target.value;if(mode==='dx'&&e.target.id==='dxi')dxSug()});
 stage.addEventListener('keydown',e=>{if(mode==='dx'&&e.target.id==='dxi'&&e.key==='Enter'){e.preventDefault();dxGuess(e.target.value)}});
+/* ---------- ACCOUNTS (Supabase): sign in with an emailed code, sync progress, manager dashboard ---------- */
+const SB_URL='https://zkmjuxzqxkbryzeqyjam.supabase.co',SB_KEY='sb_publishable_k97V8WO6EwqZkwuq56w1Pw_IihPITIp';
+const SYNC_KEYS=['cdx-role','cdx-paths','cdx-paths-sa','cdx-kib','cdx-terms','cdx-sign','cdx-avatar','cdx-pack'];
+let SB=null,SESSION=null,ME=null,MYCLINIC=null,AC={view:'home',email:'',sent:false,busy:false,err:'',msg:''},DASH=null,acctOpen=false,lastPushed='';
+const RLAB={front:'CSR · Critter Liaison',assistant:'Assistant · Kennel Crew',tech:'Tech · Scrubbed In'};
+function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function lsSet(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}
+function sbInit(){
+  if(SB||typeof window==='undefined'||!window.supabase||!window.supabase.createClient)return;
+  try{SB=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false,storageKey:'vp-auth'}})}catch(e){SB=null;return}
+  SB.auth.getSession().then(({data})=>{SESSION=data&&data.session||null;if(SESSION)sbLoadMe();else if(acctOpen)acctDraw()});
+  SB.auth.onAuthStateChange((ev,s)=>{SESSION=s||null;if(!s){ME=null;MYCLINIC=null;roleChip();if(acctOpen)acctDraw()}});
+}
+if(typeof window!=='undefined'){window.__sbReady=sbInit;sbInit()}
+const sbErr=e=>{const m=(e&&(e.message||e.error_description||e.msg))||String(e||'Something went wrong');return /fetch|network/i.test(m)?'No internet connection — try again in a moment.':m};
+async function sbLoadMe(){
+  if(!SB||!SESSION)return;
+  const {data:p,error}=await SB.from('profiles').select('*').eq('id',SESSION.user.id).maybeSingle();
+  if(error){AC.err=sbErr(error);if(acctOpen)acctDraw();return}
+  ME=p||null;MYCLINIC=null;
+  if(ME&&ME.clinic_id){const {data:c}=await SB.from('clinics').select('*').eq('id',ME.clinic_id).maybeSingle();MYCLINIC=c||null;applyClinic();await syncPull()}
+  roleChip();if(acctOpen)acctDraw();
+}
+/* Clinic-wide settings and the person's role come from the account once they're signed in */
+function applyClinic(){
+  if(!ME)return;
+  if(!ME.is_manager&&ME.role&&lsGet('cdx-role')!==ME.role)lsSet('cdx-role',ME.role);
+  if(MYCLINIC){
+    if(MYCLINIC.clinic_type&&MYCLINIC.clinic_type!==CLINIC){CLINIC=MYCLINIC.clinic_type;lsSet('cdx-clinic',CLINIC);if(typeof PA!=='undefined'&&PA)PA.st=paStore()}
+    const st=MYCLINIC.settings||{};let ch=false;['software','pharmacy','payplan'].forEach(k=>{if(st[k]&&st[k]!==CFG[k]){CFG[k]=st[k];ch=true}});
+    if(MYCLINIC.name&&MYCLINIC.name!==CFG.name){CFG.name=MYCLINIC.name;ch=true}
+    if(ch)cfgSave();
+  }
+}
+function syncSnap(){const o={};SYNC_KEYS.forEach(k=>{const v=lsGet(k);if(v!=null)o[k]=v});return o}
+function syncSummary(){
+  const lv=myLevel(),out={name:ME&&ME.display_name,role:lsGet('cdx-role'),level:lv,kib:KIB.n,golden:KIB.g||0,paths:[],at:new Date().toISOString()};
+  try{for(const p of PATHS){if(p.lv>lv)continue;const so=SIGNOFF[p.id]?soCount(p.id):null;out.paths.push({id:p.id,t:p.t,done:paDone(p),total:p.mods.length,cert:certified(p.id),so})}}catch(e){}
+  try{out.text=progText()}catch(e){}
+  return out;
+}
+async function syncPush(force){
+  if(!SB||!ME||!ME.clinic_id)return;
+  const snap=syncSnap(),s=JSON.stringify(snap);if(!force&&s===lastPushed)return;
+  const now=new Date().toISOString();
+  const {error}=await SB.from('progress').upsert({user_id:ME.id,clinic_id:ME.clinic_id,data:snap,summary:syncSummary(),updated_at:now});
+  if(!error){lastPushed=s;lsSet('cdx-sync-at',now)}
+}
+/* On sign-in: a newer saved copy on the server wins; otherwise this phone's progress is saved up */
+async function syncPull(){
+  const {data:row}=await SB.from('progress').select('data,updated_at').eq('user_id',ME.id).maybeSingle();
+  const local=syncSnap(),localAt=lsGet('cdx-sync-at');
+  const has=d=>d&&Object.keys(d).some(k=>k!=='cdx-role'&&k!=='cdx-pack');
+  let useServer=false;
+  if(row&&has(row.data)&&JSON.stringify(row.data)!==JSON.stringify(local)){
+    if(!has(local))useServer=true;
+    else if(localAt)useServer=new Date(row.updated_at)>new Date(localAt);
+    else{const kn=d=>{try{return JSON.parse(d['cdx-kib']||'{}').n||0}catch(e){return 0}};useServer=kn(row.data)>kn(local)}
+  }
+  if(useServer){SYNC_KEYS.forEach(k=>lsSet(k,row.data[k]!=null?row.data[k]:null));if(!ME.is_manager&&ME.role)lsSet('cdx-role',ME.role);lsSet('cdx-sync-at',row.updated_at);lastPushed=JSON.stringify(syncSnap());say('Your saved progress is back',1);setTimeout(()=>location.reload(),900);return}
+  lastPushed='';await syncPush(true);
+}
+{const iv=setInterval(()=>{syncPush()},15000);if(iv&&iv.unref)iv.unref()}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')syncPush()});
+
+/* ---------- Account screens ---------- */
+function acctCard(){
+  if(ME&&ME.clinic_id)return `<button class="acctcard" data-ac="open"><b>☁️ ${soEsc(ME.display_name)}</b><span>${soEsc(MYCLINIC?MYCLINIC.name:'Your clinic')}${ME.is_manager?' · Manager':''} · progress saved</span></button>`;
+  if(SESSION)return `<button class="acctcard need" data-ac="open"><b>☁️ Finish setting up your account</b><span>Join your clinic to save your progress</span></button>`;
+  return `<button class="acctcard need" data-ac="open"><b>☁️ Sign in to save your progress</b><span>Keep your kibbles and training safe, on any phone</span></button>`;
+}
+function acctDraw(){
+  acctOpen=true;const E=soEsc,x=AC;let h='<div class="cfgbox acct">';
+  const back='<div class="row"><button class="btn" data-ac="close">← Back</button></div>';
+  const note=(x.err?`<p class="acerr">${E(x.err)}</p>`:'')+(x.msg?`<p class="acmsg">${E(x.msg)}</p>`:'');
+  if(!SB){h+=`<h2>☁️ Your account</h2><p class="fine">Accounts need an internet connection. Your training keeps working offline and is saved on this phone until you sign in.</p>${back}</div>`;stage.innerHTML=h;return}
+  if(!SESSION){
+    h+=`<h2>☁️ Sign in</h2><p class="fine">We’ll email you a sign-in code — no password to remember.</p>`;
+    h+=`<label class="cfgf"><span>Your email</span><input id="ac-email" type="email" autocomplete="email" inputmode="email" value="${E(x.email)}" placeholder="you@example.com"></label>`;
+    if(!x.sent)h+=note+`<div class="row"><button class="btn solid" data-ac="send" ${x.busy?'disabled':''}>${x.busy?'Sending…':'Email me a code'}</button></div>`;
+    else h+=`<label class="cfgf"><span>Code from the email</span><input id="ac-code" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="123456"><small>Check your inbox (and spam) for an email from VetPawzzle.</small></label>`+note+`<div class="row"><button class="btn solid" data-ac="verify" ${x.busy?'disabled':''}>${x.busy?'Checking…':'Sign in'}</button><button class="btn" data-ac="send">Send a new code</button></div>`;
+    h+=back+'</div>';stage.innerHTML=h;return;
+  }
+  if(!ME||!ME.clinic_id){
+    h+=`<h2>👋 Welcome!</h2><p class="fine">Signed in as ${E(SESSION.user.email||'')}. Now join your clinic.</p>`;
+    if(x.view!=='create'){
+      h+=`<label class="cfgf"><span>Clinic code</span><input id="ac-join" maxlength="8" autocapitalize="characters" placeholder="K7MQ4P" style="text-transform:uppercase;letter-spacing:.15em"><small>Your manager has this 6-letter code.</small></label>`;
+      h+=`<label class="cfgf"><span>Your name</span><input id="ac-name" maxlength="60" value="${E(x.name||lsGet('cdx-avatar')&&(()=>{try{return JSON.parse(lsGet('cdx-avatar')).nick||''}catch(e){return ''}})()||'')}"></label>`;
+      const r=x.role||lsGet('cdx-role')||'front';
+      h+=`<div class="cfgf"><span>Your role</span><div class="roles">${Object.entries(RLAB).map(([k,l])=>`<button data-acrole="${k}" class="${r===k?'on':''}">${l}</button>`).join('')}</div><small>Your manager can change this later.</small></div>`;
+      h+=note+`<div class="row"><button class="btn solid" data-ac="join" ${x.busy?'disabled':''}>${x.busy?'Joining…':'Join my clinic'}</button></div>`;
+      h+=`<p class="fine" style="margin-top:22px">Are you the clinic manager setting this up for the first time? <button class="linkbtn" data-ac="tocreate">Set up a new clinic</button></p>`;
+    }else{
+      h+=`<label class="cfgf"><span>Clinic name</span><input id="ac-cname" maxlength="120" value="${E(CFG.name||'')}"></label>`;
+      h+=`<label class="cfgf"><span>Your name</span><input id="ac-name" maxlength="60" value="${E(x.name||'')}"></label>`;
+      h+=`<div class="cfgf"><span>Clinic type</span><div class="roles">${[['small','🐶🐱 Small animal'],['mixed','🐶🐱🐴🐄 Mixed animal']].map(([k,l])=>`<button data-actype="${k}" class="${(x.ctype||CLINIC)===k?'on':''}">${l}</button>`).join('')}</div></div>`;
+      h+=note+`<div class="row"><button class="btn solid" data-ac="create" ${x.busy?'disabled':''}>${x.busy?'Creating…':'Create clinic'}</button><button class="btn" data-ac="tojoin">I have a code</button></div><p class="fine">You’ll be the clinic’s manager and get a code to share with your staff.</p>`;
+    }
+    h+=`<div class="row"><button class="btn" data-ac="signout">Sign out</button></div>`+back+'</div>';stage.innerHTML=h;return;
+  }
+  h+=`<h2>☁️ ${E(ME.display_name)}</h2><p class="fine">${E(SESSION.user.email||'')} · ${E(MYCLINIC?MYCLINIC.name:'')}</p>`;
+  h+=`<div class="acrow"><span>Role</span><b>${ME.is_manager?'Manager':E(RLAB[ME.role]||ME.role)}</b></div><div class="acrow"><span>Progress</span><b>Saved to your account ✓</b></div>`;
+  if(ME.is_manager&&MYCLINIC)h+=`<div class="accode"><small>Clinic code — staff enter this to join</small><b>${E(MYCLINIC.join_code)}</b></div><div class="row"><button class="btn solid" data-ac="dash">📊 Staff dashboard</button><button class="btn" data-cfg="1">⚙️ Clinic setup</button></div>`;
+  h+=note+`<div class="row"><button class="btn" data-ac="signout">Sign out</button></div>`+back+'</div>';
+  stage.innerHTML=h;
+}
+async function dashLoad(){
+  DASH={busy:true,rows:[],open:{}};dashDraw();
+  const [{data:ps,error:e1},{data:pg,error:e2}]=await Promise.all([SB.from('profiles').select('*').eq('clinic_id',ME.clinic_id),SB.from('progress').select('user_id,summary,updated_at').eq('clinic_id',ME.clinic_id)]);
+  DASH.busy=false;DASH.err=e1||e2?sbErr(e1||e2):'';
+  const by={};(pg||[]).forEach(r=>by[r.user_id]=r);
+  DASH.rows=(ps||[]).map(p=>({p,g:by[p.id]||null})).sort((a,b)=>(b.p.is_manager-a.p.is_manager)||a.p.display_name.localeCompare(b.p.display_name));
+  dashDraw();
+}
+function ago(t){if(!t)return 'never';const m=Math.round((Date.now()-new Date(t))/60000);return m<2?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' hr ago':Math.round(m/1440)+' days ago'}
+function dashDraw(){
+  acctOpen=true;const E=soEsc;let h=`<div class="cfgbox acct dash"><h2>📊 Staff dashboard</h2><p class="fine">${E(MYCLINIC?MYCLINIC.name:'')} · clinic code <b>${E(MYCLINIC?MYCLINIC.join_code:'')}</b></p>`;
+  if(DASH.busy)h+='<p class="fine">Loading your team…</p>';
+  if(DASH.err)h+=`<p class="acerr">${E(DASH.err)}</p>`;
+  if(!DASH.busy&&DASH.rows.length<2)h+='<p class="fine">No staff yet. Share your clinic code — each person signs in, taps “Join my clinic” and enters it.</p>';
+  DASH.rows.forEach(({p,g})=>{const s=g&&g.summary||{},me=p.id===ME.id;
+    h+=`<div class="dcard"><div class="dtop"><b>${E(p.display_name)}${me?' (you)':''}</b><span>${p.is_manager?'Manager':E(RLAB[p.role]||p.role)}</span></div>`;
+    h+=`<div class="dmeta">🦴 ${(s.kib||0).toLocaleString()} kibbles${s.golden?' · ✨ '+s.golden+' golden':''} · active ${ago(g&&g.updated_at)}</div>`;
+    (s.paths||[]).forEach(t=>{const pct=t.total?Math.round(t.done/t.total*100):0;h+=`<div class="dpath"><span>${E(t.t)}</span><div class="dbar"><i style="width:${pct}%"></i></div><small>${t.done}/${t.total} modules${t.cert?' · CERTIFIED ✓':''}${t.so?' · sign-off '+t.so[0]+'/'+t.so[1]:''}</small></div>`});
+    if(!s.paths)h+='<div class="dmeta">Hasn’t opened their training yet.</div>';
+    if(!me){h+=`<div class="roles dctl">${Object.entries(RLAB).map(([k,l])=>`<button data-dset="${p.id}" data-drole="${k}" class="${p.role===k?'on':''}">${l.split(' · ')[0]}</button>`).join('')}<button data-dset="${p.id}" data-dmgr="${p.is_manager?0:1}" class="${p.is_manager?'on':''}">🔑 Manager</button></div>`}
+    h+=`<div class="row">${s.text?`<button class="btn" data-dopen="${p.id}">${DASH.open[p.id]?'Hide details':'Details'}</button>`:''}${me?'':`<button class="btn" data-drm="${p.id}">Remove</button>`}</div>`;
+    if(DASH.open[p.id]&&s.text)h+=`<pre class="dtext">${E(s.text)}</pre>`;
+    h+='</div>'});
+  h+=`<div class="row"><button class="btn" data-ac="dashrefresh">↻ Refresh</button><button class="btn" data-ac="open">← Back</button></div></div>`;
+  stage.innerHTML=h;
+}
+async function acctAct(e){
+  const t=e.target.closest('[data-ac],[data-acrole],[data-actype],[data-dset],[data-dopen],[data-drm]');if(!t)return false;
+  const d=t.dataset,v=id=>((document.getElementById(id)||{}).value||'').trim();
+  AC.err='';AC.msg='';
+  if(d.acrole){AC.role=d.acrole;AC.name=v('ac-name');acctDraw();return true}
+  if(d.actype){AC.ctype=d.actype;AC.name=v('ac-name');acctDraw();return true}
+  if(d.dopen){DASH.open[d.dopen]=!DASH.open[d.dopen];dashDraw();return true}
+  if(d.dset){const row=DASH.rows.find(r=>r.p.id===d.dset);if(!row)return true;const role=d.drole||row.p.role,mgr=d.dmgr!=null?d.dmgr==='1':row.p.is_manager;
+    if(d.dmgr==='1'&&!window.confirm('Give '+row.p.display_name+' manager access? They’ll see everyone’s progress and can change roles.'))return true;
+    const {error}=await SB.rpc('set_staff',{p_user:row.p.id,p_role:role,p_is_manager:mgr});if(error){DASH.err=sbErr(error);dashDraw()}else{say('Saved',1);dashLoad()}return true}
+  if(d.drm){const row=DASH.rows.find(r=>r.p.id===d.drm);if(!row||!window.confirm('Remove '+row.p.display_name+' from your clinic? Their account and progress stay theirs; they just won’t show here.'))return true;
+    const {error}=await SB.rpc('remove_staff',{p_user:row.p.id});if(error){DASH.err=sbErr(error);dashDraw()}else{say('Removed');dashLoad()}return true}
+  switch(d.ac){
+    case 'open':AC.view='home';acctDraw();return true;
+    case 'close':acctOpen=false;DASH=null;rolePick=true;roleDraw();return true;
+    case 'tocreate':AC.view='create';AC.name=v('ac-name');acctDraw();return true;
+    case 'tojoin':AC.view='home';AC.name=v('ac-name');acctDraw();return true;
+    case 'send':{const em=v('ac-email')||AC.email;if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){AC.err='Please enter your email address.';acctDraw();return true}
+      AC.email=em;AC.busy=true;acctDraw();const {error}=await SB.auth.signInWithOtp({email:em,options:{shouldCreateUser:true}});AC.busy=false;
+      if(error)AC.err=sbErr(error);else{AC.sent=true;AC.msg='Code sent to '+em+'.'}acctDraw();return true}
+    case 'verify':{const code=v('ac-code').replace(/\s/g,'');if(!/^\d{6,10}$/.test(code)){AC.err='Enter the code from the email.';acctDraw();return true}
+      AC.busy=true;acctDraw();const {data,error}=await SB.auth.verifyOtp({email:AC.email,token:code,type:'email'});AC.busy=false;
+      if(error){AC.err=/expired|invalid/i.test(error.message||'')?'That code didn’t work or has expired — send a new one.':sbErr(error);acctDraw();return true}
+      SESSION=data.session;AC.sent=false;await sbLoadMe();say('Signed in',1);acctDraw();return true}
+    case 'join':{const code=v('ac-join'),nm=v('ac-name'),role=AC.role||lsGet('cdx-role')||'front';AC.name=nm;
+      if(!code||!nm){AC.err='Enter the clinic code and your name.';acctDraw();return true}
+      AC.busy=true;acctDraw();const {error}=await SB.rpc('join_clinic',{p_code:code,p_my_name:nm,p_role:role});AC.busy=false;
+      if(error){AC.err=sbErr(error);acctDraw();return true}
+      lsSet('cdx-role',role);await sbLoadMe();say('Welcome to the clinic!',1);return true}
+    case 'create':{const cn=v('ac-cname'),nm=v('ac-name'),ty=AC.ctype||CLINIC;AC.name=nm;
+      if(!cn||!nm){AC.err='Enter the clinic name and your name.';acctDraw();return true}
+      AC.busy=true;acctDraw();const {error}=await SB.rpc('create_clinic',{p_clinic_name:cn,p_my_name:nm,p_type:ty});AC.busy=false;
+      if(error){AC.err=sbErr(error);acctDraw();return true}
+      await sbLoadMe();if(MYCLINIC)await SB.from('clinics').update({settings:{software:CFG.software,pharmacy:CFG.pharmacy,payplan:CFG.payplan}}).eq('id',MYCLINIC.id);
+      say('Clinic created!',1);acctDraw();return true}
+    case 'signout':{if(!window.confirm('Sign out? Your progress stays saved to your account.'))return true;await syncPush(true);await SB.auth.signOut();SESSION=null;ME=null;MYCLINIC=null;lsSet('cdx-mgr',null);roleChip();AC={view:'home',email:'',sent:false};acctDraw();return true}
+    case 'dash':dashLoad();return true;
+    case 'dashrefresh':dashLoad();return true;
+  }
+  return false;
+}
+/* Managers' clinic setup is shared with the whole clinic */
+async function sbSaveClinic(){
+  if(!SB||!ME||!ME.is_manager||!MYCLINIC)return;
+  const {error}=await SB.from('clinics').update({name:CFG.name,clinic_type:CLINIC,settings:{software:CFG.software,pharmacy:CFG.pharmacy,payplan:CFG.payplan}}).eq('id',MYCLINIC.id);
+  if(error)say('Saved on this phone, but not shared: '+sbErr(error));else{MYCLINIC.name=CFG.name;MYCLINIC.clinic_type=CLINIC}
+}
+
 stage.addEventListener('click',e=>{
-  const mg=e.target.closest('[data-mgr]');if(mg){if(isMgr()){try{localStorage.removeItem('cdx-mgr')}catch(_){}say('Manager mode off')}else{const pin=(window.prompt('Manager PIN')||'').trim();if(pin!==MGR_PIN){say(pin?'That PIN didn’t match':'');return}try{localStorage.setItem('cdx-mgr','1')}catch(_){}say('Manager mode on — everything unlocked',1)}
+  if(e.target.closest('[data-ac],[data-acrole],[data-actype],[data-dset],[data-dopen],[data-drm]')){acctAct(e);return}
+  const cf=e.target.closest('[data-cfg]');if(cf&&isMgr())return cfgDraw();
+  if(e.target.closest('[data-a="cfgsave"]')&&isMgr()){const v=id=>(document.getElementById(id)||{}).value;const pin=(v('cfg-pin')||'').trim();
+    if(!/^\d{4,8}$/.test(pin)){say('PIN must be 4–8 digits');return}
+    CFG={name:(v('cfg-name')||'').trim()||CFG_DEF.name,software:(v('cfg-sw')||'').trim()||CFG_DEF.software,pharmacy:(v('cfg-ph')||'').trim()||CFG_DEF.pharmacy,payplan:(v('cfg-pp')||'').trim()||CFG_DEF.payplan,pin};
+    cfgSave();sbSaveClinic();say('Clinic setup saved',1);return cfgDraw()}
+  if(e.target.closest('[data-a="cfgreset"]')&&isMgr()){if(!window.confirm('Put every setup box back to the Cody wording? Your PIN stays the same.'))return;CFG=Object.assign({},CFG_DEF,{pin:CFG.pin});cfgSave();say('Back to Cody defaults');return cfgDraw()}
+  if(e.target.closest('.cfgbox')&&e.target.closest('[data-sp]')&&isMgr()){soPack=e.target.closest('[data-sp]').dataset.sp;try{localStorage.setItem('cdx-pack',soPack)}catch(_){}for(const k in SEEN)delete SEEN[k];return cfgDraw()}
+  const mg=e.target.closest('[data-mgr]');if(mg){if(isMgr()){try{localStorage.removeItem('cdx-mgr')}catch(_){}say('Manager mode off')}else{const pin=(window.prompt('Manager PIN')||'').trim();if(pin!==mgrPin()){say(pin?'That PIN didn’t match':'');return}try{localStorage.setItem('cdx-mgr','1')}catch(_){}say('Manager mode on — everything unlocked',1)}
     document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('locked',(TAB_LV[b.dataset.m]||0)>myLevel()));roleChip();if(typeof PA!=='undefined'&&PA)PA.view='list';return roleDraw()}
-  const cl=e.target.closest('[data-clinic]');if(cl&&isMgr()){CLINIC=cl.dataset.clinic;try{localStorage.setItem('cdx-clinic',CLINIC)}catch(_){}if(typeof PA!=='undefined'&&PA)PA.st=paStore();for(const k in SEEN)delete SEEN[k];roleChip();say(SMALL()?'Small animal clinic — horse & cattle content hidden':'Mixed animal clinic — horses & cattle included');return roleDraw()}
-  const rb=e.target.closest('[data-role]');if(rb){try{localStorage.setItem('cdx-role',rb.dataset.role)}catch(_){}rolePick=false;const lv=myLevel();say('You’re on '+TRACK[lv]+'!');if(!rb.dataset.stay){mode='path'}if(!avLoad())avEdit=true;start();return}
+  const cl=e.target.closest('[data-clinic]');if(cl&&isMgr()){CLINIC=cl.dataset.clinic;try{localStorage.setItem('cdx-clinic',CLINIC)}catch(_){}if(typeof PA!=='undefined'&&PA)PA.st=paStore();for(const k in SEEN)delete SEEN[k];roleChip();say(SMALL()?'Small animal clinic — horse & cattle content hidden':'Mixed animal clinic — horses & cattle included');if(e.target.closest('.cfgbox'))sbSaveClinic();return e.target.closest('.cfgbox')?cfgDraw():roleDraw()}
+  const rb=e.target.closest('[data-role]');if(rb&&typeof ME!=='undefined'&&ME&&ME.clinic_id&&!ME.is_manager&&rb.dataset.role!==ME.role){say('Your manager sets your role in the staff dashboard');return}
+  if(rb){try{localStorage.setItem('cdx-role',rb.dataset.role)}catch(_){}rolePick=false;const lv=myLevel();say('You’re on '+TRACK[lv]+'!');if(!rb.dataset.stay){mode='path'}if(!avLoad())avEdit=true;start();return}
   if(e.target.closest('[data-a=golearn]')){mode='path';fresh();return}
   if(rolePick||!myRole())return;
   if(avEdit){const t2=e.target.closest('button');if(t2)avAct(t2.dataset);return}
