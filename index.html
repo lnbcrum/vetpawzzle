@@ -2150,7 +2150,7 @@ function cfgDraw(){
 }
 function roleDraw(){
   const cur=myRole();
-  let h=`<div class="rolehi"><div class="rolewave">${vetCat(118)}</div><h2>Which part of the pack are you?</h2><p><b>Tap your role and let’s get rolling!</b></p></div>${typeof acctCard==='function'?acctCard():''}<div class="plist2 rolepick">`;
+  let h=`<div class="rolehi"><div class="rolewave">${vetCat(118)}</div><h2>Which part of the pack are you?</h2><p><b>Tap your role and let’s get rolling!</b></p></div><div id="acctslot">${typeof acctCard==='function'?acctCard():''}</div><div class="plist2 rolepick">`;
   h+=[['front','CSR','Critter Liaison','Check-in, phones, triage calls, invoices'],['assistant','Assistant','Kennel Crew','Rooms, isolation, vitals, anatomy'],['tech','Tech','Scrubbed In: The Tech Track','TPRs, drug logs, vaccines, dose math']].map(([k,l,t,d])=>`<button class="pcard rc-${k} ${cur===k?'cur':''}" data-role="${k}"><b>${l}</b><span><em>${t}</em>${d}</span><i aria-hidden="true">${cur===k?'✓ You':'That’s me →'}</i></button>`).join('')+'</div>';
   if(typeof ME!=='undefined'&&ME&&ME.is_manager&&ME.clinic_id)h+=`<div class="clinicpick"><h3>Manager</h3><div class="roles"><button data-ac="dash">📊 Staff dashboard</button><button data-cfg="1">⚙️ Clinic setup</button></div><p class="fine">You’re a manager on your account, so everything is unlocked.</p></div>`;
   else h+=`<div class="clinicpick"><h3>Manager or trainer?</h3><div class="roles"><button data-mgr="1" class="${isMgr()?'on':''}">${isMgr()?'🔑 Manager mode is ON — tap to turn off':'🔑 Manager mode'}</button>${isMgr()?'<button data-cfg="1">⚙️ Clinic setup</button>':''}</div><p class="fine">${isMgr()?'Every tab, module and level is unlocked on this phone. Turn it off to see exactly what your role sees.':'Unlocks everything to preview and test. Needs the manager PIN.'}</p></div>`;
@@ -2158,7 +2158,8 @@ function roleDraw(){
   if(!(typeof ME!=='undefined'&&ME&&ME.clinic_id))h+='<p class="fine">Sign in and join your clinic so your manager can confirm your role.</p>';
   stage.innerHTML=h;
 }
-function roleChip(){const r=myRole(),c=$('#rolechip');if(c){c.textContent=isMgr()?'🔑 Manager · all unlocked':r?RNAME[r]+' · '+TRACK[myLevel()].replace(': The Tech Track',''):'👉 Pick your role';if(c.classList)c.classList.toggle('need',!r)}}
+function acctRefresh(){const sl=typeof document!=='undefined'&&document.getElementById&&document.getElementById('acctslot');if(sl)sl.innerHTML=acctCard()}
+function roleChip(){acctRefresh();const r=myRole(),c=$('#rolechip');if(c){c.textContent=isMgr()?'🔑 Manager · all unlocked':r?RNAME[r]+' · '+TRACK[myLevel()].replace(': The Tech Track',''):'👉 Pick your role';if(c.classList)c.classList.toggle('need',!r)}}
 function lockedDraw(lv){stage.innerHTML=`<div class="mq lockbox"><span class="tag">Locked</span><p>🔒 ${lockMsg(lv)}</p></div><div class="row"><button class="btn solid" data-a="golearn">Go to Onboarding</button></div>`}
 
 /* ---------- AVATARS ---------- */
@@ -2374,7 +2375,7 @@ function lsSet(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(
 function sbInit(){
   if(SB||typeof window==='undefined'||!window.supabase||!window.supabase.createClient)return;
   try{SB=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false,storageKey:'vp-auth'}})}catch(e){SB=null;return}
-  SB.auth.getSession().then(({data})=>{SESSION=data&&data.session||null;if(SESSION)sbLoadMe();else if(acctOpen)acctDraw()});
+  SB.auth.getSession().then(({data})=>{SESSION=data&&data.session||null;acctRefresh();if(SESSION)sbLoadMe();else if(acctOpen)acctDraw()});
   SB.auth.onAuthStateChange((ev,s)=>{SESSION=s||null;if(!s){ME=null;MYCLINIC=null;roleChip();if(acctOpen)acctDraw()}});
 }
 if(typeof window!=='undefined'){window.__sbReady=sbInit;sbInit()}
@@ -2382,7 +2383,7 @@ const sbErr=e=>{const m=(e&&(e.message||e.error_description||e.msg))||String(e||
 async function sbLoadMe(){
   if(!SB||!SESSION)return;
   const {data:p,error}=await SB.from('profiles').select('*').eq('id',SESSION.user.id).maybeSingle();
-  if(error){AC.err=sbErr(error);if(acctOpen)acctDraw();return}
+  if(error){AC.err=sbErr(error);acctRefresh();if(acctOpen)acctDraw();return}
   ME=p||null;MYCLINIC=null;
   if(ME&&ME.clinic_id){const {data:c}=await SB.from('clinics').select('*').eq('id',ME.clinic_id).maybeSingle();MYCLINIC=c||null;applyClinic();await syncPull()}
   roleChip();if(acctOpen)acctDraw();
