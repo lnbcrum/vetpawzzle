@@ -2410,7 +2410,7 @@ stage.addEventListener('keydown',e=>{if(mode==='dx'&&e.target.id==='dxi'&&e.key=
 /* ---------- ACCOUNTS (Supabase): sign in with an emailed code, sync progress, manager dashboard ---------- */
 const SB_URL='https://zkmjuxzqxkbryzeqyjam.supabase.co',SB_KEY='sb_publishable_k97V8WO6EwqZkwuq56w1Pw_IihPITIp';
 const SYNC_KEYS=['cdx-role','cdx-paths','cdx-paths-sa','cdx-kib','cdx-terms','cdx-sign','cdx-avatar','cdx-pack'];
-let SB=null,SESSION=null,ME=null,MYCLINIC=null,AC={view:'home',email:'',sent:false,busy:false,err:'',msg:''},DASH=null,acctOpen=false,lastPushed='';
+let SB=null,SESSION=null,ME=null,MYCLINIC=null,AC={view:'home',email:'',sent:false,busy:false,err:'',msg:''},DASH=null,acctOpen=false,lastPushed='',SYNCERR='';
 const RLAB={front:'CSR · Critter Liaison',assistant:'Assistant · Kennel Crew',tech:'Tech · Scrubbed In'};
 function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function lsSet(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}
@@ -2454,7 +2454,7 @@ async function syncPush(force){
   const snap=syncSnap(),s=JSON.stringify(snap);if(!force&&s===lastPushed)return;
   const now=new Date().toISOString();
   const {error}=await SB.from('progress').upsert({user_id:ME.id,clinic_id:ME.clinic_id,data:snap,summary:syncSummary(),updated_at:now});
-  if(!error){lastPushed=s;lsSet('cdx-sync-at',now)}
+  if(!error){lastPushed=s;SYNCERR='';lsSet('cdx-sync-at',now)}else SYNCERR=sbErr(error);
 }
 /* On sign-in: a newer saved copy on the server wins; otherwise this phone's progress is saved up */
 async function syncPull(){
@@ -2509,13 +2509,15 @@ function acctDraw(){
     h+=`<div class="row"><button class="btn" data-ac="signout">Sign out</button></div>`+back+'<p class="fine" style="margin-top:28px;text-align:center"><button class="linkbtn danger" data-ac="delacct">Delete my account</button></p></div>';stage.innerHTML=h;return;
   }
   h+=`<h2>☁️ ${E(ME.display_name)}</h2><p class="fine">${E(SESSION.user.email||'')} · ${E(MYCLINIC?MYCLINIC.name:'')}</p>`;
-  h+=`<div class="acrow"><span>Role</span><b>${ME.is_manager?'Manager':E(RLAB[ME.role]||ME.role)}</b></div><div class="acrow"><span>Progress</span><b>Saved to your account ✓</b></div>`;
+  h+=`<div class="acrow"><span>Role</span><b>${ME.is_manager?'Manager':E(RLAB[ME.role]||ME.role)}</b></div><div class="acrow"><span>Progress</span><b>${SYNCERR?'⚠️ Not saving':(lsGet('cdx-sync-at')?'Saved '+ago(lsGet('cdx-sync-at'))+' ✓':'Saving…')}</b></div>${SYNCERR?`<p class="acerr">${E(SYNCERR)}</p>`:''}`;
   if(ME.is_manager&&MYCLINIC)h+=`<div class="accode"><small>Clinic code — staff enter this to join</small><b>${E(MYCLINIC.join_code)}</b></div><div class="row"><button class="btn solid" data-ac="dash">📊 Staff dashboard</button><button class="btn" data-cfg="1">⚙️ Clinic setup</button></div>`;
   h+=note+`<div class="row"><button class="btn" data-ac="signout">Sign out</button></div>`+back+'<p class="fine" style="margin-top:28px;text-align:center"><button class="linkbtn danger" data-ac="delacct">Delete my account</button></p></div>';
   stage.innerHTML=h;
 }
-async function dashLoad(){
-  DASH={busy:true,rows:[],open:{}};dashDraw();
+let dashIv=null;
+async function dashLoad(quiet){
+  if(quiet&&DASH){DASH.busy=false}else{DASH={busy:true,rows:[],open:DASH&&DASH.open||{}};dashDraw()}
+  if(!dashIv){dashIv=setInterval(()=>{if(acctOpen&&DASH&&document.querySelector('.dash')&&document.visibilityState!=='hidden')dashLoad(true);else{clearInterval(dashIv);dashIv=null}},20000);if(dashIv.unref)dashIv.unref()}
   const [{data:ps,error:e1},{data:pg,error:e2}]=await Promise.all([SB.from('profiles').select('*').eq('clinic_id',ME.clinic_id),SB.from('progress').select('user_id,summary,updated_at').eq('clinic_id',ME.clinic_id)]);
   DASH.busy=false;DASH.err=e1||e2?sbErr(e1||e2):'';
   const by={};(pg||[]).forEach(r=>by[r.user_id]=r);
@@ -2524,7 +2526,7 @@ async function dashLoad(){
 }
 function ago(t){if(!t)return 'never';const m=Math.round((Date.now()-new Date(t))/60000);return m<2?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' hr ago':Math.round(m/1440)+' days ago'}
 function dashDraw(){
-  acctOpen=true;const E=soEsc;let h=`<div class="cfgbox acct dash"><h2>📊 Staff dashboard</h2><p class="fine">${E(MYCLINIC?MYCLINIC.name:'')} · clinic code <b>${E(MYCLINIC?MYCLINIC.join_code:'')}</b></p>`;
+  acctOpen=true;const E=soEsc;let h=`<div class="cfgbox acct dash"><h2>📊 Staff dashboard</h2><p class="fine">${E(MYCLINIC?MYCLINIC.name:'')} · clinic code <b>${E(MYCLINIC?MYCLINIC.join_code:'')}</b> · <button class="linkbtn" data-ac="dash">↻ Refresh</button></p><p class="fine" style="margin-top:-6px">Updates every 20 seconds while this screen is open.</p>`;
   if(DASH.busy)h+='<p class="fine">Loading your team…</p>';
   if(DASH.err)h+=`<p class="acerr">${E(DASH.err)}</p>`;
   if(!DASH.busy&&DASH.rows.length<2)h+='<p class="fine">No staff yet. Share your clinic code — each person signs in, taps “Join my clinic” and enters it.</p>';
