@@ -2135,9 +2135,10 @@ function vetCat(size){const S=STK.cat,c='#ff2e7e',AQc='#00d1c1',st=d=>`<path d="
   return `<svg viewBox="0 0 120 120" width="${size}" height="${size}" role="img" aria-label="Stick cat wearing a stethoscope"><circle cx="60" cy="60" r="60" fill="#000"/>`
    +`<g fill="none" stroke="${c}" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">${S.s.concat([STK_BODY]).map(st).join('')}</g><g fill="${c}">${(S.f||[]).map(st).join('')}</g>${stkEyes(...(S.e||[46,9]),c)}`
    +`<g fill="none" stroke="${AQc}" stroke-width="3" stroke-linecap="round"><path d="M44 64 C42 80 54 84 60 84 C66 84 78 80 76 64"/><path d="M74 78 C84 84 86 94 80 100"/></g><circle cx="44" cy="63" r="2.6" fill="${AQc}"/><circle cx="76" cy="63" r="2.6" fill="${AQc}"/><circle cx="79" cy="103" r="5.5" fill="#000" stroke="${AQc}" stroke-width="3"/><circle cx="79" cy="103" r="1.8" fill="${AQc}"/></svg>`}
+let CFGMSG='';
 function cfgDraw(){
   const f=(id,label,val,help,type)=>`<label class="cfgf"><span>${label}</span><input id="${id}" type="${type||'text'}" value="${soEsc(String(val||''))}" ${type==='tel'?'inputmode="numeric" maxlength="8"':''}><small>${help}</small></label>`;
-  let h=`<div class="cfgbox"><h2>⚙️ Clinic setup</h2><p class="fine">These change the wording staff see everywhere in VetPawzzle on this phone. Leave a box as it is to keep the Cody wording.</p>`;
+  let h=`<div class="cfgbox"><h2>⚙️ Clinic setup</h2>${CFGMSG?`<p class="acmsg">${soEsc(CFGMSG)}</p>`:''}<p class="fine">These change the wording staff see everywhere in VetPawzzle on this phone. Leave a box as it is to keep the Cody wording.</p>`;
   h+=f('cfg-name','Clinic name',CFG.name,'Replaces “Cody Veterinary Hospital” in scripts and SOPs.');
   h+=f('cfg-sw','Practice software',CFG.software,'Replaces “Pulse”.');
   h+=f('cfg-ph','Online pharmacy',CFG.pharmacy,'Replaces “Covetrus”.');
@@ -2145,7 +2146,7 @@ function cfgDraw(){
   h+=`<div class="cfgf"><span>Clinic type</span><div class="roles">${[['small','🐶🐱 Small animal'],['mixed','🐶🐱🐴🐄 Mixed animal']].map(([k,l])=>`<button data-clinic="${k}" class="${CLINIC===k?'on':''}">${l}</button>`).join('')}</div><small>Small animal hides horse and cattle content. Each type keeps its own progress.</small></div>`;
   h+=`<div class="cfgf"><span>SOP content</span><div class="roles">${[['cody','Our clinic’s SOPs (Cody)'],['starter','Starter SOPs (any clinic)']].map(([k,l])=>`<button data-sp="${k}" class="${soPack===k?'on':''}">${l}</button>`).join('')}</div><small>Starter SOPs avoid Cody-only details like doctor names and booking rules.</small></div>`;
   h+=f('cfg-pin','Manager PIN',CFG.pin,'4–8 digits. Needed to turn on Manager mode on this phone.','tel');
-  h+=`<div class="row"><button class="btn solid" data-a="cfgsave">Save setup</button><button class="btn" data-a="cfgreset">Back to Cody defaults</button></div></div>`;
+  h+=`<div class="row"><button class="btn solid" data-a="cfgsave">Save setup</button><button class="btn" data-a="cfgreset">Back to Cody defaults</button></div><div class="row"><button class="btn" data-a="cfgdone">← Done</button></div></div>`;
   stage.innerHTML=h;
 }
 function roleDraw(){
@@ -2158,7 +2159,7 @@ function roleDraw(){
   if(!(typeof ME!=='undefined'&&ME&&ME.clinic_id))h+='<p class="fine">Sign in and join your clinic so your manager can confirm your role.</p>';
   stage.innerHTML=h;
 }
-function acctRefresh(){const sl=typeof document!=='undefined'&&document.getElementById&&document.getElementById('acctslot');if(sl)sl.innerHTML=acctCard()}
+function acctRefresh(){try{const sl=typeof document!=='undefined'&&document.getElementById&&document.getElementById('acctslot');if(sl)sl.innerHTML=acctCard()}catch(_){}}
 function roleChip(){acctRefresh();const r=myRole(),c=$('#rolechip');if(c){c.textContent=isMgr()?'🔑 Manager · all unlocked':r?RNAME[r]+' · '+TRACK[myLevel()].replace(': The Tech Track',''):'👉 Pick your role';if(c.classList)c.classList.toggle('need',!r)}}
 function lockedDraw(lv){stage.innerHTML=`<div class="mq lockbox"><span class="tag">Locked</span><p>🔒 ${lockMsg(lv)}</p></div><div class="row"><button class="btn solid" data-a="golearn">Go to Onboarding</button></div>`}
 
@@ -2540,18 +2541,22 @@ async function acctAct(e){
 }
 /* Managers' clinic setup is shared with the whole clinic */
 async function sbSaveClinic(){
-  if(!SB||!ME||!ME.is_manager||!MYCLINIC)return;
+  if(!SB||!ME||!ME.is_manager||!MYCLINIC)return false;
   const {error}=await SB.from('clinics').update({name:CFG.name,clinic_type:CLINIC,settings:{software:CFG.software,pharmacy:CFG.pharmacy,payplan:CFG.payplan}}).eq('id',MYCLINIC.id);
-  if(error)say('Saved on this phone, but not shared: '+sbErr(error));else{MYCLINIC.name=CFG.name;MYCLINIC.clinic_type=CLINIC}
+  if(error)return false;MYCLINIC.name=CFG.name;MYCLINIC.clinic_type=CLINIC;return true
 }
 
 stage.addEventListener('click',e=>{
   if(e.target.closest('[data-ac],[data-acrole],[data-actype],[data-dset],[data-dopen],[data-drm]')){acctAct(e);return}
-  const cf=e.target.closest('[data-cfg]');if(cf&&isMgr())return cfgDraw();
+  const cf=e.target.closest('[data-cfg]');if(cf&&isMgr()){CFGMSG='';return cfgDraw()}
   if(e.target.closest('[data-a="cfgsave"]')&&isMgr()){const v=id=>(document.getElementById(id)||{}).value;const pin=(v('cfg-pin')||'').trim();
-    if(!/^\d{4,8}$/.test(pin)){say('PIN must be 4–8 digits');return}
+    if(!/^\d{4,8}$/.test(pin)){CFGMSG='⚠️ The manager PIN must be 4–8 numbers.';cfgDraw();try{window.scrollTo(0,0)}catch(_){}return}
     CFG={name:(v('cfg-name')||'').trim()||CFG_DEF.name,software:(v('cfg-sw')||'').trim()||CFG_DEF.software,pharmacy:(v('cfg-ph')||'').trim()||CFG_DEF.pharmacy,payplan:(v('cfg-pp')||'').trim()||CFG_DEF.payplan,pin};
-    cfgSave();sbSaveClinic();say('Clinic setup saved',1);return cfgDraw()}
+    cfgSave();CFGMSG='✅ Saved on this phone.';cfgDraw();try{window.scrollTo(0,0)}catch(_){}
+    if(typeof ME!=='undefined'&&ME&&ME.is_manager&&MYCLINIC){sbSaveClinic().then(ok=>{CFGMSG=ok?'✅ Saved — every staff phone in your clinic will get these settings.':'⚠️ Saved on this phone, but not shared to the clinic. Check your internet and tap Save again.';if(document.querySelector('.cfgbox'))cfgDraw()})}
+    return}
+  if(e.target.closest('[data-a="cfgdone"]')){CFGMSG='';return roleDraw()}
+  if(e.target.closest('[data-a="cfgsave"],[data-a="cfgreset"]')&&!isMgr()){say('Sign in as manager or turn on Manager mode first');return}
   if(e.target.closest('[data-a="cfgreset"]')&&isMgr()){if(!window.confirm('Put every setup box back to the Cody wording? Your PIN stays the same.'))return;CFG=Object.assign({},CFG_DEF,{pin:CFG.pin});cfgSave();say('Back to Cody defaults');return cfgDraw()}
   if(e.target.closest('.cfgbox')&&e.target.closest('[data-sp]')&&isMgr()){soPack=e.target.closest('[data-sp]').dataset.sp;try{localStorage.setItem('cdx-pack',soPack)}catch(_){}for(const k in SEEN)delete SEEN[k];return cfgDraw()}
   const mg=e.target.closest('[data-mgr]');if(mg){if(isMgr()){try{localStorage.removeItem('cdx-mgr')}catch(_){}say('Manager mode off')}else{const pin=(window.prompt('Manager PIN')||'').trim();if(pin!==mgrPin()){say(pin?'That PIN didn’t match':'');return}try{localStorage.setItem('cdx-mgr','1')}catch(_){}say('Manager mode on — everything unlocked',1)}
