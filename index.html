@@ -13,6 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="VetPawzzle">
 <meta name="theme-color" content="#000000">
 <meta name="robots" content="noindex">
+<script>if('serviceWorker' in navigator&&location.protocol==='https:'){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -137,7 +138,10 @@ main{max-width:560px;margin:0 auto;padding:18px 16px 40px}
 .vxh{font:400 20px 'Lilita One',sans-serif;margin:16px 0 2px}
 .soinit{display:flex;align-items:center;gap:10px;margin:6px 0 4px}.soinit label{font-weight:800}.soinit input{width:90px;font:800 18px Nunito,sans-serif;padding:8px 10px;border:2px solid #222;border-radius:10px;text-transform:uppercase}
 .solist{list-style:none;padding:0;margin:0}.solist button{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:#fff;border:1px solid #e3e3e8;border-radius:12px;padding:10px;margin:6px 0;font:600 14px/1.35 Nunito,sans-serif;color:#222}.solist button.on{background:#eafaf7;border-color:#00d1c1}.solist .sobox{flex:0 0 22px;height:22px;border:2px solid #999;border-radius:6px;text-align:center;font-weight:900;color:#00a99d}.solist button.on .sobox{border-color:#00a99d}.solist em{display:block;font-style:normal;font-size:12px;color:#00a99d;margin-top:2px}
-.rolehi{text-align:center;margin:0 0 16px}.rolehi .rolewave{line-height:0}.rolehi .rolewave svg{display:inline-block}.rolehi h2{font:400 32px/1.1 'Lilita One',sans-serif;margin:6px 0 8px;color:inherit}.rolehi p{margin:0;font:700 18px/1.45 Nunito,sans-serif;color:inherit}.rolehi p b{font-size:20px;color:#ff2e7e}
+.rolehi{text-align:center;margin:0 0 16px}.rolehi .rolewave{line-height:0}.rolehi .rolewave svg{display:inline-block}.rolehi h2{font:400 32px/1.1 'Lilita One',sans-serif;margin:6px 0 8px;color:inherit}.acctcard{display:block;width:100%;max-width:520px;margin:4px auto 14px;text-align:left;padding:12px 16px;border-radius:16px;border:2px solid var(--aqua);background:transparent;color:inherit;font:inherit;cursor:pointer}.acctcard b{display:block;font-size:17px}.acctcard span{display:block;opacity:.8;font-size:14px;margin-top:2px}.acctcard.need{border-style:dashed}.acerr{color:#ff2e7e;font-weight:800}.acmsg{color:var(--aqua);font-weight:800}.acrow{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(127,127,127,.25)}.accode{text-align:center;margin:16px 0;padding:12px;border-radius:16px;border:2px dashed var(--acc)}.accode small{display:block;opacity:.8}.accode b{font:400 34px 'Lilita One',sans-serif;letter-spacing:.18em}.linkbtn{background:none;border:none;color:var(--aqua);font:inherit;font-weight:800;text-decoration:underline;cursor:pointer;padding:0}.dcard{border:2px solid rgba(127,127,127,.35);border-radius:16px;padding:12px 14px;margin:12px 0}.dtop{display:flex;justify-content:space-between;gap:8px}.dtop span{opacity:.8;font-size:14px}.dmeta{font-size:14px;opacity:.85;margin:4px 0}.dpath{margin:8px 0}.dpath span{font-size:14px;font-weight:700}.dbar{height:8px;border-radius:8px;background:rgba(127,127,127,.25);overflow:hidden;margin:3px 0}.dbar i{display:block;height:100%;background:var(--aqua)}.dpath small{opacity:.8}.dctl{justify-content:flex-start;margin-top:8px}.dctl button{font-size:13px;padding:6px 10px}.dtext{white-space:pre-wrap;font-size:12px;max-height:320px;overflow:auto;background:rgba(127,127,127,.12);padding:10px;border-radius:10px}
+.cfgbox{max-width:520px;margin:0 auto;text-align:left}.cfgbox h2{font:400 26px 'Lilita One',sans-serif;text-align:center;margin:6px 0}.cfgf{display:block;margin:14px 0}.cfgf>span{display:block;font-weight:800;margin-bottom:4px}.cfgf input{width:100%;box-sizing:border-box;font:600 16px Nunito,sans-serif;padding:10px 12px;border-radius:12px;border:2px solid var(--acc);background:transparent;color:inherit}.cfgf small{display:block;opacity:.75;margin-top:4px}.cfgf .roles{justify-content:flex-start}
+.clinicpick{margin:18px 0 4px;text-align:center}.clinicpick h3{font:400 22px 'Lilita One',sans-serif;margin:0 0 8px}.clinicpick .roles{justify-content:center}
+.rolehi p{margin:0;font:700 18px/1.45 Nunito,sans-serif;color:inherit}.rolehi p b{font-size:20px;color:#ff2e7e}
 .rolepick .pcard{position:relative;border:0;padding:18px 18px 18px 18px;color:#111;box-shadow:0 4px 0 rgba(0,0,0,.18)}.rolepick .pcard b{display:block;font:400 30px 'Lilita One',sans-serif}.rolepick .pcard span{color:#111;font-weight:700}.rolepick .pcard em{display:block;font-style:normal;font-weight:900;margin:2px 0 4px}.rolepick .pcard i{position:absolute;right:16px;top:20px;font-style:normal;font:900 15px Nunito,sans-serif;background:#111;color:#fff;border-radius:999px;padding:6px 12px}
 .rolepick .rc-front{background:#ff6b6b}.rolepick .rc-assistant{background:#00d1c1}.rolepick .rc-tech{background:#a77bff}.rolepick .pcard.cur{outline:4px solid #ffd23f;outline-offset:2px}
 #rolechip.need{background:#ffd23f;color:#111;border-color:#ffd23f;animation:rpulse 1.4s ease-in-out infinite}@keyframes rpulse{0%,100%{box-shadow:0 0 0 0 rgba(255,210,63,.7)}50%{box-shadow:0 0 0 8px rgba(255,210,63,0)}}
@@ -221,7 +225,7 @@ main{max-width:560px;margin:0 auto;padding:18px 16px 40px}
 .zw.big .horse{width:200%;max-width:none}
 .splab{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-weight:800;font-size:15px}
 .splab button{min-height:40px;padding:6px 14px;border:2px solid var(--ink);border-radius:10px;font-weight:800}
-.horse [data-r]{cursor:pointer;stroke:#1a1a1a;stroke-width:2.2;stroke-linejoin:round;transition:fill .2s}
+.horse [data-r]{cursor:pointer;stroke:rgba(40,28,20,.42);stroke-width:1.4;vector-effect:non-scaling-stroke;stroke-linejoin:round;transition:fill .2s}
 .horse [data-r].flash{animation:fl .45s ease-in-out 3}
 @keyframes fl{50%{fill:#ffffff}}
 .pal{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
@@ -255,7 +259,6 @@ main{max-width:560px;margin:0 auto;padding:18px 16px 40px}
 .cl b{margin-right:6px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
-<script>if('serviceWorker' in navigator&&location.protocol==='https:'){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script>
 </head>
 <body>
 <header class="lid">
@@ -2152,7 +2155,7 @@ function roleDraw(){
   if(typeof ME!=='undefined'&&ME&&ME.is_manager&&ME.clinic_id)h+=`<div class="clinicpick"><h3>Manager</h3><div class="roles"><button data-ac="dash">📊 Staff dashboard</button><button data-cfg="1">⚙️ Clinic setup</button></div><p class="fine">You’re a manager on your account, so everything is unlocked.</p></div>`;
   else h+=`<div class="clinicpick"><h3>Manager or trainer?</h3><div class="roles"><button data-mgr="1" class="${isMgr()?'on':''}">${isMgr()?'🔑 Manager mode is ON — tap to turn off':'🔑 Manager mode'}</button>${isMgr()?'<button data-cfg="1">⚙️ Clinic setup</button>':''}</div><p class="fine">${isMgr()?'Every tab, module and level is unlocked on this phone. Turn it off to see exactly what your role sees.':'Unlocks everything to preview and test. Needs the manager PIN.'}</p></div>`;
   h+=isMgr()?`<div class="clinicpick"><h3>What kind of clinic?</h3><div class="roles">${[['small','🐶🐱 Small animal'],['mixed','🐶🐱🐴🐄 Mixed animal']].map(([k,l])=>`<button data-clinic="${k}" class="${CLINIC===k?'on':''}">${l}</button>`).join('')}</div><p class="fine">${SMALL()?'Dogs, cats & pocket pets only — horse and cattle questions are hidden.':'Dogs, cats, horses & cattle.'} Each setting keeps its own training progress.</p></div>`:`<p class="fine" style="text-align:center;margin-top:16px">Clinic: <b>${SMALL()?'🐶🐱 Small animal':'🐶🐱🐴🐄 Mixed animal'}</b> · set by your manager</p>`;
-  h+='<p class="fine">Honor system for now — once logins arrive, your manager confirms your role.</p>';
+  if(!(typeof ME!=='undefined'&&ME&&ME.clinic_id))h+='<p class="fine">Sign in and join your clinic so your manager can confirm your role.</p>';
   stage.innerHTML=h;
 }
 function roleChip(){const r=myRole(),c=$('#rolechip');if(c){c.textContent=isMgr()?'🔑 Manager · all unlocked':r?RNAME[r]+' · '+TRACK[myLevel()].replace(': The Tech Track',''):'👉 Pick your role';if(c.classList)c.classList.toggle('need',!r)}}
