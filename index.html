@@ -1684,7 +1684,7 @@ const TOX=[
  ['Japanese yew clippings',['Cattle'],'Sudden heart failure']
 ].map(([n,s,e])=>({n,s,e}));
 const SAFE={Cattle:['Grass hay','Clean water','Free-choice mineral','Corn silage','Range cubes'],Dog:['Plain cooked chicken','Carrots','Green beans','Blueberries','Plain white rice','Boston fern'],Cat:['Plain cooked chicken','Plain white rice','Spider plant','Boston fern','Cat grass'],Horse:['Timothy hay','Carrots','Apple slices','Plain oats']};
-const TNOTE='When in doubt, call the vet. ASPCA Animal Poison Control: (888) 426-4435 (a fee may apply).';
+const TNOTE='How dangerous it is depends on how much they ate and the animal’s size. When in doubt, call the vet. ASPCA Animal Poison Control: (888) 426-4435 (a fee may apply).';
 function gToxins(r,spp){
   const sp=pick(r,spp||(SMALL()?['Dog','Cat']:['Dog','Dog','Cat','Cat','Horse','Horse','Cattle','Cattle'])),tox=TOX.filter(t=>t.s.includes(sp)),t=pick(r,tox),k=r();
   if(k<.35){const safe=r()<.4;const item=safe?pick(r,SAFE[sp]):t.n;
@@ -1737,7 +1737,7 @@ function gMathRole(role,only,skip){return r=>{const keys=Object.keys(MQ).filter(
   const f=v=>Q.unit==='$'?'$'+v.toFixed(2):(k==='tabs'?tabTxt(v):fx(v,2))+' '+Q.unit,a=f(Q.ans),step=k==='tabs'?.25:Math.max(.1,+(Q.ans*.1).toFixed(1));
   const c=[Q.ans*2,Q.ans/2,Q.ans+step,Q.ans-step,Q.ans*1.5,Q.ans+2*step].filter(v=>v>0).map(v=>k==='tabs'?Math.round(v*4)/4:v).map(f);
   return{cat:'Math Camp',q,a,ch:shuffle(r,[a,...shuffle(r,[...new Set(c)].filter(x=>x!==a)).slice(0,3)]),why:Q.steps.join(' → ')}}}
-const FLEX_SOPS=['Checking in an appointment','Discharging a patient'];
+const FLEX_SOPS=['Checking in an appointment','Discharging a patient','Checking a client out'];
 [...CODY_SOPS,...SOPS].forEach(s=>{if(FLEX_SOPS.includes(s.t))s.flex=true});
 const PATHS=[
  {id:'front',lv:0,t:'Critter Liaison — CSR Week 1',mods:[['Abbreviations',gTermsCat('abbr'),8],['Checking in an appointment',gSopOne('Checking in an appointment'),5],['Phone calls about sick pets',gSopOne('Answering a phone call about a sick pet'),5],['Toxins every caller asks about',r=>gToxins(r,['Dog','Cat']),8],['Discharging a patient',gSopOne('Discharging a patient'),5],['CSR Math Camp',gMathRole('front',null,['farm']),5]]},
@@ -1847,6 +1847,7 @@ const CSR_PHONES=QS([
   ['A client wants to drop off. When should they come in?','As early in the day as possible',['Right before we close','Whenever is easiest for them','Only at lunch'],'The earlier they drop off, the easier it is for us to fit the pet in.'],
   ['A client is dropping off their cat. What do you give them?','The drop-off form, so they write down a clear history',['Nothing — the doctor will call','A price list','The discharge instructions'],'A clear written history helps the doctor when the owner isn’t there.'],
   ['On the drop-off form, what do you ask about diagnostics?','Whether they’re okay with us running diagnostics before the doctor calls',['Nothing — we always call first','Whether they want the cheapest option','Whether they have pet insurance'],'Asking up front lets the doctor start bloodwork or X-rays without waiting to reach the owner.'],
+  ['A client says their 90-lb Lab ate one chocolate chip cookie. What matters most?','How much and what kind of chocolate, how big the dog is, and when it happened — then check with the vet',['Nothing — chocolate is always fine','Chocolate is always an emergency, no matter what','Only the dog’s age'],'Toxicity depends on how much they ate and the animal’s size. A big dog with a tiny bit of milk chocolate is very different from a small dog with dark chocolate.'],
   ['A drop-off client asks, “What time will the doctor see my dog?” What do you say?','We triage throughout the day and see the most critical patients first, so we can’t promise a time — we’ll call with updates',['“At 2 o’clock.”','“First thing, I promise.”','“Right after lunch.”'],'Never promise a time. When the doctor sees them depends on how serious their concern is compared to the rest of the day.'],
   ['A drop-off client asks when they can pick up their pet. What do you tell them?','Usually before we close — we’ll call when they’re ready',['Tomorrow morning','Whenever they want, even after hours','In exactly 2 hours'],'Drop-off patients are usually discharged before closing.'],
   ['A client’s dog was bitten by a rattlesnake and they ask what it will cost. What do you tell them?','About $1,000 — we use antivenin in every case, and they should come in now',['About $100 for a shot','Nothing — the vaccine covers it','We can’t say until next week'],'Rattlesnake bites are emergencies. We use antivenin in 100% of cases, so it runs about $1,000.']]);
@@ -1883,13 +1884,14 @@ const CSR_REFILL=QS([
   ['Where can a client order their pet’s meds and food online from us?','Our Covetrus online pharmacy',['Only Chewy','Amazon','We don’t have an online option'],'Point clients to our Covetrus online pharmacy first.'],
  ['You’re handing a client their meds. What do you check?','That the bag holds the right medication',['Only the price tag','The client’s ID','Nothing'],'Always double-check the bag.']]);
 const CSR_PAY=QS([
- ['Which payments do we accept?','Visa, Mastercard, Amex, Discover, CareCredit, Cherry and cash',['Only cash','Held checks paid over 3 months','IOUs for regular clients'],'No held checks or held credit cards.'],
- ['A client asks about a payment plan. What do you offer?','Cherry — or CareCredit',['An in-house payment plan','A held check','Pay next month'],'Payment plans are through Cherry only.'],
+ ['Which payments do we accept?','Cash, checks, Visa, Mastercard, Amex, Discover, CareCredit and Cherry',['Only cash and cards','Only cash','IOUs for anyone who asks'],'We take cash, checks, the major cards, CareCredit and Cherry.'],
+ ['A good, long-time client asks us to hold a check or card until payday. Can we?','Yes — we can hold checks or cards for good clients',['Never — no one gets a held check','Yes — for any client who asks','Only for brand-new clients'],'Held checks and held cards are only for good clients. If you’re not sure, ask the manager.'],
+ ['A client asks about a payment plan. What do you offer?','Cherry or CareCredit',['An in-house payment plan','An IOU','Pay whenever they can'],'Payment plans go through Cherry or CareCredit.'],
  ['When is payment due?','At the time of service',['Within 30 days','Whenever the client can','At the next visit'],'Payment is expected at the time of service.'],
  ['A client asks how much a spay costs. What do you say?','Give the basic price as a “minimum” for the “routine procedure”',['Give an exact final price','Refuse to give any price','Make up a price'],'Only basics, unless a doctor approved an estimate.'],
  ['A client asks for a quote on a complicated surgery.','Only a doctor-approved estimate — offer to get one',['Guess a price','Quote the routine spay price','Tell them it’s free'],'Quotes beyond basics need a doctor’s estimate.'],
  ['A client alert in Pulse says not to book this client. What do you do?','Refer the client to Leslie',['Book them anyway','Ignore the alert','Ask another CSR to book them'],'Always pay attention to client alerts.'],
- ['A client says, “Just bill me.” What do you say?','“Our policies have changed — we collect as services are given. How would you like to take care of your bill today?”',['“Sure, pay whenever.”','“I’ll hold your check for 3 months.”','“You can’t leave.”'],'Kind, firm and the same for everyone.'],
+ ['A client says, “Just bill me.” What do you say?','“Our policies have changed — we collect as services are given. How would you like to take care of your bill today?”',['“Sure, pay whenever.”','“We’ll mail you a bill next month.”','“You can’t leave.”'],'Kind, firm and the same for everyone.'],
  ['Not sure about a billing question?','Ask the manager or a doctor',['Guess','Tell the client it’s free','Make the client decide'],'When unsure, ask.']]);
 const CSR_SURGDAY=QS([
  ['What do you tell a surgery client about breakfast?','A tiny breakfast is okay — about ¼ of the normal amount',['No food or water after midnight','A full breakfast','Double breakfast'],'About ¼ of the normal breakfast.'],
