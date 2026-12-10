@@ -42,8 +42,8 @@ h1{font:400 clamp(26px,7vw,40px)/1.05 "Lilita One",sans-serif;margin:0;letter-sp
 .tabs button:last-child::after{display:none}
 
 .tabs{align-items:flex-end;padding-top:12px;margin-top:6px!important}.tabs button[aria-selected=true]::before{content:'';position:absolute;left:50%;top:-11px;width:24px;height:24px;margin-left:-12px;border-radius:50%;background:inherit}.tabs button{min-height:44px!important}.tabs button[aria-selected=true]{min-height:56px!important;font-size:16px}
-[data-m=path]{--tc:#ff5a5f;--tx:#000}[data-m=triage]{--tc:#c6f432;--tx:#000}[data-m=sop]{--tc:#00d1c1;--tx:#000}[data-m=terms]{--tc:#ff2e7e;--tx:#fff}[data-m=team]{--tc:#ffd23f;--tx:#000}[data-m=words]{--tc:#ff7a1a;--tx:#000}[data-m=paint]{--tc:#a77bff;--tx:#000}
-[data-m=numbers]{--tc:#3ccf91;--tx:#000}[data-m=dx]{--tc:#4d96ff;--tx:#000}[data-m=cross]{--tc:#ff6bd6;--tx:#000}[data-m=tet],[data-m=hunt]{--tc:#ffb020;--tx:#000}[data-m=escape]{--tc:#ffc2dc;--tx:#000}[data-m=rush]{--tc:#ff7a1a;--tx:#000}[data-m=case]{--tc:#7c4dff;--tx:#fff}[data-m=rx]{--tc:#8fe3ff;--tx:#000}[data-m=lab]{--tc:#1e8a4c;--tx:#fff}[data-m=sd]{--tc:#9b1c31;--tx:#fff}
+[data-m=path]{--tc:#ff5a5f;--tx:#000}[data-m=triage]{--tc:#c6f432;--tx:#000}[data-m=sop]{--tc:#00d1c1;--tx:#000}[data-m=terms]{--tc:#ff2e7e;--tx:#fff}[data-m=team]{--tc:#ffd23f;--tx:#000}[data-m=words]{--tc:#ff7a1a;--tx:#000}[data-m=paint]{--tc:#b48cff;--tx:#000}
+[data-m=numbers]{--tc:#22d68a;--tx:#000}[data-m=dx]{--tc:#2f8cff;--tx:#fff}[data-m=cross]{--tc:#ff6bd6;--tx:#000}[data-m=tet],[data-m=hunt]{--tc:#ffb020;--tx:#000}[data-m=escape]{--tc:#ffc2dc;--tx:#000}[data-m=rush]{--tc:#ff7a1a;--tx:#000}[data-m=case]{--tc:#9b6bff;--tx:#fff}[data-m=rx]{--tc:#4fd8ff;--tx:#000}[data-m=lab]{--tc:#7bdc2a;--tx:#000}[data-m=sd]{--tc:#ff2d55;--tx:#fff}
 main{max-width:560px;margin:0 auto;padding:18px 16px 40px}
 .rule{color:var(--mute);font-size:15px;margin:0 0 14px;text-align:center}
 .rule{font-size:16.5px;font-weight:700;line-height:1.4}
@@ -164,13 +164,17 @@ main{max-width:560px;margin:0 auto;padding:18px 16px 40px}
 .joinbar{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:calc(100% - 24px);max-width:536px;margin:10px auto 0;padding:10px 14px;border-radius:14px;background:#ffd23f;color:#111;border:0;text-align:left;font:inherit;cursor:pointer}.joinbar[hidden]{display:none}.joinbar b{font-size:15px}.joinbar span{font-size:13px;opacity:.85}
 .rolechip{min-height:44px;padding:8px 12px;border-radius:12px;border:2px solid #fff;color:#fff;font-weight:800;font-size:14px;white-space:nowrap}
 .tabs button{color:var(--tx,#000)}
-.tabs button.kl::after{right:auto;left:-10px}
-.tabs button:last-child.kl::after{display:block}
-.tabs button.ky1::after{top:30%}.tabs button.ky3::after{top:70%}
-.tabs button.kb::after{width:24px;height:24px;margin-top:-10px}.tabs button.kb.kl::after{left:-12px}.tabs button.kb.kr::after{right:-12px}
-.tabs button.ks::after{width:15px;height:15px;margin-top:-6px}.tabs button.ks.kl::after{left:-7px}.tabs button.ks.kr::after{right:-7px}
-.tabs button.tk:not([aria-selected=true]):not(.locked)::before{content:'';position:absolute;left:50%;top:-8px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:inherit}
-.tabs button.th:not([aria-selected=true]):not(.locked)::before{content:'';position:absolute;left:50%;top:-8px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--lid)}
+.tabs button.pzL::after{right:auto;left:-10px}
+.tabs button:last-child.pzL::after{display:block}
+.tabs button.pzY1::after{top:30%}.tabs button.pzY3::after{top:70%}
+.tabs button.pzB::after{width:24px;height:24px;margin-top:-10px}.tabs button.pzB.pzL::after{left:-12px}.tabs button.pzB.pzR::after{right:-12px}
+.tabs button.pzS::after{width:15px;height:15px;margin-top:-6px}.tabs button.pzS.pzL::after{left:-7px}.tabs button.pzS.pzR::after{right:-7px}
+.tabs button.pzK:not([aria-selected=true]):not(.locked)::before{content:'';position:absolute;left:50%;top:-8px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:inherit}
+.tabs button.pzH:not([aria-selected=true]):not(.locked)::before{content:'';position:absolute;left:50%;top:-8px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--lid)}
+.tabs{align-items:stretch!important}
+.tabs button,.tabs button[aria-selected=true]{min-height:56px!important;font-size:15px!important;padding:10px 20px!important}
+.tabs button[aria-selected=true]{box-shadow:inset 0 -5px 0 rgba(255,255,255,.55)}
+.tabs [data-m=escape]{display:inline-flex;align-items:center;gap:6px}.pzmini{display:inline-block;vertical-align:middle;flex:none}.tag .pzmini{vertical-align:-4px}
 .tabs button.locked{filter:saturate(.25) brightness(.7)}
 .tabs button.locked::before{content:'🔒 '}
 .tabs button.locked[aria-selected=true]::before{content:'🔒 ';position:static;width:auto;height:auto;margin:0;background:none;border-radius:0}
@@ -311,20 +315,20 @@ main{max-width:560px;margin:0 auto;padding:18px 16px 40px}
     <button class="new" id="new">New puzzle</button>
   </div>
   <nav class="tabs" role="tablist">
-    <button role="tab" data-m="path" class="kr ky2 tk">Onboarding</button>
-    <button role="tab" data-m="sop" class="kl ky1 th">SOPs</button>
-    <button role="tab" data-m="terms" class="kr ky3 kb th">Terms</button>
-    <button role="tab" data-m="triage" class="kl ky2 tk">Triage</button>
-    <button role="tab" data-m="team" class="kr ky1 ks th">Team Play</button>
-    <button role="tab" data-m="paint" class="kl ky3 tk">Paint by Parts</button>
-    <button role="tab" data-m="numbers" class="kr ky2 kb th">Math Camp</button>
-    <button role="tab" data-m="dx" class="kl ky1 tk">Diagnose it</button>
-    <button role="tab" data-m="rush" class="kr ky3 th">Shift Rush</button>
-    <button role="tab" data-m="case" class="kl ky2 kb tk">Case Files</button>
-    <button role="tab" data-m="rx" class="kr ky1 th">Pharmacy Check</button>
-    <button role="tab" data-m="lab" class="kl ky3 ks tk">Lab Bench</button>
-    <button role="tab" data-m="sd" class="kr ky2 th">Sudden Death</button>
-    <button role="tab" data-m="escape" class="kl ky1 kb tk">Pawzzi’s Escape</button>
+    <button role="tab" data-m="path" class="pzR pzY2 pzK">Onboarding</button>
+    <button role="tab" data-m="sop" class="pzL pzY1 pzH">SOPs</button>
+    <button role="tab" data-m="terms" class="pzR pzY3 pzB pzH">Terms</button>
+    <button role="tab" data-m="triage" class="pzL pzY2 pzK">Triage</button>
+    <button role="tab" data-m="team" class="pzR pzY1 pzS pzH">Team Play</button>
+    <button role="tab" data-m="paint" class="pzL pzY3 pzK">Paint by Parts</button>
+    <button role="tab" data-m="numbers" class="pzR pzY2 pzB pzH">Math Camp</button>
+    <button role="tab" data-m="dx" class="pzL pzY1 pzK">Diagnose it</button>
+    <button role="tab" data-m="rush" class="pzR pzY3 pzH">Shift Rush</button>
+    <button role="tab" data-m="case" class="pzL pzY2 pzB pzK">Case Files</button>
+    <button role="tab" data-m="rx" class="pzR pzY1 pzH">Pharmacy Check</button>
+    <button role="tab" data-m="lab" class="pzL pzY3 pzS pzK">Lab Bench</button>
+    <button role="tab" data-m="sd" class="pzR pzY2 pzH">Sudden Death</button>
+    <button role="tab" data-m="escape" class="pzL pzY1 pzB pzK">Pawzzi’s Escape</button>
   </nav>
   <button class="joinbar" id="joinbar" hidden><b>☁️ Join your clinic team</b><span>Tap here to sign in and enter your clinic code</span></button>
 </header>
@@ -1929,7 +1933,8 @@ const CSR_SCHED=QS([
  ['How long do you book a cat spay?','25 minutes',['10 minutes','45 minutes','2 hours'],'Cat spay is 25 minutes.'],
  ['How long do you book a dog spay?','45 minutes',['25 minutes','10 minutes','4 hours'],'Dog spay is 45 minutes.'],
  ['How long do you book a dog neuter?','30 minutes',['10 minutes','45 minutes','2 hours'],'Dog neuter is 30 minutes.'],
- ['A dog spay is also cryptorchid or needs a gastropexy. What changes?','Add 1 hour',['Nothing','Add 10 minutes','Book it as a dental'],'Cryptorchid or gastropexy adds 1 hour.'],
+ ['A dog neuter turns out to be a cryptorchid (a testicle retained in the belly). What changes?','Add 1 hour',['Nothing','Add 10 minutes','Book it as a spay instead'],'A cryptorchid neuter means going into the abdomen — add 1 hour.'],
+  ['A dog spay also needs a gastropexy. What changes?','Add 1 hour',['Nothing','Add 10 minutes','Book it as a dental'],'A gastropexy adds 1 hour.'],
  ['When are surgeries booked?','In the morning',['Any afternoon','Only Fridays','After 4 pm'],'Surgeries are AM appointments.'],
  ['How many dentals can each doctor have in a day?','2 at most',['5','No limit','1 a week'],'Dentals: 2 max per doctor.'],
  ['A vaccine appointment with no concerns — how long?','30 minutes',['10 minutes','1 hour','2 hours'],'30 minutes with no concerns; 1 hour+ with concerns.'],
@@ -2572,15 +2577,16 @@ function escStart(r){
   ES={scene:sk,r,its,need:Math.max(3,n-1),keys:0,cat:{x:22,y:236},at:null,q:null,state:'play',moves:0,busy:false};
   escDraw();
 }
+function pawzziMini(h,c){c=c||'#ff2e7e';const S=STK.cat;return `<svg class="pzmini" viewBox="-4 -8 128 136" height="${h}" aria-hidden="true"><g fill="none" stroke="${c}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">${S.s.concat([STK_BODY]).map(p=>`<path d="${p}"/>`).join('')}</g>${stkEyes(46,9,c)}<g fill="none" stroke="#00897f" stroke-width="6" stroke-linecap="round"><path d="M44 64 C42 80 54 84 60 84 C66 84 78 80 76 64"/></g></svg>`}
 function escCatSvg(){const S=STK.cat,c='#ff2e7e',A='#00d1c1';
-  return `<g id="esccat" style="transform:translate(${ES.cat.x-21}px,${ES.cat.y-45}px);transition:transform .55s cubic-bezier(.4,1.6,.5,1)"><g id="esccatb" class="${ES.anim||''}"><g transform="scale(.36)"><g fill="none" stroke="${c}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">${S.s.concat([STK_BODY]).map(p=>`<path d="${p}"/>`).join('')}</g>${stkEyes(46,9,c)}<g fill="none" stroke="${A}" stroke-width="4.5" stroke-linecap="round"><path d="M44 64 C42 80 54 84 60 84 C66 84 78 80 76 64"/></g></g></g></g>`}
+  return `<g id="esccat" style="transform:translate(${ES.cat.x-30}px,${ES.cat.y-64}px);transition:transform .55s cubic-bezier(.4,1.6,.5,1)"><g id="esccatb" class="${ES.anim||''}"><g transform="scale(.5)"><g fill="none" stroke="${c}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">${S.s.concat([STK_BODY]).map(p=>`<path d="${p}"/>`).join('')}</g>${stkEyes(46,9,c)}<g fill="none" stroke="${A}" stroke-width="4.5" stroke-linecap="round"><path d="M44 64 C42 80 54 84 60 84 C66 84 78 80 76 64"/></g></g></g></g>`}
 function escItem(it,i){const H=HI[it.k],d=H.d.replace(/FILL/g,'var(--card)').replace(/="C"/g,`="${H.c}"`),done=it.st==='key'?'<circle r="25" fill="none" stroke="#3ccf91" stroke-width="3"/>':it.st==='x'?'<path d="M-16 -16 L16 16 M16 -16 L-16 16" stroke="#ff2e7e" stroke-width="3"/>':'';
   return `<g class="hit" data-ei="${i}" transform="translate(${it.x} ${it.y}) scale(1.3)" opacity="${it.st==='x'?.45:1}"><rect x="-22" y="-22" width="44" height="44" fill="transparent" stroke="none"/>${hArt(it.k)}${done}</g>`}
 function escDoor(){const open=ES.keys>=ES.need;
   return `<g class="hit" data-edoor="1"><rect x="364" y="100" width="32" height="92" rx="3" fill="${open?'#3ccf91':'var(--card)'}" fill-opacity="${open?.25:1}" stroke="${open?'#3ccf91':'var(--line)'}" stroke-width="2.6"/><circle cx="${open?370:389}" cy="148" r="2.5" fill="${open?'#3ccf91':'var(--line)'}"/><rect x="364" y="82" width="32" height="13" rx="2" fill="#ff2e7e"/><text x="380" y="92" text-anchor="middle" class="exitt">EXIT</text>${open?'':`<text x="380" y="136" text-anchor="middle" class="lockt">🔒</text>`}</g>`}
 function escDraw(){
   const S=HSCENES[ES.scene];
-  let h=`<div class="hunthd"><span class="tag">🐾 ${S.n} · Room ${ERUN.idx+1} of ${ERUN.route.length}</span><span class="esckeys">${'🔑'.repeat(ES.keys)}${'<i>🔑</i>'.repeat(Math.max(0,ES.need-ES.keys))}</span></div>`;
+  let h=`<div class="hunthd"><span class="tag">${pawzziMini(20,'#000')} ${S.n} · Room ${ERUN.idx+1} of ${ERUN.route.length}</span><span class="esckeys">${'🔑'.repeat(ES.keys)}${'<i>🔑</i>'.repeat(Math.max(0,ES.need-ES.keys))}</span></div>`;
   h+=`<div class="escroute">${ERUN.route.map((k,i)=>`<span class="${i<ERUN.idx||(i===ERUN.idx&&ES.state==='won')?'done':i===ERUN.idx?'now':''}">${i<ERUN.idx||(i===ERUN.idx&&ES.state==='won')?'✓ ':''}${ESC_SHORT[k]||HSCENES[k].n}</span>`).join('<b>›</b>')}</div>`;
   h+=`<svg class="huntsvg" viewBox="0 0 400 260" role="img" aria-label="${S.n}: help Pawzzi escape"><rect width="400" height="260" rx="16" fill="var(--card)"/><g fill="none" stroke="var(--line)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${S.bg}<path d="M360 192 L400 192"/></g>${escDoor()}${ES.its.map(escItem).join('')}${escCatSvg()}</svg>`;
   h+=`<div id="escq">${escPanel()}</div>`;
@@ -2608,7 +2614,7 @@ function escQuestion(i){
   const a=H.n,wr=others.slice(0,3).map(k=>HI[k].n);
   return {i,q:'Pawzzi found this. What is it?',a,ch:shuffle(r,[a,...wr]),show:true};
 }
-function escSetCat(x,y,cb){ES.cat={x,y};ES.moves++;if(ERUN)ERUN.moves++;const g=document.getElementById('esccat');if(g)g.style.transform=`translate(${x-21}px,${y-45}px)`;const bd=document.getElementById('esccatb');if(bd){bd.setAttribute('class','walk');setTimeout(()=>bd.setAttribute('class',''),600)}ES.busy=true;setTimeout(()=>{ES.busy=false;cb&&cb()},600)}
+function escSetCat(x,y,cb){ES.cat={x,y};ES.moves++;if(ERUN)ERUN.moves++;const g=document.getElementById('esccat');if(g)g.style.transform=`translate(${x-30}px,${y-64}px)`;const bd=document.getElementById('esccatb');if(bd){bd.setAttribute('class','walk');setTimeout(()=>bd.setAttribute('class',''),600)}ES.busy=true;setTimeout(()=>{ES.busy=false;cb&&cb()},600)}
 function escTap(i){
   if(!ES||ES.state!=='play'||ES.busy||ES.q)return;const it=ES.its[i];
   if(it.st){const p=document.getElementById('escq');if(p)p.innerHTML=`<p class="huntmsg">${it.st==='key'?'You already got a key here.':'That one’s locked. Try another tool.'}</p>`;return}
@@ -3281,6 +3287,7 @@ function start(){
 const fresh=()=>{seed=100000+Math.floor(Math.random()*900000);start()};
 try{const m=localStorage.getItem('pb-mode');if(START[m]&&document.querySelector('.tabs [data-m="'+m+'"]'))mode=m}catch(e){}
 $('#new').addEventListener('click',fresh);
+try{const et=document.querySelector('.tabs [data-m=escape]');if(et)et.innerHTML=pawzziMini(38,'#d6125f')+'<span>Pawzzi’s Escape</span>'}catch(_){}
 $('#rolechip').addEventListener('click',()=>{rolePick=true;start()});
 $('#joinbar').addEventListener('click',()=>{AC.err='';AC.msg='';AC.view='home';acctDraw();try{stage.scrollIntoView({block:'start'})}catch(_){}});
 $('#avbtn').addEventListener('click',()=>{avEdit=true;kibView=false;start()});

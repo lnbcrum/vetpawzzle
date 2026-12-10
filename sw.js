@@ -1,7 +1,7 @@
 /* VetPawzzle offline helper.
    Pages and icons: try the network first so updates show up right away;
    if there's no signal, use the copy saved last time. */
-const CACHE = 'vetpawzzle-v1';
+const CACHE = 'vetpawzzle-v2';
 const CORE = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
@@ -22,7 +22,7 @@ self.addEventListener('fetch', e => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return; // fonts, Supabase etc. go straight to the network
   e.respondWith(
-    fetch(req)
+    fetch(req, {cache: 'no-cache'}) // always check GitHub for a newer copy
       .then(res => {
         if (res && res.ok) {
           const copy = res.clone();
