@@ -216,6 +216,18 @@ main{max-width:560px;margin:0 auto;padding:18px 16px 40px}
 .kp button.go{grid-column:1/-1;background:var(--acc);border-color:var(--acc);color:var(--acx);font-size:20px}
 .mch{display:grid;gap:8px;max-width:340px;margin:12px auto 0}
 .mch button{min-height:52px;border-radius:12px;border:2px solid var(--line);background:var(--card);font-weight:800;font-size:18px}
+.ruhd{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800;font-size:17px;margin:0 0 10px;padding:10px 14px;border-radius:14px;background:var(--card);border:2px solid var(--line)}
+.rutime.low{color:#ff4f6d}.ruscore{color:var(--acc)}
+.rintro ul{margin:8px 0 12px;padding-left:20px;text-align:left}.rintro li{margin:4px 0}.rintro p{text-align:left}
+.ruflash{border-radius:12px;padding:10px 12px;margin:0 0 10px;font-weight:700;font-size:14px}.ruflash.ok{background:#3ccf9126;border:2px solid #3ccf91}.ruflash.no{background:#ff4f6d22;border:2px solid #ff4f6d}
+.rucards{display:grid;gap:10px}
+.rucard{border-radius:14px;background:var(--card);border:2px solid var(--line);overflow:hidden}.rucard.open{border-color:var(--acc)}
+.ruhead{display:flex;gap:10px;align-items:center;width:100%;padding:12px 14px 8px;background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.rue{font-size:26px;line-height:1}.rut{font-weight:800;font-size:16px}
+.rubar{height:7px;margin:0 14px 12px;border-radius:9px;background:var(--line);overflow:hidden}.rubar i{display:block;height:100%;border-radius:9px;transition:width .2s linear}
+.ruq{padding:0 14px 14px}.ruq p{margin:0 0 8px;font-weight:700}
+.ruch{display:block;width:100%;text-align:left;margin:6px 0 0;padding:11px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:inherit;font:inherit;font-weight:600;font-size:15px;cursor:pointer}
+.rureview{text-align:left}.rurev{border-top:1px solid var(--line);padding:10px 0}.rurev span{font-weight:800}.rurev p{margin:6px 0 0;font-size:14px}.rurev s{opacity:.7}
 .mfb{margin-top:12px;border-radius:14px;padding:14px 16px;font-weight:700}
 .mfb.ok{background:var(--aqua);color:#000}.mfb.no{background:var(--red);color:#fff}
 .mfb ol{margin:8px 0 0;padding-left:20px;font-weight:600}
@@ -280,12 +292,10 @@ main{max-width:560px;margin:0 auto;padding:18px 16px 40px}
     <button role="tab" data-m="terms">Terms</button>
     <button role="tab" data-m="triage">Triage</button>
     <button role="tab" data-m="team">Team Play</button>
-    <button role="tab" data-m="words">Words</button>
     <button role="tab" data-m="paint">Paint by Parts</button>
     <button role="tab" data-m="numbers">Math Camp</button>
     <button role="tab" data-m="dx">Diagnose it</button>
-    <button role="tab" data-m="cross">Crossword</button>
-    <button role="tab" data-m="hunt">Clinic Hunt</button>
+    <button role="tab" data-m="rush">Shift Rush</button>
     <button role="tab" data-m="escape">Pawzzi’s Escape</button>
   </nav>
   <button class="joinbar" id="joinbar" hidden><b>☁️ Join your clinic team</b><span>Tap here to sign in and enter your clinic code</span></button>
@@ -333,6 +343,7 @@ const RULES={
  numbers:'Real clinic math — dose, mL, fluids, scripts, invoices and more. Practice only, not dosing guidance for any specific drug.',
  tet:'Stack the falling blocks to fill rows — every full row is a patient discharged. ◀ ▶ move, ⟳ rotates, ▼ drops faster, ⤓ drops all the way. Or swipe the board: tap to rotate, swipe down to drop.',
  hunt:'Scavenger hunt! Read the clue, then tap the item you’d use for it. You have 75 seconds and 2 wrong taps per clue, and a wrong tap won’t tell you what you hit. CSRs hunt the front desk and exam room; assistants add treatment, lab and radiology; techs add the surgery suite and instruments. Find Pawzzi, our hiding stick cat, for bonus kibbles.',
+ rush:'A 90-second shift: problems pop up and their timers keep running. Handle the most urgent first — miss an emergency and you lose a heart.',
  escape:'Help Pawzzi, our stick cat, escape! Tap a tool to walk Pawzzi to it, then answer what it is or what it’s for. Each right answer earns a key — collect enough to unlock the EXIT. A wrong answer locks that tool, and you can only afford one per room. Each EXIT leads to the next room — get Pawzzi all the way through the clinic for a big bonus.',
  cross:'A fresh vet crossword every time. Tap a square (tap again to switch Across/Down) and type.',
  dx:'Clues are revealed one at a time, hardest first. Guess the diagnosis, drug, breed or toxin in as few clues as you can. A wrong guess reveals the next clue. (For fun, not medical advice!)'
@@ -2586,8 +2597,110 @@ function escExit(){if(!ES||ES.state!=='play'||ES.busy||ES.q)return;
 }
 
 /* ---------- shell ---------- */
-const START={path:pathsStart,triage:triageStart,sop:sopStart,terms:termsStart,team:teamStart,words:wordsStart,paint:paintStart,numbers:numbersStart,dx:dxStart,cross:crossStart,tet:tetStart,hunt:huntStart,escape:escStart};
-const SALT={path:131,triage:137,sop:101,terms:113,team:127,words:11,paint:23,numbers:37,dx:53,cross:71,tet:89,hunt:97,escape:103};
+/* ---------- SHIFT RUSH: juggle the clinic against the clock ---------- */
+/* Each event: e emoji, t title, p priority (1 routine, 2 soon, 3 emergency), s seconds of patience,
+   q question, a right call, w wrong calls, why the lesson, f what happens if it's ignored, la large-animal only */
+const RUSH_EV={
+front:[
+ {e:'📞',t:'Dog ate a bag of grapes 20 min ago',p:3,s:14,q:'The owner is on the phone. What do you do?',a:'Get weight, amount and time, have them come in now, alert the doctor',w:['Tell them grapes are only a problem in large amounts, so watch at home tonight','Have them give hydrogen peroxide at home first, then call back with an update','Book the first appointment tomorrow and have them bring the empty bag along'],why:'Grapes and raisins can cause kidney failure. How much and the dog’s size matter, and the doctor decides — get the details and get them in fast.',f:'The owner hung up and drove to the ER across town.'},
+ {e:'🚪',t:'Walk-in: male cat straining, no urine',p:3,s:12,q:'He’s crying in the carrier. What do you do?',a:'Take him straight back and alert the doctor — he may be blocked',w:['Check him in quickly, then seat them for the next open exam room','Ask for a fresh urine sample before the doctor sees him','Book a same-day appointment this afternoon — likely a UTI'],why:'A blocked male cat can die within hours. Paperwork can wait.',f:'The cat was still in the lobby when he collapsed.'},
+ {e:'🚑',t:'Dog hit by a car — owner carrying it in',p:3,s:10,q:'They’re coming through the door. What do you do?',a:'Call the doctor and a tech and take the dog straight back',w:['Get a quick history and weight at the desk, then call for a tech','Put them in the first open exam room and let the doctor know','Give them the nearest ER’s address since we’re fully booked'],why:'Trauma goes straight back. Triage the sickest patient first.',f:'The dog waited in the lobby — the doctor is not happy.'},
+ {e:'💳',t:'Checkout: $850 bill, client can’t pay today',p:1,s:34,q:'What do you offer?',a:'Go over card, check, CareCredit or Cherry; ask the manager about a hold',w:['Explain payment is due at time of service and ask them to call family','Set up a payment plan yourself for half today, half next month','Let them go home and add it to their account balance'],why:'Know every payment option, and let the manager decide on held checks or cards.',f:'The client left without paying and nobody set up a plan.'},
+ {e:'💊',t:'Refill request: carprofen for an old Lab',p:1,s:36,q:'What do you do?',a:'Send the request to the doctor and tell them when to expect it',w:['Check the record — if it was filled before, refill the same amount','Fill it now and have the doctor sign off at the end of the day','Tell them to bring the dog in, since refills always need an exam'],why:'Refills need a doctor’s okay — NSAIDs especially, since they need current bloodwork in many cases.',f:'The client called back angry — nobody got back to them.'},
+ {e:'😠',t:'Client yelling about a 40-minute wait',p:2,s:22,q:'The lobby is full. What do you do?',a:'Apologize, give an honest update and offer to reschedule',w:['Explain the doctor had an emergency and ask them to please be patient','Offer a discount on today’s visit so they’ll stay calm','Move them ahead of the next appointment so they’re seen sooner'],why:'Stay calm, acknowledge, give real information, and get them out of the lobby if needed.',f:'They left a 1-star review from the parking lot.'},
+ {e:'📞',t:'Non-client wants to drop off a limping dog',p:1,s:32,q:'What do you tell them?',a:'Explain drop-offs are for clients and offer the soonest appointment',w:['Take the drop-off and tell them you’ll call when the doctor’s free','Accept it if they leave a card on file and fill out the drop-off form','Tell them to come in at the end of the day for a quick look'],why:'Drop-offs are for clients we know. And we never promise a time.',f:'They were left on hold and hung up.'},
+ {e:'📞',t:'Client asks for a Benadryl dose for their dog',p:1,s:30,q:'What do you do?',a:'Don’t give a dose — take a message for the doctor or book an appointment',w:['Give the standard 1 mg per pound dose and tell them to call if it’s worse','Pull up the dog’s last weight and calculate a dose from that','Tell them it’s safe over the counter and to follow the box'],why:'Only the doctor gives medical advice or doses.',f:'The client gave a guess-dose at home.'},
+ {e:'📋',t:'Drop-off: dog vomiting since morning, owner has to work',p:2,s:22,q:'What do you do?',a:'Have them fill out the drop-off form — and don’t promise a time',w:['Have them fill out the drop-off form and tell them it’ll be done by noon','Take a quick history verbally and call them for permission later','Ask them to come back after work since the doctor is booked'],why:'The drop-off form gets the history and permission up front. We’ll get to them by triage, not by clock.',f:'The owner left without signing anything — no history, no permission.'},
+ {e:'🤧',t:'New kitten sneezing with goopy eyes',p:2,s:20,q:'The lobby is full of other pets. What do you do?',a:'Move them straight into an exam room — it may be contagious',w:['Check them in and ask them to keep the carrier closed in the lobby','Wipe down the lobby chair after they leave','Ask them to wait in the car until the doctor is ready'],why:'Possibly contagious patients skip the lobby.',f:'The kitten sat in the lobby next to a puppy.'},
+ {e:'🦷',t:'Owner says their dog bit the groomer yesterday',p:2,s:24,q:'They’re here for a rabies vaccine. What do you do?',a:'Hold the vaccine and tell the doctor about the bite first',w:['Give the rabies vaccine now since it’s due — that covers the bite','Note it in the record and let the doctor read it at the visit','Tell them to report it to the groomer’s insurance'],why:'Bites trigger rabies rules. The doctor decides what happens next.',f:'The vaccine was given before the doctor heard about the bite.'},
+ {e:'🐕',t:'Two dogs start growling in the lobby',p:2,s:14,q:'What do you do?',a:'Separate them right away — move one into an exam room',w:['Ask both owners to shorten their leashes and keep an eye on it','Seat them at opposite ends of the lobby','Offer both dogs a treat to break their focus'],why:'Prevent the fight. Move one pet out of sight.',f:'There was a scuffle and a scared client.'},
+ {e:'🕯️',t:'Euthanasia appointment arriving',p:2,s:22,q:'What do you do?',a:'Take them straight to a quiet room and do paperwork there',w:['Get the paperwork and payment done at the desk first so it’s over with after','Seat them in the quietest corner of the lobby until a room opens','Ask them to wait in the car and text them when a room is ready'],why:'Families get privacy and dignity — no waiting in the lobby.',f:'The family waited in the busy lobby, upset.'},
+ {e:'🧾',t:'Doctor: call a client with normal bloodwork',p:1,s:38,q:'What do you do?',a:'Pass on the doctor’s message and note the call',w:['Call and read the values to them so they have the numbers','Email the full lab report so they can look it over','Leave it for the doctor to mention at the next visit'],why:'Share what the doctor says, and always document the call.',f:'Nobody called the client back today.'},
+ {e:'🐴',t:'Horse colicking, rolling — owner panicking',p:3,s:12,la:1,q:'The owner is on the phone. What do you do?',a:'Get the location and a call-back number and page the doctor now',w:['Tell them to walk the horse and call back in an hour if no better','Have them give a dose of Banamine, then call back','Book the first farm call tomorrow morning'],why:'Colic is an emergency. Get where and how to reach them, and get the doctor on it.',f:'The owner couldn’t reach anyone and called another vet.'},
+ {e:'🐄',t:'Rancher: heifer calving for 2 hours, no progress',p:3,s:13,la:1,q:'What do you get before you hang up?',a:'Name, 2 numbers, location, how long — then page the doctor',w:['Their name and number — the doctor will call for directions','How long she’s been calving, then tell them to give her another hour','Book the doctor for the next open farm call'],why:'The doctor needs to find them and call them back — get everything the first time.',f:'The doctor couldn’t find the ranch.'}
+],
+assistant:[
+ {e:'🔔',t:'IV pump beeping on a hospitalized dog',p:2,s:16,q:'What do you do?',a:'Check the line for a kink and tell the tech',w:['Silence it and restart the pump','Turn the rate up to make up for lost time','Unhook the line and flush the catheter yourself'],why:'A beep means fluids stopped. Find out why and tell the tech.',f:'The dog went an hour without fluids.'},
+ {e:'🤮',t:'Cat in kennel 4 just vomited',p:1,s:30,q:'What do you do?',a:'Tell the tech, record it, then clean up',w:['Clean it up quickly and change the bedding','Note it on the kennel card and keep going','Take away her food and water for the rest of the day'],why:'Vomiting in a hospitalized patient is a finding. Report and record it.',f:'Nobody knew the cat vomited until rounds.'},
+ {e:'😾',t:'Tech needs help holding a fractious cat',p:2,s:18,q:'How do you restrain her?',a:'Towel wrap her and ask about sedation if needed',w:['Scruff firmly and stretch her out so she can’t move','Use leather gloves and hold all four legs','Hold her loosely so she doesn’t get more upset'],why:'Least restraint that keeps everyone safe. Sedation is a real option.',f:'The tech got scratched waiting for help.'},
+ {e:'💩',t:'Doctor wants a fecal float on a puppy',p:1,s:38,q:'What do you do?',a:'Set up the float and let it sit the full time',w:['Make a direct smear on a slide and have it read','Set up the float and read it right away','Refrigerate it and run it with the end-of-day batch'],why:'Floats need the right solution and the full sit time to catch eggs.',f:'The float never got set up.'},
+ {e:'🩹',t:'Fresh spay chewing at her incision',p:2,s:16,q:'What do you do?',a:'Put on an e-collar and tell the tech',w:['Spray bitter apple on it and keep an eye on her','Wrap the belly with vet wrap so she can’t reach it','Give her a chew toy to keep her busy'],why:'Protect the incision and let the tech check it.',f:'She pulled a suture.'},
+ {e:'💊',t:'Discharge in 5 min — meds aren’t labeled',p:2,s:22,q:'What do you do?',a:'Label name, drug, strength, directions — and have it checked',w:['Write the drug name on the bag and explain the directions out loud','Use the old label from the last refill','Label them and send them out — the doctor already approved it'],why:'Every med goes home labeled and checked.',f:'The client left with unlabeled pills.'},
+ {e:'🦠',t:'Unvaccinated puppy with bloody diarrhea',p:2,s:18,q:'Where does it go?',a:'Isolation, with gown, gloves and its own supplies',w:['A kennel in the main ward, with a sign on the door','The run at the end, away from the puppies','The treatment table so the doctor can see it first'],why:'Parvo is contagious and hardy. Isolation protects every other patient.',f:'The puppy was housed in the main ward.'},
+ {e:'🆘',t:'Dog collapsed in the lobby',p:3,s:10,q:'What do you do?',a:'Get the crash cart and oxygen and call the doctor and tech now',w:['Get the owner’s history first so the doctor knows what happened','Carry the dog to an exam room, then go find the doctor','Check for a pulse yourself before calling anyone'],why:'Seconds matter. Bring the help and the equipment.',f:'The crash cart arrived late.'},
+ {e:'♨️',t:'Autoclave cycle finished',p:1,s:44,q:'What do you do?',a:'Check the indicator and store packs only once dry',w:['Unload right away and store them so the next cycle can start','Leave the door shut until morning to keep them sterile','Unload and stack them on the counter to dry'],why:'Check sterility and only store dry packs — wet packs wick in bacteria.',f:'Wet packs went on the shelf.'},
+ {e:'✂️',t:'Next surgery patient is ready to prep',p:2,s:24,q:'What do you do?',a:'Clip wide and scrub from the center out',w:['Clip just the incision area to keep the shave small','Scrub from the outside edges in toward the site','Clip the site and leave the scrub to the doctor'],why:'Clip wide and scrub center outward so you don’t drag hair and dirt in.',f:'Surgery started late.'},
+ {e:'🐴',t:'Horse in the stocks pawing, trying to lie down',p:3,s:12,la:1,q:'What do you do?',a:'Get the doctor now and stay out of kick range',w:['Take it out of the stocks so it can lie down','Walk it around the barn aisle to settle it','Give it some hay to calm it down'],why:'Signs of colic or distress — and a dangerous horse. Get the doctor and stay safe.',f:'The horse went down in the stocks.'}
+],
+tech:[
+ {e:'📉',t:'Under anesthesia: SpO₂ dropping to 88%',p:3,s:11,q:'What do you do first?',a:'Check the tube, O₂ and circuit; tell the doctor',w:['Turn up the gas — it’s probably getting light','Reposition the probe and recheck in 5 minutes','Bag a few breaths and wait for it to come up'],why:'Low SpO₂: check the airway and oxygen supply first, and tell the doctor.',f:'The patient stayed low until the doctor noticed.'},
+ {e:'💓',t:'Heart rate 45 on an anesthetized dog',p:3,s:11,q:'What do you do?',a:'Tell the doctor now and check depth',w:['Turn up the gas — it may be waking up','Note it on the chart and recheck in 10 minutes','Give atropine from the crash cart'],why:'Bradycardia under anesthesia needs the doctor now. Too deep is a common cause.',f:'The doctor wasn’t told about the low heart rate.'},
+ {e:'🥶',t:'Recovery: temp 96.8°F',p:2,s:20,q:'What do you do?',a:'Warm her actively and recheck often',w:['Give it time — she’ll warm up as she wakes up','Put her on a heating pad on high with no barrier','Wrap her and recheck at discharge'],why:'Hypothermia slows recovery. Warm safely and recheck.',f:'She stayed cold for an hour.'},
+ {e:'🧪',t:'Pale dog — doctor wants bloodwork STAT',p:2,s:18,q:'What do you run first?',a:'A purple-top for a CBC plus a PCV/TP — now',w:['A red-top for a chemistry and run it when the doctor’s free','A urinalysis, then bloodwork after the doctor’s exam','A green-top for a stat chemistry'],why:'Pale gums = check red cells now. PCV/TP is fast and tells you a lot.',f:'The bloodwork sat for an hour.'},
+ {e:'⚖️',t:'Controlled drug log is off by 0.2 mL',p:1,s:36,q:'What do you do?',a:'Recount with a witness and report it',w:['Adjust the log so it balances — 0.2 mL is spillage','Note it and fix it at the next weekly count','Recount alone and fix the log if you find it'],why:'Every discrepancy gets recounted, witnessed and documented.',f:'The discrepancy wasn’t reported.'},
+ {e:'🚽',t:'Hospitalized cat hasn’t urinated in 24 hrs',p:2,s:20,q:'What do you do?',a:'Feel the bladder and tell the doctor',w:['Give it a few more hours and recheck','Add a fresh litter box and recheck','Increase his fluid rate'],why:'No urine in 24 hours needs the doctor — the cat could be blocked or in kidney trouble.',f:'Nobody checked the bladder.'},
+ {e:'😮‍💨',t:'Recovering dog is swallowing — tube still in',p:2,s:14,q:'What do you do?',a:'Deflate the cuff and pull the tube now',w:['Leave it in until he’s sitting up','Pull it fast with the cuff still inflated','Turn the gas back up until he settles'],why:'Swallowing means the airway reflex is back. Deflate and extubate.',f:'The dog chewed the tube.'},
+ {e:'⚡',t:'Seizing dog just arrived',p:3,s:11,q:'What do you do?',a:'Keep him safe, time it and get the doctor',w:['Hold his mouth open so he doesn’t swallow his tongue','Hold him down firmly so he can’t thrash','Wait until it stops, then tell the doctor'],why:'Protect the patient (and your hands), time it, and get the doctor.',f:'The seizure went untimed and unreported.'},
+ {e:'💧',t:'Doctor orders fluids: 60 mL/kg/day on a 10 kg dog',p:1,s:38,q:'What do you set the pump to?',a:'25 mL/hr',w:['60 mL/hr','15 mL/hr','600 mL/hr'],why:'60 × 10 = 600 mL a day ÷ 24 = 25 mL/hr.',f:'The fluids never got started.'},
+ {e:'🩸',t:'Blood draw needed for a stat chemistry',p:1,s:34,q:'Which tube?',a:'Green-top (lithium heparin)',w:['Purple-top (EDTA)','Red-top, run right away','Blue-top (citrate)'],why:'In-house stat chemistries are usually run on heparin plasma.',f:'The doctor is still waiting for the chem.'}
+]};
+const RUSH_SECS=90,RUSH_LIVES=3;
+let RU=null,rushT=null;
+function rushStop(){clearInterval(rushT);rushT=null}
+function rushPool(){const lv=myLevel(),src=lv>=2?[...RUSH_EV.tech,...RUSH_EV.assistant.filter(e=>e.p>=2)]:lv>=1?[...RUSH_EV.assistant,...RUSH_EV.front.filter(e=>e.p===3)]:[...RUSH_EV.front];return src.filter(e=>!(e.la&&SMALL()))}
+function rushStart(r){
+  rushStop();RU={r,deck:shuffle(r,rushPool()),cards:[],open:null,score:0,lives:RUSH_LIVES,done:false,started:false,t0:0,left:RUSH_SECS,next:0,log:[],handled:0,best:(()=>{try{return +localStorage.getItem('cdx-rushbest-'+myLevel())||0}catch(_){return 0}})()};
+  rushDraw();
+}
+function rushGo(){RU.started=true;RU.t0=Date.now();for(let i=0;i<2;i++)rushSpawn();RU.next=Date.now()+6000;rushDraw();rushT=setInterval(rushTick,200)}
+function rushSpawn(){if(!RU.deck.length)RU.deck=shuffle(RU.r,rushPool());const ev=RU.deck.shift(),now=Date.now();
+  // patience shrinks as the shift goes on
+  const squeeze=Math.max(.7,1-(now-RU.t0)/1000/RUSH_SECS*.3);RU.cards.push({ev,id:Math.random().toString(36).slice(2,7),born:now,end:now+ev.s*squeeze*1000,ch:shuffle(RU.r,[ev.a,...ev.w])})}
+function rushTick(){if(!RU||RU.done||mode!=='rush'){rushStop();return}
+  const now=Date.now();RU.left=Math.max(0,RUSH_SECS-Math.floor((now-RU.t0)/1000));
+  if(now>=RU.next&&RU.cards.length<5){rushSpawn();const el=(now-RU.t0)/1000;RU.next=now+Math.max(3200,7500-el*55);rushDraw();return}
+  for(const c of [...RU.cards])if(now>=c.end){rushMiss(c,'time');return}
+  if(RU.left<=0)return rushEnd('time');
+  const tl=document.getElementById('rutime');if(tl){tl.textContent='⏱ '+RU.left+'s';tl.classList.toggle('low',RU.left<=15)}
+  for(const c of RU.cards){const b=document.getElementById('rub-'+c.id);if(b){const f=Math.max(0,(c.end-now)/(c.end-c.born));b.style.width=(f*100)+'%';b.style.background=f>.5?'#3ccf91':f>.25?'#ffd23f':'#ff4f6d'}}
+}
+function rushMiss(c,why,pickd){RU.cards=RU.cards.filter(x=>x!==c);if(RU.open===c.id)RU.open=null;
+  const pen=c.ev.p===3?20:c.ev.p===2?10:5;RU.score=Math.max(0,RU.score-pen);if(c.ev.p===3||why==='time'&&c.ev.p===2)RU.lives--;
+  RU.log.push({ok:false,ev:c.ev,why,pickd});RU.flash={ok:false,msg:why==='time'?`⏰ ${c.ev.f}`:`✗ ${c.ev.why}`};say(why==='time'?'Missed one!':'Wrong call',1);
+  if(RU.lives<=0)return rushEnd('lives');rushDraw()}
+function rushAnswer(id,j){const c=RU.cards.find(x=>x.id===id);if(!c||RU.done)return;const pickd=c.ch[j];
+  if(pickd===c.ev.a){RU.cards=RU.cards.filter(x=>x!==c);RU.open=null;const fr=Math.max(0,(c.end-Date.now())/(c.end-c.born)),pts=c.ev.p*10+Math.round(fr*10);RU.score+=pts;RU.handled++;RU.log.push({ok:true,ev:c.ev});RU.flash={ok:true,msg:`✓ +${pts} — ${c.ev.why}`};kib(1);rushDraw()}
+  else rushMiss(c,'wrong',pickd)}
+function rushEnd(why){rushStop();RU.done=true;RU.cards=[];RU.open=null;RU.endWhy=why;
+  const k=Math.min(12,Math.floor(RU.score/25));if(k)kib(k,'Shift Rush');
+  RU.newBest=RU.score>RU.best;if(RU.newBest)try{localStorage.setItem('cdx-rushbest-'+myLevel(),RU.score)}catch(_){}
+  RU.kib=k;say(why==='lives'?'Shift over — too many misses':'Shift over!',1);rushDraw()}
+function rushDraw(){const R=RU;let h='';
+  h+=`<div class="ruhd"><span id="rutime" class="rutime">⏱ ${R.started?R.left:RUSH_SECS}s</span><span class="ruscore">${R.score} pts</span><span class="rulives">${'❤️'.repeat(Math.max(0,R.lives))}${'🖤'.repeat(RUSH_LIVES-Math.max(0,R.lives))}</span></div>`;
+  if(!R.started){
+    h+=`<div class="mq rintro"><span class="tag">${['Front desk','Treatment room','Treatment & surgery'][Math.min(myLevel(),2)]} · ${RUSH_SECS}-second shift</span><h3>🏃 Shift Rush</h3><p>Problems pop up all shift long. Tap one to handle it. Every timer keeps running while you decide — so choose what’s most urgent first.</p><ul><li>Right call: points, plus a bonus for speed</li><li>Wrong call or let it run out: lose points</li><li>Miss an emergency → lose a ❤️. Lose all 3 and your shift is over.</li></ul>${R.best?`<p class="fine">Your best: <b>${R.best} pts</b></p>`:''}<div class="row"><button class="btn solid" data-a="rugo">Start my shift</button></div></div>`;
+    stage.innerHTML=h;return}
+  if(R.done){const miss=R.log.filter(x=>!x.ok),k=R.score;const grade=R.endWhy==='lives'?'😿':k>=300?'🏆':k>=200?'⭐⭐⭐':k>=120?'⭐⭐':'⭐';
+    h+=`<div class="mfb ${R.endWhy==='lives'?'no':'ok'}">${grade} ${R.endWhy==='lives'?'Shift cut short — too many misses.':'Shift complete!'} ${R.score} points · ${R.handled} handled right${R.kib?` · +${R.kib} kibbles`:''}${R.newBest?' · 🎉 New personal best!':''}</div>`;
+    if(miss.length)h+=`<div class="mq rureview"><b>What to do next time</b>${miss.map(x=>`<div class="rurev"><span>${x.ev.e} ${soEsc(x.ev.t)}</span><p>${x.why==='time'?'⏰ Ran out of time. ':''}${x.pickd?`You chose: <s>${soEsc(x.pickd)}</s><br>`:''}<b>Right call:</b> ${soEsc(x.ev.a)}<br><small>${soEsc(x.ev.why)}</small></p></div>`).join('')}</div>`;
+    h+=`<div class="row"><button class="btn solid" data-a="rugo2">Start another shift</button></div>`;stage.innerHTML=h;return}
+  if(R.flash)h+=`<div class="ruflash ${R.flash.ok?'ok':'no'}">${soEsc(R.flash.msg)}</div>`;
+  h+=`<div class="rucards">`;const now=Date.now();
+  for(const c of R.cards){const f=Math.max(0,(c.end-now)/(c.end-c.born)),op=R.open===c.id;
+    h+=`<div class="rucard${op?' open':''}"><button class="ruhead" data-ruo="${c.id}"><span class="rue">${c.ev.e}</span><span class="rut">${soEsc(c.ev.t)}</span></button><div class="rubar"><i id="rub-${c.id}" style="width:${f*100}%;background:${f>.5?'#3ccf91':f>.25?'#ffd23f':'#ff4f6d'}"></i></div>`;
+    if(op)h+=`<div class="ruq"><p>${soEsc(c.ev.q)}</p>${c.ch.map((x,j)=>`<button class="ruch" data-rua="${c.id}" data-ruj="${j}">${soEsc(x)}</button>`).join('')}</div>`;
+    h+=`</div>`}
+  if(!R.cards.length)h+=`<p class="fine" style="text-align:center">All caught up… for now. 👀</p>`;
+  h+=`</div>`;stage.innerHTML=h}
+function rushClick(e){if(!RU)return false;const b=e.target.closest('[data-ruo],[data-rua],[data-a="rugo"],[data-a="rugo2"]');if(!b)return false;const d=b.dataset;
+  if(d.a==='rugo'){rushGo();return true}
+  if(d.a==='rugo2'){fresh();return true}
+  if(d.ruo){RU.open=RU.open===d.ruo?null:d.ruo;RU.flash=null;rushDraw();return true}
+  if(d.rua){rushAnswer(d.rua,+d.ruj);return true}
+  return false}
+
+const START={path:pathsStart,triage:triageStart,sop:sopStart,terms:termsStart,team:teamStart,words:wordsStart,paint:paintStart,numbers:numbersStart,dx:dxStart,cross:crossStart,tet:tetStart,hunt:huntStart,escape:escStart,rush:rushStart};
+const SALT={path:131,triage:137,sop:101,terms:113,team:127,words:11,paint:23,numbers:37,dx:53,cross:71,tet:89,hunt:97,escape:103,rush:107};
 let mode='path',seed=0;
 /* ---------- KIBBLES (VetPawzzle rewards) ---------- */
 const GBONE='<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="#ffd23f" stroke="#b8860b" stroke-width="1"><circle cx="5.5" cy="8.5" r="3.3"/><circle cx="5.5" cy="15.5" r="3.3"/><circle cx="18.5" cy="8.5" r="3.3"/><circle cx="18.5" cy="15.5" r="3.3"/></g><rect x="5" y="8.6" width="14" height="6.8" rx="2" fill="#ffd23f"/><path d="M20 2 l.8 1.9 1.9 .8 -1.9 .8 -.8 1.9 -.8 -1.9 -1.9 -.8 1.9 -.8 Z" fill="#fff"/></svg>';
@@ -2604,7 +2717,7 @@ function kibDraw(){
   let h=`<div class="row" style="justify-content:flex-start;margin:0 0 10px"><button class="btn" data-a="kibback">← Back</button></div>`;
   h+=`<div class="mq" style="text-align:center"><span class="tag">VetPawzzle</span><div class="kbig">${BONE}${KIB.n.toLocaleString()}</div><p>kibbles earned</p>${KIB.g?`<div class="kbig" style="color:#ffd23f">${GBONE}${KIB.g}</div><p>golden kibbles · ${100-(KIB.gp||0)} more kibbles to the next one</p>`:''}</div>`;
   h+=`<div class="avsec"><b>Your level: ${TRACK[lv]}</b><div class="tprog" style="margin:8px 0"><div style="width:${Math.round(done/tot*100)}%"></div></div><p class="fine" style="text-align:left">${top?'You’ve finished the whole track — top dog!':p?`${done} of ${tot} modules done. Finish them all to ${lv<2?'level up to '+TRACK[lv+1]:'complete Scrubbed In'} and earn 100 kibbles.`:''}</p></div>`;
-  h+=`<div class="avsec"><b>How to earn kibbles</b><table class="ktab"><tr><td>Each right answer</td><td>+1</td></tr><tr><td>Perfect SOP order</td><td>+5</td></tr><tr><td>Spot the mistake on the first try</td><td>+3</td></tr><tr><td>Solve the word, crossword or diagnosis</td><td>+5 to +15</td></tr><tr><td>Finish a Paint by Parts animal</td><td>+10</td></tr><tr><td>Pass an onboarding module</td><td>+25</td></tr><tr><td>Earn a certificate and level up</td><td>+100</td></tr><tr><td>Finish the whole track — your critter grows up</td><td>✨ 10 golden</td></tr><tr><td>After that, every 100 kibbles</td><td>✨ +1 golden</td></tr></table></div>`;
+  h+=`<div class="avsec"><b>How to earn kibbles</b><table class="ktab"><tr><td>Each right answer</td><td>+1</td></tr><tr><td>Perfect SOP order</td><td>+5</td></tr><tr><td>Spot the mistake on the first try</td><td>+3</td></tr><tr><td>Solve a diagnosis</td><td>+5 to +15</td></tr><tr><td>Finish a Shift Rush</td><td>+1 per 25 points</td></tr><tr><td>Finish a Paint by Parts animal</td><td>+10</td></tr><tr><td>Pass an onboarding module</td><td>+25</td></tr><tr><td>Earn a certificate and level up</td><td>+100</td></tr><tr><td>Finish the whole track — your critter grows up</td><td>✨ 10 golden</td></tr><tr><td>After that, every 100 kibbles</td><td>✨ +1 golden</td></tr></table></div>`;
   if(KIB.log.length)h+=`<div class="avsec"><b>Recent rewards</b><table class="ktab">${KIB.log.map(([w,n])=>`<tr><td>${soEsc(w)}</td><td>+${n}</td></tr>`).join('')}</table></div>`;
   stage.innerHTML=h;
 }
@@ -2616,7 +2729,7 @@ function lvlDraw(p,gain){
   return `<div class="lvlup">${grow?`<div class="grow">${stickSVG(a.sp,a.col,RINGS[2][0],80,true)}<span>➜</span>${stickSVG(a.sp,a.col,RINGS[3][0],120,false)}</div><p style="font-weight:800;color:#ffd23f;margin:4px 0 0">Your ${stkName(a.sp,true).toLowerCase()} grew up into a ${stkName(a.sp,false).toLowerCase()}!</p>`:`<div class="cbadge" style="margin:0 auto">${avatarSVG(a,110)}</div>`}<h2>${nx<=2?'Level up!':'Track complete!'}</h2><p style="font-size:18px">${nx<=2?'You’re now <b>'+TRACK[nx]+'</b>':'You finished <b>Scrubbed In</b> — the whole track!'}</p>${gain?`<div class="kgain">${BONE}+${gain} kibbles</div>`:''}${nx>2&&KIB.g?`<div class="kgain" style="color:#ffd23f">${GBONE}${PA&&PA.gold?'+'+PA.gold:KIB.g} golden kibbles</div>`:''}${unl.length?'<p class="fine">Unlocked</p><ul>'+unl.map(u=>'<li>'+soEsc(u)+'</li>').join('')+'</ul>':''}</div><div class="row"><button class="btn solid" data-a="pacert">View certificate</button><button class="btn" data-a="paback">All paths</button></div>`;
 }
 function start(){
-  if(typeof tmStop==='function')tmStop();
+  if(typeof tmStop==='function')tmStop();rushStop();
   if(T)tetStop();
   $('#code').textContent='Puzzle #'+seed;
   $('#rule').textContent=RULES[mode];
@@ -2634,7 +2747,7 @@ function start(){
   try{localStorage.setItem('pb-mode',mode)}catch(e){}
 }
 const fresh=()=>{seed=100000+Math.floor(Math.random()*900000);start()};
-try{const m=localStorage.getItem('pb-mode');if(START[m])mode=m}catch(e){}
+try{const m=localStorage.getItem('pb-mode');if(START[m]&&document.querySelector('.tabs [data-m="'+m+'"]'))mode=m}catch(e){}
 $('#new').addEventListener('click',fresh);
 $('#rolechip').addEventListener('click',()=>{rolePick=true;start()});
 $('#joinbar').addEventListener('click',()=>{AC.err='';AC.msg='';AC.view='home';acctDraw();try{stage.scrollIntoView({block:'start'})}catch(_){}});
@@ -2860,6 +2973,7 @@ function flagOpen(){
 }
 if(typeof document!=='undefined'&&document.addEventListener)document.addEventListener('click',e=>{const t=e.target&&e.target.closest&&e.target.closest('[data-flag]');if(t){e.preventDefault();flagOpen()}});
 stage.addEventListener('click',e=>{
+  if(mode==='rush'&&rushClick(e))return;
   if(e.target.closest('[data-ac],[data-acrole],[data-actype],[data-dset],[data-dopen],[data-drm]')){acctAct(e);return}
   const cf=e.target.closest('[data-cfg]');if(cf&&isMgr()){CFGMSG='';return cfgDraw()}
   if(e.target.closest('[data-a="cfgsave"]')&&isMgr()){const v=id=>(document.getElementById(id)||{}).value;const pin=(v('cfg-pin')||'').trim();
