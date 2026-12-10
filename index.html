@@ -43,7 +43,7 @@ h1{font:400 clamp(26px,7vw,40px)/1.05 "Lilita One",sans-serif;margin:0;letter-sp
 
 .tabs{align-items:flex-end;padding-top:12px;margin-top:6px!important}.tabs button[aria-selected=true]::before{content:'';position:absolute;left:50%;top:-11px;width:24px;height:24px;margin-left:-12px;border-radius:50%;background:inherit}.tabs button{min-height:44px!important}.tabs button[aria-selected=true]{min-height:56px!important;font-size:16px}
 [data-m=path]{--tc:#ff5a5f;--tx:#000}[data-m=triage]{--tc:#c6f432;--tx:#000}[data-m=sop]{--tc:#00d1c1;--tx:#000}[data-m=terms]{--tc:#ff2e7e;--tx:#fff}[data-m=team]{--tc:#ffd23f;--tx:#000}[data-m=words]{--tc:#ff7a1a;--tx:#000}[data-m=paint]{--tc:#a77bff;--tx:#000}
-[data-m=numbers]{--tc:#3ccf91;--tx:#000}[data-m=dx]{--tc:#4d96ff;--tx:#000}[data-m=cross]{--tc:#ff6bd6;--tx:#000}[data-m=tet],[data-m=hunt]{--tc:#ffb020;--tx:#000}[data-m=escape]{--tc:#ff8fb8;--tx:#000}[data-m=rush]{--tc:#ff7a1a;--tx:#000}[data-m=case]{--tc:#ff6bd6;--tx:#000}[data-m=rx]{--tc:#7ee0ff;--tx:#000}[data-m=lab]{--tc:#9be15d;--tx:#000}[data-m=sd]{--tc:#ff4f6d;--tx:#fff}
+[data-m=numbers]{--tc:#3ccf91;--tx:#000}[data-m=dx]{--tc:#4d96ff;--tx:#000}[data-m=cross]{--tc:#ff6bd6;--tx:#000}[data-m=tet],[data-m=hunt]{--tc:#ffb020;--tx:#000}[data-m=escape]{--tc:#ffc2dc;--tx:#000}[data-m=rush]{--tc:#ff7a1a;--tx:#000}[data-m=case]{--tc:#7c4dff;--tx:#fff}[data-m=rx]{--tc:#8fe3ff;--tx:#000}[data-m=lab]{--tc:#1e8a4c;--tx:#fff}[data-m=sd]{--tc:#9b1c31;--tx:#fff}
 main{max-width:560px;margin:0 auto;padding:18px 16px 40px}
 .rule{color:var(--mute);font-size:15px;margin:0 0 14px;text-align:center}
 .rule{font-size:16.5px;font-weight:700;line-height:1.4}
@@ -163,6 +163,14 @@ main{max-width:560px;margin:0 auto;padding:18px 16px 40px}
 /* role ladder */
 .joinbar{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:calc(100% - 24px);max-width:536px;margin:10px auto 0;padding:10px 14px;border-radius:14px;background:#ffd23f;color:#111;border:0;text-align:left;font:inherit;cursor:pointer}.joinbar[hidden]{display:none}.joinbar b{font-size:15px}.joinbar span{font-size:13px;opacity:.85}
 .rolechip{min-height:44px;padding:8px 12px;border-radius:12px;border:2px solid #fff;color:#fff;font-weight:800;font-size:14px;white-space:nowrap}
+.tabs button{color:var(--tx,#000)}
+.tabs button.kl::after{right:auto;left:-10px}
+.tabs button:last-child.kl::after{display:block}
+.tabs button.ky1::after{top:30%}.tabs button.ky3::after{top:70%}
+.tabs button.kb::after{width:24px;height:24px;margin-top:-10px}.tabs button.kb.kl::after{left:-12px}.tabs button.kb.kr::after{right:-12px}
+.tabs button.ks::after{width:15px;height:15px;margin-top:-6px}.tabs button.ks.kl::after{left:-7px}.tabs button.ks.kr::after{right:-7px}
+.tabs button.tk:not([aria-selected=true]):not(.locked)::before{content:'';position:absolute;left:50%;top:-8px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:inherit}
+.tabs button.th:not([aria-selected=true]):not(.locked)::before{content:'';position:absolute;left:50%;top:-8px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--lid)}
 .tabs button.locked{filter:saturate(.25) brightness(.7)}
 .tabs button.locked::before{content:'🔒 '}
 .tabs button.locked[aria-selected=true]::before{content:'🔒 ';position:static;width:auto;height:auto;margin:0;background:none;border-radius:0}
@@ -303,20 +311,20 @@ main{max-width:560px;margin:0 auto;padding:18px 16px 40px}
     <button class="new" id="new">New puzzle</button>
   </div>
   <nav class="tabs" role="tablist">
-    <button role="tab" data-m="path">Onboarding</button>
-    <button role="tab" data-m="sop">SOPs</button>
-    <button role="tab" data-m="terms">Terms</button>
-    <button role="tab" data-m="triage">Triage</button>
-    <button role="tab" data-m="team">Team Play</button>
-    <button role="tab" data-m="paint">Paint by Parts</button>
-    <button role="tab" data-m="numbers">Math Camp</button>
-    <button role="tab" data-m="dx">Diagnose it</button>
-    <button role="tab" data-m="rush">Shift Rush</button>
-    <button role="tab" data-m="case">Case Files</button>
-    <button role="tab" data-m="rx">Pharmacy Check</button>
-    <button role="tab" data-m="lab">Lab Bench</button>
-    <button role="tab" data-m="sd">Sudden Death</button>
-    <button role="tab" data-m="escape">Pawzzi’s Escape</button>
+    <button role="tab" data-m="path" class="kr ky2 tk">Onboarding</button>
+    <button role="tab" data-m="sop" class="kl ky1 th">SOPs</button>
+    <button role="tab" data-m="terms" class="kr ky3 kb th">Terms</button>
+    <button role="tab" data-m="triage" class="kl ky2 tk">Triage</button>
+    <button role="tab" data-m="team" class="kr ky1 ks th">Team Play</button>
+    <button role="tab" data-m="paint" class="kl ky3 tk">Paint by Parts</button>
+    <button role="tab" data-m="numbers" class="kr ky2 kb th">Math Camp</button>
+    <button role="tab" data-m="dx" class="kl ky1 tk">Diagnose it</button>
+    <button role="tab" data-m="rush" class="kr ky3 th">Shift Rush</button>
+    <button role="tab" data-m="case" class="kl ky2 kb tk">Case Files</button>
+    <button role="tab" data-m="rx" class="kr ky1 th">Pharmacy Check</button>
+    <button role="tab" data-m="lab" class="kl ky3 ks tk">Lab Bench</button>
+    <button role="tab" data-m="sd" class="kr ky2 th">Sudden Death</button>
+    <button role="tab" data-m="escape" class="kl ky1 kb tk">Pawzzi’s Escape</button>
   </nav>
   <button class="joinbar" id="joinbar" hidden><b>☁️ Join your clinic team</b><span>Tap here to sign in and enter your clinic code</span></button>
 </header>
