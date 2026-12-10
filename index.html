@@ -228,6 +228,21 @@ main{max-width:560px;margin:0 auto;padding:18px 16px 40px}
 .ruq{padding:0 14px 14px}.ruq p{margin:0 0 8px;font-weight:700}
 .ruch{display:block;width:100%;text-align:left;margin:6px 0 0;padding:11px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:inherit;font:inherit;font-weight:600;font-size:15px;cursor:pointer}
 .rureview{text-align:left}.rurev{border-top:1px solid var(--line);padding:10px 0}.rurev span{font-weight:800}.rurev p{margin:6px 0 0;font-size:14px}.rurev s{opacity:.7}
+.cfhd{display:flex;align-items:center;gap:12px;margin:0 0 10px}.cfhd .tag{margin-left:auto}.cfpet{font-size:40px;line-height:1}.cfhd b{display:block;font-size:20px}.cfhd small{color:var(--mute);font-weight:700}
+.cfms{display:grid;gap:6px;margin:0 0 12px;padding:10px 14px;border-radius:14px;background:var(--card);border:2px solid var(--line)}
+.cfm{display:grid;grid-template-columns:90px 1fr 32px;align-items:center;gap:8px;font-weight:800;font-size:14px}.cfm b{text-align:right}
+.cfbar{height:9px;border-radius:9px;background:var(--line);overflow:hidden}.cfbar i{display:block;height:100%;border-radius:9px;transition:width .4s}
+.cfstep{text-align:left}.cfn{font-size:17px;line-height:1.4;margin:0 0 10px}.cfq{font-weight:800;margin:0 0 4px}.cfstep .ruflash{margin-top:10px}
+.rxorder,.rxlabel{border-radius:14px;padding:12px 14px;margin:0 0 10px;border:2px solid var(--line);background:var(--card)}
+.rxorder{border-style:dashed}.rxlabel{background:light-dark(#fffdf3,#1c1a12);border-color:light-dark(#e8dca8,#4a4226)}
+.rxh{font-weight:800;font-size:15px;margin:0 0 8px;display:flex;justify-content:space-between;gap:8px}.rxh small{color:var(--mute);font-weight:700}
+.rxl{display:grid;grid-template-columns:70px 1fr;gap:8px;padding:5px 0;font-size:15px}.rxl span,.rxline span{color:var(--mute);font-weight:800;font-size:12px;text-transform:uppercase;padding-top:2px}
+.rxline{display:grid;grid-template-columns:86px 1fr;gap:8px;width:100%;text-align:left;padding:10px 10px;margin:5px 0 0;border-radius:10px;border:2px solid transparent;background:light-dark(#fff,#24211a);color:inherit;font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+.rxline:not([disabled]):active{border-color:var(--acc)}.rxline.bad{border-color:#ff4f6d;background:#ff4f6d22}.rxline.picked{border-color:#ffd23f}
+.rxok{width:100%}
+.lbq{text-align:left}.lbview{margin:10px auto;max-width:300px}.lbsvg{width:100%;height:auto;display:block}.lbsvg.wide{max-width:300px}
+.ruch.good{border-color:#3ccf91;background:#3ccf9122}.ruch.badp{border-color:#ff4f6d;background:#ff4f6d22}
+.lbrev{display:grid;grid-template-columns:110px 1fr;gap:10px;align-items:center}.lbrev svg{width:110px;height:auto}
 .mfb{margin-top:12px;border-radius:14px;padding:14px 16px;font-weight:700}
 .mfb.ok{background:var(--aqua);color:#000}.mfb.no{background:var(--red);color:#fff}
 .mfb ol{margin:8px 0 0;padding-left:20px;font-weight:600}
@@ -296,6 +311,9 @@ main{max-width:560px;margin:0 auto;padding:18px 16px 40px}
     <button role="tab" data-m="numbers">Math Camp</button>
     <button role="tab" data-m="dx">Diagnose it</button>
     <button role="tab" data-m="rush">Shift Rush</button>
+    <button role="tab" data-m="case">Case Files</button>
+    <button role="tab" data-m="rx">Pharmacy Check</button>
+    <button role="tab" data-m="lab">Lab Bench</button>
     <button role="tab" data-m="escape">Pawzzi’s Escape</button>
   </nav>
   <button class="joinbar" id="joinbar" hidden><b>☁️ Join your clinic team</b><span>Tap here to sign in and enter your clinic code</span></button>
@@ -344,6 +362,9 @@ const RULES={
  tet:'Stack the falling blocks to fill rows — every full row is a patient discharged. ◀ ▶ move, ⟳ rotates, ▼ drops faster, ⤓ drops all the way. Or swipe the board: tap to rotate, swipe down to drop.',
  hunt:'Scavenger hunt! Read the clue, then tap the item you’d use for it. You have 75 seconds and 2 wrong taps per clue, and a wrong tap won’t tell you what you hit. CSRs hunt the front desk and exam room; assistants add treatment, lab and radiology; techs add the surgery suite and instruments. Find Pawzzi, our hiding stick cat, for bonus kibbles.',
  rush:'A 90-second shift: problems pop up and their timers keep running. Handle the most urgent first — miss an emergency and you lose a heart.',
+ case:'Follow one patient from first call to going home. Every choice affects the patient and the client — and some mistakes come back later.',
+ rx:'Check each label against the doctor’s order. Approve it, or tap the line that’s wrong — before the clock runs out.',
+ lab:'Read real specimens — fecal floats, smears, crystals, ear cytology, refractometer and PCV — 20 seconds each.',
  escape:'Help Pawzzi, our stick cat, escape! Tap a tool to walk Pawzzi to it, then answer what it is or what it’s for. Each right answer earns a key — collect enough to unlock the EXIT. A wrong answer locks that tool, and you can only afford one per room. Each EXIT leads to the next room — get Pawzzi all the way through the clinic for a big bonus.',
  cross:'A fresh vet crossword every time. Tap a square (tap again to switch Across/Down) and type.',
  dx:'Clues are revealed one at a time, hardest first. Guess the diagnosis, drug, breed or toxin in as few clues as you can. A wrong guess reveals the next clue. (For fun, not medical advice!)'
@@ -2176,7 +2197,7 @@ function pathsAct(d){
 const RLV={front:0,assistant:1,tech:2};
 const RNAME={front:'CSR',assistant:'Assistant',tech:'Tech'};
 const TRACK=['Critter Liaison','Kennel Crew','Scrubbed In: The Tech Track'];
-const TAB_LV={paint:1,dx:2};
+const TAB_LV={paint:1,dx:2,lab:1};
 let rolePick=false;
 function myRole(){try{return localStorage.getItem('cdx-role')}catch(e){return null}}
 function certified(id){try{if(typeof KIB!=='undefined'&&KIB.once&&KIB.once['cert:'+id])return true;const st=JSON.parse(localStorage.getItem(pKey())||'{}')[id]||{},p=PATHS.find(x=>x.id===id);return p.mods.every((m,i)=>(st[i]||0)>=80)}catch(e){return false}}
@@ -2699,8 +2720,446 @@ function rushClick(e){if(!RU)return false;const b=e.target.closest('[data-ruo],[
   if(d.rua){rushAnswer(d.rua,+d.ruj);return true}
   return false}
 
-const START={path:pathsStart,triage:triageStart,sop:sopStart,terms:termsStart,team:teamStart,words:wordsStart,paint:paintStart,numbers:numbersStart,dx:dxStart,cross:crossStart,tet:tetStart,hunt:huntStart,escape:escStart,rush:rushStart};
-const SALT={path:131,triage:137,sop:101,terms:113,team:127,words:11,paint:23,numbers:37,dx:53,cross:71,tet:89,hunt:97,escape:103,rush:107};
+/*CASEFILES*/
+/* ---------- CASE FILES: one patient, start to finish ---------- */
+/* Each step: n = what's happening, q = question, o = options [text, ok, patient hit, client hit, what happened].
+   A wrong pick can set a flag (fl); a later step with if:'flag' only shows up when that went wrong. */
+const CFCASES=[
+{id:'biscuit',role:'front',pet:'🐶',name:'Biscuit',sub:'20 lb beagle · chocolate',steps:[
+ {n:'The phone rings. “My dog Biscuit just got into a bag of chocolate!”',q:'What do you ask first?',o:[
+  ['What kind of chocolate, how much, when, and how much Biscuit weighs',1,0,0,'Dark baking chocolate, about 4 oz, an hour ago. She’s 20 lb. That’s exactly what the doctor needs.'],
+  ['Have them induce vomiting at home with peroxide, then call back',0,25,10,'Never give treatment advice by phone. Biscuit vomited foam and is now drooling. The doctor wasn’t happy.'],
+  ['Reassure them a little chocolate is usually fine for a dog her size',0,30,0,'Dark baking chocolate is the most dangerous kind. They waited an hour before calling back.','late'],
+  ['Book the first appointment this afternoon',0,20,0,'Toxin calls need the doctor now, not this afternoon.','late']]},
+ {n:'The doctor says to bring her in now. The owner asks, “How much is this going to cost?”',q:'What do you say?',o:[
+  ['Give a range; the doctor will do a written estimate',1,0,0,'The owner feels prepared and heads in.'],
+  ['Quote an exact price so they aren’t surprised',0,0,20,'The final bill was double what you quoted. Now the client feels misled.'],
+  ['Tell them you can’t talk about cost until the doctor sees her',0,0,15,'The owner almost didn’t come in, worried about money.'],
+  ['Tell them not to worry about it',0,0,15,'That set an expectation nobody can keep.']]},
+ {if:'late',n:'Because of the delay, Biscuit arrives restless and with a racing heart.',q:'Lesson check: what should have happened on that first call?',o:[
+  ['Get the details and get the doctor involved right away',1,0,0,'Right — toxin calls go to the doctor immediately.'],
+  ['Book the next opening',0,5,0,'Not for a toxin.'],['Give home advice',0,5,0,'Never.'],['Tell them to wait and watch',0,5,0,'Waiting costs treatment time.']]},
+ {n:'Biscuit arrives. The lobby is full and she’s panting and shaking.',q:'What do you do?',o:[
+  ['Call a tech and take her straight back',1,0,0,'The tech starts on her right away.'],
+  ['Get them checked in first — it only takes a few minutes',0,20,0,'Biscuit started trembling hard in the lobby while paperwork was done.','lobby'],
+  ['Seat them and let the doctor know she’s here',0,15,0,'She sat for 10 minutes. Toxin patients go straight back.','lobby'],
+  ['Ask the owner to wait outside so the lobby stays calm',0,15,10,'Out of sight is out of mind — she waited too long.','lobby']]},
+ {n:'Biscuit is a new client. The tech has her in treatment.',q:'What about paperwork and consent?',o:[
+  ['Get the consent signed while the team works',1,0,0,'Treatment isn’t delayed and everything is signed.'],
+  ['Hold treatment until every form is complete',0,25,0,'Treatment waited on paperwork. Never.'],
+  ['Skip consent — it’s an emergency',0,0,20,'Without a signed estimate the bill became a dispute later.'],
+  ['Have them fill everything out at checkout',0,0,15,'Nothing was signed before treatment started.']]},
+ {n:'The doctor wants to keep Biscuit overnight on fluids. The owner asks, “When can she come home?”',q:'What do you say?',o:[
+  ['The doctor will call you with updates',1,0,0,'Honest, and the owner knows when to expect a call.'],
+  ['By 5 o’clock tomorrow for sure',0,0,20,'She wasn’t ready until the next evening. Never promise a time.'],
+  ['Probably tonight if she does okay',0,0,15,'The owner showed up at 7 pm expecting her.'],
+  ['I can’t tell you anything — call tomorrow',0,0,15,'Cold, and the client felt brushed off.']]},
+ {n:'Biscuit goes home the next day. The bill is $620 and the owner can pay $300 today.',q:'What do you do?',o:[
+  ['Go over CareCredit, Cherry and asking the manager',1,0,0,'They apply for CareCredit and are approved. Paid in full.'],
+  ['Set up a two-payment plan yourself',0,0,15,'You don’t have authority to set up plans — the manager had to undo it.'],
+  ['Tell them the full amount is due today',0,0,20,'They left upset without the options they had.'],
+  ['Let them pay what they can and bill the rest',0,0,15,'Nobody approved that balance.']]},
+ {n:'Two days later the owner calls: “Biscuit vomited twice this morning.”',q:'What do you do?',o:[
+  ['Get details and send it to the doctor today',1,0,0,'The doctor rechecks her. All good — great outcome.'],
+  ['Tell them that’s normal after chocolate',0,20,10,'That’s a medical call you can’t make.'],
+  ['Tell them to give a bland diet and call next week',0,20,0,'Diet advice comes from the doctor.'],
+  ['Take a message for whenever the doctor has a minute',0,10,5,'Nobody called back until the next day.']]}
+]},
+{id:'whiskers',role:'front',pet:'🐱',name:'Whiskers',sub:'new kitten from the shelter',steps:[
+ {n:'A new client calls to book their shelter kitten’s first visit.',q:'What do you ask them to bring?',o:[
+  ['Shelter vaccine records and a stool sample',1,0,0,'The doctor won’t repeat shots unnecessarily, and the fecal can run at the visit.'],
+  ['Nothing — we’ll just start the vaccines over',0,5,15,'The owner paid for shots the kitten had already had.'],
+  ['Just the adoption paperwork',0,0,10,'No vaccine history — the doctor had to call the shelter.'],
+  ['A list of the food they’re feeding',0,0,10,'Useful, but you missed the records and the fecal.']]},
+ {n:'Whiskers arrives sneezing, with goopy eyes. The lobby has a new puppy waiting.',q:'Where do they go?',o:[
+  ['Straight into an exam room',1,0,0,'Contagious patients skip the lobby.'],
+  ['The far corner of the lobby',0,15,0,'Upper respiratory infections spread through the air.','spread'],
+  ['The car until a room opens',0,0,10,'Not terrible, but a room was open.'],
+  ['The lobby — it’s just a cold',0,20,0,'That puppy came back sneezing next week.','spread']]},
+ {n:'The doctor recommends a FeLV/FIV test. The owner asks you, “Is that really necessary?”',q:'What do you say?',o:[
+  ['The doctor recommends it — they can explain why',1,0,0,'You stay in your lane and the owner gets a real answer.'],
+  ['Honestly, most kittens don’t need it',0,10,10,'That’s a medical opinion. And it contradicts the doctor.'],
+  ['It’s required for all kittens',0,0,15,'Not true — the owner felt pressured.'],
+  ['It’s up to you',0,10,0,'That brushes off the doctor’s recommendation.']]},
+ {n:'Checkout time. The doctor wants boosters.',q:'When do you book the next visit?',o:[
+  ['In 3–4 weeks',1,0,0,'Booked before they leave — the best way to keep a kitten on schedule.'],
+  ['Next year',0,25,0,'Kittens need a series of boosters.'],
+  ['Have them call when they’re ready',0,15,0,'They forgot. Whiskers missed a booster.'],
+  ['In 6 months',0,20,0,'Way too long between kitten boosters.']]},
+ {if:'spread',n:'A week later the puppy that was in the lobby comes in sneezing.',q:'What should have happened?',o:[
+  ['Whiskers should have gone straight to an exam room',1,0,0,'Right.'],['Nothing — puppies catch things',0,5,5,'It was avoidable.'],['Whiskers should have been turned away',0,5,5,'No — just kept out of the lobby.'],['The puppy should have been vaccinated',0,5,5,'Not the lesson here.']]},
+ {n:'The owner calls the next day: “Our older cat at home is sneezing now too.”',q:'What do you do?',o:[
+  ['Book an exam and keep the cats apart for now',1,0,0,'That’s what the doctor wanted — great job.'],
+  ['Tell them to give the older cat Whiskers’ medicine',0,25,0,'Never share meds between pets.'],
+  ['Tell them it’ll run its course',0,15,10,'That’s for the doctor to decide.'],
+  ['Have them bring both cats to sit in the lobby',0,10,0,'Contagious — they should go straight to a room.']]}
+]},
+{id:'luna',role:'assistant',pet:'🐈',name:'Luna',sub:'8-year-old cat · vomiting, not eating',steps:[
+ {n:'Luna comes back for intake.',q:'What do you do first?',o:[
+  ['Weigh her and get her TPR',1,0,0,'4.1 kg. Temp 104.1°F, HR 220, RR 40.'],
+  ['Put her in a kennel to settle until the doctor’s ready',0,10,0,'You missed baseline vitals.','novitals'],
+  ['Get the owner’s history only — vitals can wait',0,10,0,'The doctor walked in without numbers.','novitals'],
+  ['Start a blood draw so it’s ready',0,10,0,'Not without the doctor’s orders.']]},
+ {n:'Her temp reads 104.1°F.',q:'What do you do with that?',o:[
+  ['Tell the doctor now and record it',1,0,0,'The doctor bumps her up the list.'],
+  ['Write it down — cats run hot at the vet',0,15,0,'Stress can raise a temp, but 104.1 needs the doctor to know now.'],
+  ['Recheck in an hour',0,15,0,'The doctor found out an hour late.'],
+  ['Put an ice pack on her',0,15,0,'Treatment is the doctor’s call.']]},
+ {n:'The doctor wants blood from the jugular. Luna is tense but not fighting.',q:'How do you hold her?',o:[
+  ['Sternal, legs over the edge, chin lifted',1,0,0,'Steady hold, clean stick on the first try.'],
+  ['Scruffed and stretched out on her side',0,10,0,'Too much restraint stresses her more.'],
+  ['On her back so her neck is exposed',0,10,0,'Not for a jugular.'],
+  ['Wrapped in a towel with her head tucked in',0,5,0,'The jugular is hidden that way.']]},
+ {n:'The doctor wants a CBC and a chemistry.',q:'Which tubes?',o:[
+  ['Purple-top plus a red- or green-top',1,0,0,'Right tubes, filled to the line.'],
+  ['Two purple-tops — one for each test',0,10,0,'EDTA can’t be used for a chemistry.'],
+  ['One red-top for both',0,10,0,'A CBC needs EDTA so it doesn’t clot.'],
+  ['A blue-top and a purple-top',0,10,0,'Blue-tops are for clotting tests.']]},
+ {n:'Luna is admitted on IV fluids. That afternoon she vomits in her kennel.',q:'What do you do?',o:[
+  ['Tell the tech, record it, clean up',1,0,0,'The doctor adds an anti-nausea med.'],
+  ['Clean up and change her bedding',0,10,0,'Nobody knew until rounds.'],
+  ['Take her food away and move on',0,10,0,'Diet changes are the doctor’s call.'],
+  ['Turn her fluids up',0,15,0,'Never change fluid rates without orders.']]},
+ {n:'Her IV pump starts beeping. The line looks kinked under her.',q:'What do you do?',o:[
+  ['Straighten the line, tell the tech',1,0,0,'Fluids are running again.'],
+  ['Silence it and check back later',0,15,0,'Luna went without fluids for an hour.'],
+  ['Turn the rate up to catch up',0,15,0,'Never.'],
+  ['Unhook her so she can move around',0,15,0,'Never disconnect without orders.']]},
+ {n:'Luna’s going home. The owner is here.',q:'What has to happen with her meds?',o:[
+  ['Fully labeled and double-checked',1,0,0,'Luna went home safe. Great work.'],
+  ['Explain the directions out loud — the owner will remember',0,15,5,'They mixed up the doses at home.'],
+  ['Use last visit’s label',0,20,0,'Wrong drug on the label.'],
+  ['Write “as directed” to save time',0,15,5,'The owner had to call back to ask how much.']]}
+]},
+{id:'duke',role:'assistant',pet:'🐕',name:'Duke',sub:'7-year-old lab · dental day',steps:[
+ {n:'Duke is dropped off at 7:30 for a dental under anesthesia.',q:'What do you confirm with the owner?',o:[
+  ['Last meal, today’s meds and a phone number',1,0,0,'Fasted since 8 pm, no meds this morning. You’re set.'],
+  ['Just that they signed the estimate',0,10,0,'You didn’t know he ate breakfast.','ate'],
+  ['What time they want to pick him up',0,5,5,'Don’t promise times before surgery.'],
+  ['Whether he likes treats',0,5,0,'Not what matters before anesthesia.']]},
+ {if:'ate',n:'In treatment, Duke’s owner calls: “I gave him a little breakfast, is that okay?”',q:'What do you do?',o:[
+  ['Tell the doctor before anything else happens',1,0,0,'The doctor pushed Duke to later in the day.'],['Nothing — it was small',0,15,0,'Food in the stomach raises the risk under anesthesia.'],['Cancel the dental yourself',0,0,10,'That’s the doctor’s call.'],['Give him water to wash it down',0,10,0,'No.']]},
+ {n:'The doctor orders pre-anesthetic bloodwork.',q:'When is it run?',o:[
+  ['Now, before any drugs',1,0,0,'Results are back before premeds.'],
+  ['After he’s under, to save time',0,15,0,'The point is to find problems before anesthesia.'],
+  ['Only if he’s over 10',0,10,0,'The doctor ordered it — run it.'],
+  ['Tomorrow, with his recheck',0,10,0,'Too late to help.']]},
+ {n:'Time to place an IV catheter.',q:'How do you prep the leg?',o:[
+  ['Clip and do a sterile scrub first',1,0,0,'Clean placement.'],
+  ['Wipe with alcohol only — no clip',0,10,0,'Hair carries bacteria into the line.'],
+  ['Clip and place it right away, skip the scrub',0,10,0,'Skipping the scrub risks infection.'],
+  ['Let the tech do the whole thing — you just hold',0,5,0,'You can do the prep while you hold.']]},
+ {n:'The dental is done. Duke is in recovery.',q:'What do you watch for?',o:[
+  ['Breathing, gums, temp and swallowing',1,0,0,'Smooth recovery.'],
+  ['Nothing — the tech has it',0,15,0,'Everyone watches recovery.'],
+  ['Whether he wants food yet',0,10,0,'Not yet.'],
+  ['Just his heart rate',0,10,0,'Breathing and temp matter as much.']]},
+ {n:'Duke had 3 extractions. The owner is picking him up.',q:'What goes home with them?',o:[
+  ['Meds, soft-food plan and a recheck',1,0,0,'Duke went home comfortable. Great work.'],
+  ['His usual kibble and a pat on the head',0,15,0,'Hard food after extractions hurts and can open the sites.'],
+  ['Just the invoice and receipt',0,10,10,'The owner called back with questions.'],
+  ['A new chew toy for the ride home',0,15,0,'No chewing after extractions.']]}
+]},
+{id:'bella',role:'tech',pet:'🐕',name:'Bella',sub:'15 kg dog · spay',steps:[
+ {n:'Bella weighs 15 kg. The doctor orders a premed at 0.2 mg/kg. It comes as 10 mg/mL.',q:'How many mL?',o:[
+  ['0.3 mL',1,0,0,'15 × 0.2 = 3 mg. 3 ÷ 10 = 0.3 mL.'],
+  ['3 mL',0,25,0,'That’s 10× the dose. Always divide mg by mg/mL.'],
+  ['0.03 mL',0,10,0,'Too little — 3 mg ÷ 10 mg/mL is 0.3.'],
+  ['1.5 mL',0,20,0,'Check the math: 15 × 0.2 = 3 mg.']]},
+ {n:'Bella is induced. You place the ET tube.',q:'How do you check placement and the cuff?',o:[
+  ['Confirm with CO₂, cuff just to seal',1,0,0,'Secure airway, no overinflation.'],
+  ['Inflate the cuff as firm as it will go',0,15,0,'Overinflating can damage the trachea.'],
+  ['Skip the cuff on a dog this size',0,10,0,'An uncuffed tube can leak and let fluid into the airway.'],
+  ['Listen to the stomach',0,10,0,'That’s for checking esophageal placement, not the cuff.']]},
+ {n:'Twenty minutes in: HR 52, SpO₂ 97%, she’s very deep.',q:'What do you do?',o:[
+  ['Tell the doctor; ask about less gas',1,0,0,'The doctor lowers the vaporizer. HR comes back to 80.'],
+  ['Turn the oxygen flow up',0,15,0,'Oxygen isn’t the problem — depth is.'],
+  ['Note it and recheck in 10 minutes',0,20,0,'Low HR and too deep need action now.'],
+  ['Give a drug from the crash cart on your own',0,15,0,'Only on the doctor’s order.']]},
+ {n:'Her temperature is drifting down: 97.2°F.',q:'What do you do?',o:[
+  ['Forced-air warming, keep monitoring',1,0,0,'Temp holds steady.'],
+  ['Nothing until she’s in recovery',0,15,0,'She’ll get colder and wake slower.'],
+  ['A heating pad on high under her',0,15,0,'Burn risk under anesthesia.'],
+  ['Turn up the gas to keep her still',0,15,0,'Unrelated — and deeper makes her colder.']]},
+ {n:'Surgery is done. Bella starts swallowing.',q:'What now?',o:[
+  ['Deflate the cuff and extubate',1,0,0,'Smooth wake-up.'],
+  ['Wait until she lifts her head',0,15,0,'She chewed on the tube.'],
+  ['Pull it with the cuff inflated',0,20,0,'That can injure the trachea.'],
+  ['Turn the gas back on',0,15,0,'No — she’s ready to wake up.']]},
+ {n:'An hour later Bella is whining and won’t settle.',q:'What do you do?',o:[
+  ['Pain score her and tell the doctor',1,0,0,'She gets more pain meds and sleeps. Great case.'],
+  ['She’s just dysphoric — let her be',0,15,0,'Could be pain. Score it and tell the doctor.'],
+  ['Give her a pain med from the cabinet',0,15,0,'Only with the doctor’s order.'],
+  ['Feed her to calm her down',0,10,0,'Not for pain.']]}
+]},
+{id:'rocky',role:'tech',pet:'🐕‍🦺',name:'Rocky',sub:'Great Dane · retching, belly swollen',steps:[
+ {n:'Rocky walks in retching with nothing coming up. His belly is swollen and tight.',q:'What do you do first?',o:[
+  ['Get the doctor now — possible GDV',1,0,0,'The doctor’s with him in a minute.'],
+  ['Get a full history before calling anyone',0,25,0,'GDV kills fast. Doctor first.'],
+  ['Take him out to try to poop',0,25,0,'Precious minutes lost.'],
+  ['Give him water',0,20,0,'No.']]},
+ {n:'The doctor wants IV access for shock fluids.',q:'What do you place?',o:[
+  ['Large-bore, front legs',1,0,0,'Fluids are running fast.'],
+  ['A small catheter in a back leg',0,15,0,'Back legs are a poor choice when the abdomen is compressing blood flow.'],
+  ['SQ fluids over the shoulders',0,20,0,'Too slow for shock.'],
+  ['Wait until after x-rays',0,20,0,'Stabilize first.']]},
+ {n:'The doctor wants a radiograph to confirm.',q:'Which view?',o:[
+  ['Right lateral',1,0,0,'The classic “double bubble” confirms GDV.'],
+  ['VD with him on his back',0,20,0,'Rolling a GDV dog onto his back is risky.'],
+  ['Left lateral only',0,5,0,'Right lateral is the go-to view for GDV.'],
+  ['No x-ray — go straight to surgery',0,5,0,'That’s the doctor’s call — they asked for the x-ray.']]},
+ {n:'The doctor wants baseline labs.',q:'What do you run?',o:[
+  ['PCV/TP, lactate, CBC and chem',1,0,0,'Lactate helps the doctor judge how sick he is.'],
+  ['A urinalysis',0,10,0,'Not the priority.'],
+  ['A fecal and a urinalysis',0,10,0,'Not now.'],
+  ['Nothing — there’s no time for labs',0,10,0,'These are fast and guide treatment.']]},
+ {n:'Rocky is out of surgery. On the ECG you see runs of wide, bizarre beats.',q:'What do you do?',o:[
+  ['Tell the doctor — likely VPCs',1,0,0,'Arrhythmias are common after GDV. The doctor treats it.'],
+  ['Move the leads — it’s probably motion',0,15,0,'Could be — but rule out the arrhythmia with the doctor first.'],
+  ['Turn off the ECG alarm',0,20,0,'Never.'],
+  ['Write it down and check in an hour',0,20,0,'Too late.']]},
+ {n:'Rocky’s owner asks how to keep this from happening again.',q:'What do you say?',o:[
+  ['I’ll have the doctor talk to you about it',1,0,0,'Rocky went home. Great case.'],
+  ['Feed one big meal a day',0,10,5,'That’s the opposite of what’s usually advised — and it’s the doctor’s call.'],
+  ['There’s nothing you can do',0,5,10,'There is — let the doctor explain.'],
+  ['Big dogs just get this — nothing to do',0,5,20,'Ouch.']]}
+]}
+];
+let CF=null;
+function casePool(){const lv=myLevel(),role=lv>=2?['tech','assistant']:lv>=1?['assistant','front']:['front'];return CFCASES.filter(c=>role.includes(c.role))}
+function caseStart(r){const pool=casePool(),done=(()=>{try{return JSON.parse(localStorage.getItem('cdx-casedone'))||{}}catch(_){return{}}})();
+  const fresh=pool.filter(c=>!done[c.id]),c=pick(r,fresh.length?fresh:pool);
+  CF={r,c,si:0,pat:100,cli:100,flags:{},pickd:null,log:[],done:false,ord:null};caseNextStep(0);caseDraw()}
+function caseNextStep(i){while(i<CF.c.steps.length&&CF.c.steps[i].if&&!CF.flags[CF.c.steps[i].if])i++;CF.si=i;CF.pickd=null;
+  if(i>=CF.c.steps.length){CF.done=true;caseFinish();return}CF.ord=shuffle(CF.r,CF.c.steps[i].o.map((_,j)=>j))}
+function caseFinish(){const k=Math.round((CF.pat+CF.cli)/40);if(k)kib(k,'Case File: '+CF.c.name);try{const d=JSON.parse(localStorage.getItem('cdx-casedone'))||{};d[CF.c.id]=Math.max(d[CF.c.id]||0,CF.pat+CF.cli);localStorage.setItem('cdx-casedone',JSON.stringify(d))}catch(_){}say('Case closed',1)}
+function caseMeter(lbl,v,col){return `<div class="cfm"><span>${lbl}</span><div class="cfbar"><i style="width:${Math.max(0,v)}%;background:${v>=70?col:v>=40?'#ffd23f':'#ff4f6d'}"></i></div><b>${Math.max(0,v)}</b></div>`}
+function caseDraw(){const C=CF.c,steps=C.steps.filter(s=>!s.if),n=steps.length,idx=Math.min(n,steps.indexOf(C.steps[CF.si])+1||n);
+  let h=`<div class="cfhd"><div class="cfpet">${C.pet}</div><div><b>${soEsc(C.name)}</b><small>${soEsc(C.sub)}</small></div><span class="tag">${CF.done?'Closed':C.steps[CF.si].if?'Follow-up':'Step '+idx+' of '+n}</span></div>`;
+  h+=`<div class="cfms">${caseMeter('🐾 Patient',CF.pat,'#3ccf91')}${caseMeter('🤝 Client',CF.cli,'#4d96ff')}</div>`;
+  if(CF.done){const p=CF.pat,c=CF.cli,out=p>=85&&c>=85?`🏆 Textbook case — ${C.name} went home and the client is thrilled.`:p>=60?`👍 ${C.name} went home, but there were some bumps along the way.`:`😬 Close call — ${C.name} pulled through, but it could have gone badly.`;
+    h+=`<div class="mfb ${p>=60?'ok':'no'}">${out}</div>`;
+    const miss=CF.log.filter(x=>!x.ok);
+    if(miss.length)h+=`<div class="mq rureview"><b>Review</b>${miss.map(x=>`<div class="rurev"><span>${soEsc(x.q)}</span><p>You chose: <s>${soEsc(x.pick)}</s><br><b>Better:</b> ${soEsc(x.right)}<br><small>${soEsc(x.res)}</small></p></div>`).join('')}</div>`;
+    else h+=`<p class="fine" style="text-align:center">Perfect case — not a single wrong call. 🎉</p>`;
+    h+=`<div class="row"><button class="btn solid" data-a="cfnext">Next case</button></div>`;stage.innerHTML=h;return}
+  const S=C.steps[CF.si];
+  h+=`<div class="mq cfstep"><p class="cfn">${soEsc(S.n)}</p><p class="cfq">${soEsc(S.q)}</p>`;
+  if(CF.pickd==null)h+=CF.ord.map(j=>`<button class="ruch" data-cfo="${j}">${soEsc(S.o[j][0])}</button>`).join('');
+  else{const o=S.o[CF.pickd];h+=`<div class="ruflash ${o[1]?'ok':'no'}">${o[1]?'✓ ':'✗ '}${soEsc(o[4])}${(o[2]||o[3])?`<br><small>${o[2]?`🐾 −${o[2]} `:''}${o[3]?`🤝 −${o[3]}`:''}</small>`:''}</div>`;
+    if(!o[1])h+=`<p class="fine" style="text-align:left"><b>Better:</b> ${soEsc(S.o.find(x=>x[1])[0])}</p>`;
+    h+=`<div class="row"><button class="btn solid" data-a="cfgo">Continue →</button></div>`}
+  h+=`</div>`;stage.innerHTML=h}
+function caseClick(e){if(!CF)return false;const b=e.target.closest('[data-cfo],[data-a="cfgo"],[data-a="cfnext"]');if(!b)return false;const d=b.dataset;
+  if(d.a==='cfnext'){fresh();return true}
+  if(d.a==='cfgo'){caseNextStep(CF.si+1);caseDraw();window.scrollTo&&stage.scrollIntoView({block:'start',behavior:'smooth'});return true}
+  if(d.cfo!=null&&CF.pickd==null){const S=CF.c.steps[CF.si],o=S.o[+d.cfo];CF.pickd=+d.cfo;CF.pat-=o[2]||0;CF.cli-=o[3]||0;if(o[5])CF.flags[o[5]]=1;
+    CF.log.push({ok:!!o[1],q:S.q,pick:o[0],right:S.o.find(x=>x[1])[0],res:o[4]});if(o[1]&&!S.if)kib(1);say(o[1]?'Good call':'Not the best call',1);caseDraw();return true}
+  return false}
+/*ENDCASEFILES*/
+/* ---------- PHARMACY CHECK: does the label match the doctor's order? ---------- */
+const RXD=[
+ {n:'Carprofen',q:'SB',f:'tablets',s:[25,75,100],u:'mg',sp:'d',la:'Captopril'},
+ {n:'Gabapentin',q:'BT',f:'capsules',s:[100,300],u:'mg',sp:'dc',la:'Gemfibrozil'},
+ {n:'Cephalexin',q:'BT',f:'capsules',s:[250,500],u:'mg',sp:'dc',la:'Cefpodoxime'},
+ {n:'Amoxicillin-clavulanate',q:'B',f:'tablets',s:[62.5,125,250,375],u:'mg',sp:'dc',la:'Amoxicillin'},
+ {n:'Metronidazole',q:'B',f:'tablets',s:[250,500],u:'mg',sp:'dc',la:'Methocarbamol'},
+ {n:'Prednisone',q:'SB',f:'tablets',s:[5,20],u:'mg',sp:'d',la:'Prednisolone'},
+ {n:'Prednisolone',q:'SB',f:'tablets',s:[5],u:'mg',sp:'c',la:'Prednisone'},
+ {n:'Trazodone',q:'SB',f:'tablets',s:[50,100],u:'mg',sp:'d',la:'Tramadol'},
+ {n:'Famotidine',q:'SB',f:'tablets',s:[10,20],u:'mg',sp:'dc',la:'Fluoxetine'},
+ {n:'Methimazole',q:'SB',f:'tablets',s:[2.5,5],u:'mg',sp:'c',la:'Metronidazole'},
+ {n:'Hydroxyzine',q:'BT',f:'tablets',s:[10,25],u:'mg',sp:'d',la:'Hydralazine'},
+ {n:'Furosemide',q:'SB',f:'tablets',s:[12.5,50],u:'mg',sp:'dc',la:'Famotidine'},
+ {n:'Levothyroxine',q:'SB',f:'tablets',s:[0.2,0.5],u:'mg',sp:'d',la:'Liothyronine'}
+];
+const RXLIQ=[{n:'Metronidazole oral suspension',c:50,la:'Methocarbamol oral suspension'},{n:'Cephalexin oral suspension',c:50,la:'Cefpodoxime oral suspension'},{n:'Gabapentin oral solution',c:50,la:'Gemfibrozil oral solution'}];
+const RXEYE=[{n:'Neomycin-polymyxin-dexamethasone ophthalmic ointment',ab:'apply ¼-inch strip'},{n:'Ofloxacin ophthalmic drops',ab:'instill 1 drop'},{n:'Tacrolimus ophthalmic drops',ab:'instill 1 drop'}];
+const RXFQ=[['SID','every 24 hours',1],['BID','every 12 hours',2],['TID','every 8 hours',3]];
+const RXEYES=[['OU','both eyes'],['OD','the right eye'],['OS','the left eye']];
+const RXPETS=[['Bella','Hansen','d'],['Max','Ortega','d'],['Luna','Price','c'],['Daisy','Kowalski','d'],['Milo','Chen','c'],['Rosie','Barker','d'],['Tucker','Lindqvist','d'],['Cleo','Ramirez','c'],['Gus','Whitaker','d'],['Pepper','Novak','c'],['Duke','Fontaine','d'],['Olive','Sato','c']];
+const RXN=['Hanson','Ortiz','Pryce','Kowalsky','Chan','Parker','Lindquist','Ramires','Whittaker','Nowak','Fontane','Saito'];
+const RXDOC=['Dr. Ellis','Dr. Moreno','Dr. Kim'];
+const fmtN=x=>(Math.round(x*100)/100).toString();
+const rxTabs=t=>t===.5?'½':t===1.5?'1½':String(t);
+function rxMake(r,lv){
+  const kinds=lv>=2?['tab','tab','liq','eye']:['tab'];
+  const kind=pick(r,kinds),pi=Math.floor(r()*RXPETS.length),[pn,own,psp]=RXPETS[pi],days=pick(r,[5,7,10,14,30]),dr=pick(r,RXDOC);
+  let O={pet:`${pn} ${own}`,sp:psp==='c'?'Feline':'Canine',wt:psp==='c'?pick(r,[3.6,4.2,5.1,6.0]):pick(r,[8.2,12.5,18,24,31,38]),doc:dr},L={},fields;
+  if(kind==='tab'){
+    let d=pick(r,RXD.filter(x=>x.sp.includes(psp))),st=pick(r,d.s),tb=pick(r,[.5,1,1,1,1.5,2]),fq=pick(r,RXFQ.filter(x=>d.q.includes(x[0][0])));
+    if(days===30&&fq[2]===3)fq=RXFQ[1];
+    const qty=Math.ceil(tb*fq[2]*days);
+    O.rx=`${d.n} ${fmtN(st)} ${d.u} ${d.f==='tablets'?'tab':'cap'}`;O.sig=`${rxTabs(tb)} ${d.f==='tablets'?'tab':'cap'} PO ${fq[0]} × ${days} d`;
+    const unit=d.f.replace(/s$/,'')+(tb>1?'s':'');
+    L={patient:`${O.pet} · ${O.sp}`,drug:`${d.n} ${fmtN(st)} ${d.u} ${d.f}`,dir:`Give ${rxTabs(tb)} ${unit} by mouth ${fq[1]} for ${days} days`,qty:`${qty} ${d.f}`};
+    fields={d,st,tb,fq,qty,unit};
+  }else if(kind==='liq'){
+    const d=pick(r,RXLIQ),ml=pick(r,[0.5,1,1.5,2,2.5,3]),fq=pick(r,[RXFQ[1],RXFQ[2]]),dd=pick(r,[5,7,10]),qty=Math.ceil(ml*fq[2]*dd);
+    O.rx=`${d.n} ${d.c} mg/mL`;O.sig=`${fmtN(ml)} mL PO ${fq[0]} × ${dd} d`;
+    L={patient:`${O.pet} · ${O.sp}`,drug:`${d.n} ${d.c} mg/mL`,dir:`Give ${fmtN(ml)} mL by mouth ${fq[1]} for ${dd} days`,qty:`${qty} mL`};
+    fields={d,ml,fq,qty,dd};
+  }else{
+    const d=pick(r,RXEYE),ey=pick(r,RXEYES),fq=pick(r,RXFQ),dd=pick(r,[7,10,14]);
+    O.rx=d.n;O.sig=`${d.ab.replace('instill ','').replace('apply ','')} ${ey[0]} ${fq[0]} × ${dd} d`;
+    L={patient:`${O.pet} · ${O.sp}`,drug:d.n,dir:`${d.ab[0].toUpperCase()+d.ab.slice(1)} in ${ey[1]} ${fq[1]} for ${dd} days`,qty:'1 tube/bottle'};
+    fields={d,ey,fq,dd};
+  }
+  // ~70% of scripts have exactly one error
+  let err=null,why='';
+  if(r()<.7){
+    const opts=['patient','qty','dir-fq','dir-days'];if(lv>=1)opts.push('drug-st','dir-amt');if(lv>=2)opts.push('drug-la','drug-la');
+    let tries=0;
+    while(!err&&tries++<20){const t=pick(r,opts);
+      if(t==='patient'){const alt=r()<.5?`${O.pet.split(' ')[0]} ${RXN[pi]}`:`${RXPETS[(pi+1)%RXPETS.length][0]} ${own}`;L.patient=`${alt} · ${O.sp}`;err='patient';why=`The order is for ${O.pet}. The label says ${alt}.`}
+      else if(t==='qty'&&kind!=='eye'){const q=fields.qty,bad=pick(r,[q/2,q*2,q+fields.fq[2],q-fields.fq[2]].filter(x=>x>0&&x!==q&&Number.isInteger(x)));if(bad){L.qty=L.qty.replace(/^\d+/,bad);err='qty';why=kind==='tab'?`${rxTabs(fields.tb)} ${fields.d.f==='tablets'?'tab':'cap'} × ${fields.fq[2]} a day × ${days} days = ${q}, not ${bad}.`:`${fmtN(fields.ml)} mL × ${fields.fq[2]} a day × ${fields.dd} days = ${q} mL, not ${bad}.`}}
+      else if(t==='dir-fq'){const o=pick(r,RXFQ.filter(x=>x!==fields.fq));L.dir=L.dir.replace(fields.fq[1],o[1]);err='dir';why=`${fields.fq[0]} means ${fields.fq[1]}, not ${o[1]}.`}
+      else if(t==='dir-days'&&kind==='tab'){const o=pick(r,[5,7,10,14,30].filter(x=>x!==days));L.dir=L.dir.replace(`for ${days} days`,`for ${o} days`);err='dir';why=`The order says ${days} days.`}
+      else if(t==='drug-st'&&kind==='tab'&&fields.d.s.length>1){const o=pick(r,fields.d.s.filter(x=>x!==fields.st));L.drug=L.drug.replace(`${fmtN(fields.st)} ${fields.d.u}`,`${fmtN(o)} ${fields.d.u}`);err='drug';why=`The order is for ${fmtN(fields.st)} ${fields.d.u} — the label says ${fmtN(o)} ${fields.d.u}.`}
+      else if(t==='dir-amt'&&kind!=='eye'){if(kind==='tab'){const o=pick(r,[.5,1,1.5,2].filter(x=>x!==fields.tb));L.dir=L.dir.replace(/^Give \S+ \S+/,`Give ${rxTabs(o)} ${fields.d.f.replace(/s$/,'')+(o>1?'s':'')}`);err='dir';why=`The order says ${rxTabs(fields.tb)} ${fields.d.f==='tablets'?'tab':'cap'}, not ${rxTabs(o)}.`}else{const o=pick(r,[0.5,1,1.5,2,2.5,3,5].filter(x=>x!==fields.ml));L.dir=L.dir.replace(`Give ${fmtN(fields.ml)} mL`,`Give ${fmtN(o)} mL`);err='dir';why=`The order says ${fmtN(fields.ml)} mL, not ${fmtN(o)} mL.`}}
+      else if(t==='drug-la'){if(kind==='eye'){const o=pick(r,RXEYES.filter(x=>x!==fields.ey));L.dir=L.dir.replace(fields.ey[1],o[1]);err='dir';why=`${fields.ey[0]} means ${fields.ey[1]}, not ${o[1]}.`}else{const la=fields.d.la;L.drug=L.drug.replace(fields.d.n,la);err='drug';why=`Look-alike drug! The order is ${fields.d.n}, the label says ${la}.`}}
+    }
+  }
+  return{O,L,err,why}
+}
+const RX_N=8,RX_LIVES=3;
+let RX=null,rxT=null;
+function rxStop(){clearInterval(rxT);rxT=null}
+function rxSecs(){const lv=myLevel();return lv>=2?25:lv>=1?30:35}
+function rxStart(r){rxStop();const lv=myLevel();RX={r,lv,list:Array.from({length:RX_N},()=>rxMake(r,lv)),i:0,score:0,lives:RX_LIVES,res:null,done:false,started:false,log:[]};rxDraw()}
+function rxBegin(){RX.started=true;RX.t0=Date.now();RX.end=Date.now()+rxSecs()*1000;rxDraw();rxStop();rxT=setInterval(()=>{if(!RX||mode!=='rx'||RX.done||RX.res){return}const l=Math.max(0,Math.ceil((RX.end-Date.now())/1000)),e=document.getElementById('rxclock');if(e){e.textContent='⏱ '+l+'s';e.classList.toggle('low',l<=8)}if(l<=0)rxJudge('time')},250)}
+function rxJudge(pickd){const S=RX.list[RX.i];let ok,msg;
+  if(pickd==='time'){ok=false;msg=S.err?`⏰ Time’s up — ${S.why}`:'⏰ Time’s up — this one was correct.'}
+  else if(pickd==='ok'){ok=!S.err;msg=ok?'✓ Correct — everything matches.':`✗ Missed it! ${S.why}`}
+  else{ok=pickd===S.err;msg=ok?`✓ Caught it! ${S.why}`:S.err?`✗ Wrong line. ${S.why}`:'✗ That line was fine — this label was correct.'}
+  const left=Math.max(0,(RX.end-Date.now())/1000);
+  if(ok){const pts=10+Math.round(left/2)+(S.err?5:0);RX.score+=pts;kib(1);msg+=` +${pts}`}else{RX.lives--;RX.log.push({S,msg})}
+  RX.res={ok,msg,pickd};say(ok?'Nice catch':'Oops',1);rxDraw()}
+function rxNext(){RX.i++;RX.res=null;if(RX.i>=RX.list.length||RX.lives<=0){RX.done=true;rxStop();const k=Math.min(10,Math.floor(RX.score/20));if(k)kib(k,'Pharmacy Check');RX.kib=k;try{const b=+localStorage.getItem('cdx-rxbest-'+RX.lv)||0;RX.best=b;if(RX.score>b){localStorage.setItem('cdx-rxbest-'+RX.lv,RX.score);RX.newBest=true}}catch(_){} rxDraw();return}
+  RX.end=Date.now()+rxSecs()*1000;rxDraw()}
+function rxDraw(){const R=RX;let h=`<div class="ruhd"><span id="rxclock" class="rutime">⏱ ${R.started&&!R.done?Math.max(0,Math.ceil((R.end-Date.now())/1000)):rxSecs()}s</span><span class="ruscore">${R.score} pts</span><span>Rx ${Math.min(R.i+1,RX_N)}/${RX_N}</span><span class="rulives">${'❤️'.repeat(Math.max(0,R.lives))}${'🖤'.repeat(RX_LIVES-Math.max(0,R.lives))}</span></div>`;
+  if(!R.started){h+=`<div class="mq rintro"><span class="tag">${['CSR','Assistant','Tech'][Math.min(R.lv,2)]} level · ${RX_N} scripts</span><h3>💊 Pharmacy Check</h3><p>Compare the label to the doctor’s order. If everything matches, approve it. If something’s wrong, <b>tap the line that’s wrong</b>.</p><ul><li>The order uses abbreviations (BID, OU…) — the label is in plain English</li><li>Quantity isn’t on the order: do the math</li><li>${rxSecs()} seconds per script. 3 mistakes and you’re done.</li>${R.lv>=2?'<li>Watch for look-alike drug names, liquids and eye meds</li>':''}</ul><div class="row"><button class="btn solid" data-a="rxgo">Start checking</button></div></div>`;stage.innerHTML=h;return}
+  if(R.done){h+=`<div class="mfb ${R.lives>0?'ok':'no'}">${R.lives>0?'💊 All scripts checked!':'😿 Too many mistakes — pharmacy closed.'} ${R.score} points${R.kib?` · +${R.kib} kibbles`:''}${R.newBest?' · 🎉 New best!':''}</div>`;
+    if(R.log.length)h+=`<div class="mq rureview"><b>What you missed</b>${R.log.map(x=>`<div class="rurev"><span>${soEsc(x.S.O.rx)} — ${soEsc(x.S.O.pet)}</span><p>${soEsc(x.msg)}</p></div>`).join('')}</div>`;
+    h+=`<div class="row"><button class="btn solid" data-a="rxagain">Check another batch</button></div>`;stage.innerHTML=h;return}
+  const S=R.list[R.i],O=S.O,L=S.L,res=R.res,mark=f=>res?(S.err===f?' bad':res.pickd===f?' picked':''):'';
+  h+=`<div class="rxorder"><div class="rxh">📋 Doctor’s order <small>${soEsc(O.doc)}</small></div><div class="rxl"><span>Patient</span>${soEsc(O.pet)} · ${O.sp} · ${O.wt} kg</div><div class="rxl"><span>Rx</span><b>${soEsc(O.rx)}</b></div><div class="rxl"><span>Sig</span><b>${soEsc(O.sig)}</b></div></div>`;
+  h+=`<div class="rxlabel"><div class="rxh">🏷️ Label <small>tap the line that’s wrong</small></div>`;
+  for(const [f,lab] of [['patient','Patient'],['drug','Drug'],['dir','Directions'],['qty','Quantity']])h+=`<button class="rxline${mark(f)}" data-rxf="${f}" ${res?'disabled':''}><span>${lab}</span>${soEsc(L[f])}</button>`;
+  h+=`</div>`;
+  if(!res)h+=`<div class="row"><button class="btn solid rxok" data-rxf="ok">✅ Everything matches — approve</button></div>`;
+  else h+=`<div class="ruflash ${res.ok?'ok':'no'}">${soEsc(res.msg)}</div><div class="row"><button class="btn solid" data-a="rxnext">${R.i+1>=RX_N||R.lives<=0?'See results':'Next script →'}</button></div>`;
+  stage.innerHTML=h}
+function rxClick(e){if(!RX)return false;const b=e.target.closest('[data-rxf],[data-a="rxgo"],[data-a="rxnext"],[data-a="rxagain"]');if(!b)return false;const d=b.dataset;
+  if(d.a==='rxgo'){rxBegin();return true}if(d.a==='rxnext'){rxNext();return true}if(d.a==='rxagain'){fresh();return true}
+  if(d.rxf&&!RX.res&&RX.started){rxJudge(d.rxf);return true}return false}
+
+/* ---------- LAB BENCH: read real lab specimens ---------- */
+const LBV=300; // view size
+function lbScope(inner,bg){return `<svg viewBox="0 0 ${LBV} ${LBV}" class="lbsvg" role="img"><defs><clipPath id="lbc"><circle cx="150" cy="150" r="144"/></clipPath><radialGradient id="lbv"><stop offset=".78" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></radialGradient></defs><circle cx="150" cy="150" r="148" fill="#111"/><g clip-path="url(#lbc)"><rect width="300" height="300" fill="${bg}"/>${inner}<circle cx="150" cy="150" r="144" fill="url(#lbv)"/></g></svg>`}
+function lbScatter(r,n,minD,avoid){const pts=[];let t=0;while(pts.length<n&&t++<600){const a=r()*Math.PI*2,d=Math.sqrt(r())*120,x=150+Math.cos(a)*d,y=150+Math.sin(a)*d;if(pts.every(p=>Math.hypot(p[0]-x,p[1]-y)>minD)&&(!avoid||avoid.every(p=>Math.hypot(p[0]-x,p[1]-y)>p[2])))pts.push([x,y])}return pts}
+/* fecal eggs */
+const LB_EGG={
+ roundworm:(x,y,r)=>{let d='';for(let i=0;i<22;i++){const a=i/22*Math.PI*2;d+=`<circle cx="${x+Math.cos(a)*33}" cy="${y+Math.sin(a)*33}" r="2.2" fill="#6e4f1c"/>`}return `<circle cx="${x}" cy="${y}" r="36" fill="#a98242"/><circle cx="${x}" cy="${y}" r="30" fill="#c9a45c"/>${d}<circle cx="${x}" cy="${y}" r="22" fill="#8a6a2e"/>`},
+ hookworm:(x,y,r)=>{const a=r()*180;let m='';for(let i=0;i<10;i++){const t=i/10*Math.PI*2,rr=i%2?8:13;m+=`<circle cx="${(Math.cos(t)*rr).toFixed(1)}" cy="${(Math.sin(t)*rr*.7).toFixed(1)}" r="6" fill="#9a9a86" stroke="#6f6f5e" stroke-width=".8"/>`}return `<g transform="translate(${x} ${y}) rotate(${a})"><ellipse rx="40" ry="25" fill="#f3f1e4" fill-opacity=".85" stroke="#7d7a62" stroke-width="1.6"/>${m}</g>`},
+ whipworm:(x,y,r)=>{const a=r()*180;return `<g transform="translate(${x} ${y}) rotate(${a})"><path d="M-38 0 Q-30 -19 0 -20 Q30 -19 38 0 Q30 19 0 20 Q-30 19 -38 0Z" fill="#b8792e" stroke="#7a4a15" stroke-width="2.5"/><ellipse cx="-39" cy="0" rx="4" ry="6" fill="#f0e2b8" stroke="#7a4a15" stroke-width="1.2"/><ellipse cx="39" cy="0" rx="4" ry="6" fill="#f0e2b8" stroke="#7a4a15" stroke-width="1.2"/><ellipse rx="26" ry="13" fill="#9a5f20"/></g>`},
+ taenia:(x,y,r)=>{let l='';for(let i=0;i<28;i++){const a=i/28*Math.PI*2;l+=`<path d="M${x+Math.cos(a)*15} ${y+Math.sin(a)*15} L${x+Math.cos(a)*21} ${y+Math.sin(a)*21}" stroke="#5a3d14" stroke-width="1.6"/>`}return `<circle cx="${x}" cy="${y}" r="22" fill="#8a6a2e"/>${l}<circle cx="${x}" cy="${y}" r="13" fill="#d8c48e"/><g fill="#5a3d14"><circle cx="${x-4}" cy="${y-3}" r="1.3"/><circle cx="${x+4}" cy="${y-3}" r="1.3"/><circle cx="${x}" cy="${y+4}" r="1.3"/></g>`},
+ dipylidium:(x,y,r)=>{let e='';const pts=[[-14,-10],[0,-14],[14,-9],[-18,4],[-4,0],[10,4],[22,8],[-10,14],[4,16]];for(const [a,b] of pts)e+=`<circle cx="${x+a}" cy="${y+b}" r="7" fill="#e4d6a8" stroke="#8a7a46" stroke-width="1.2"/><circle cx="${x+a}" cy="${y+b}" r="3" fill="#a39058"/>`;return `<path d="M${x-30} ${y-8} Q${x-24} ${y-28} ${x} ${y-26} Q${x+28} ${y-24} ${x+33} ${y+4} Q${x+30} ${y+28} ${x+2} ${y+27} Q${x-30} ${y+26} ${x-30} ${y-8}Z" fill="#f4f0e0" fill-opacity=".6" stroke="#9a9070" stroke-width="1.4"/>${e}`},
+ coccidia:(x,y,r)=>{const a=r()*180;return `<g transform="translate(${x} ${y}) rotate(${a})"><ellipse rx="19" ry="14" fill="#f2efe0" fill-opacity=".8" stroke="#6f6c58" stroke-width="1.4"/><circle r="8" fill="#bdb79a" stroke="#7d785e" stroke-width="1"/></g>`}
+};
+const LB_EGGN={roundworm:'Roundworm (Toxocara)',hookworm:'Hookworm (Ancylostoma)',whipworm:'Whipworm (Trichuris)',taenia:'Taenia tapeworm egg',dipylidium:'Dipylidium egg packet (flea tapeworm)',coccidia:'Coccidia oocyst'};
+function lbFecal(r){const k=pick(r,Object.keys(LB_EGGN));const debris=lbScatter(r,14,26).map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="${3+r()*9}" ry="${2+r()*5}" transform="rotate(${r()*180} ${x} ${y})" fill="#b9a67a" opacity="${.25+r()*.35}"/>`).join('');
+  const bubble=lbScatter(r,3,60).map(([x,y])=>`<circle cx="${x}" cy="${y}" r="${10+r()*12}" fill="none" stroke="#3a3a3a" stroke-width="2.5" opacity=".55"/>`).join('');
+  const n=k==='coccidia'?3:1,eggs=lbScatter(r,n,90).map(([x,y])=>{const X=x*.7+45,Y=y*.7+45;return `<g transform="translate(${X} ${Y}) scale(1.35) translate(${-X} ${-Y})">${LB_EGG[k](X,Y,r)}</g>`}).join('');
+  const wrong=shuffle(r,Object.keys(LB_EGGN).filter(x=>x!==k)).slice(0,3).map(x=>LB_EGGN[x]);
+  return{cat:'Fecal float · 10×',svg:lbScope(debris+bubble+eggs,'#ece7cf'),q:'What did you find?',a:LB_EGGN[k],ch:shuffle(r,[LB_EGGN[k],...wrong]),why:{roundworm:'Round, with a thick, pitted brown shell.',hookworm:'Oval and thin-shelled, with a cluster of cells (morula) inside.',whipworm:'Lemon-shaped and brown, with a plug at each end.',taenia:'Round and dark, with a striated (striped) shell.',dipylidium:'A packet full of eggs — from swallowing fleas.',coccidia:'Small, thin-walled ovals — much smaller than worm eggs.'}[k]}}
+/* blood smear WBCs */
+const LB_WBC={
+ neutrophil:(x,y)=>`<circle cx="${x}" cy="${y}" r="27" fill="#ecd9ea"/><g fill="#5b2c86"><circle cx="${x-12}" cy="${y-5}" r="7.5"/><circle cx="${x-1}" cy="${y+7}" r="7.5"/><circle cx="${x+11}" cy="${y-4}" r="7.5"/><circle cx="${x+4}" cy="${y-13}" r="6"/></g><path d="M${x-12} ${y-5} L${x-1} ${y+7} L${x+11} ${y-4} L${x+4} ${y-13}" stroke="#5b2c86" stroke-width="3" fill="none"/>`,
+ lymphocyte:(x,y)=>`<circle cx="${x}" cy="${y}" r="21" fill="#9cc0ea"/><circle cx="${x-1}" cy="${y}" r="17.5" fill="#43207a"/>`,
+ monocyte:(x,y)=>`<circle cx="${x}" cy="${y}" r="33" fill="#c3c0dc"/><g fill="#fff" opacity=".8"><circle cx="${x+14}" cy="${y+14}" r="3.4"/><circle cx="${x+20}" cy="${y+3}" r="2.6"/><circle cx="${x+6}" cy="${y+22}" r="2.8"/></g><path d="M${x-22} ${y-6} Q${x-20} ${y-22} ${x-2} ${y-20} Q${x+16} ${y-18} ${x+14} ${y-4} Q${x+2} ${y-6} ${x-2} ${y+6} Q${x-8} ${y+16} ${x-18} ${y+10} Q${x-24} ${y+4} ${x-22} ${y-6}Z" fill="#5a3c8e"/>`,
+ eosinophil:(x,y,r)=>{let g='';for(let i=0;i<38;i++){const a=r()*Math.PI*2,d=Math.sqrt(r())*24;g+=`<circle cx="${(x+Math.cos(a)*d).toFixed(1)}" cy="${(y+Math.sin(a)*d).toFixed(1)}" r="2.6" fill="#ff8a5c"/>`}return `<circle cx="${x}" cy="${y}" r="28" fill="#f3d2c4"/>${g}<g fill="#4f2a7e"><ellipse cx="${x-9}" cy="${y-2}" rx="8" ry="10"/><ellipse cx="${x+9}" cy="${y+2}" rx="8" ry="10"/></g><path d="M${x-9} ${y-2} L${x+9} ${y+2}" stroke="#4f2a7e" stroke-width="3"/>`}
+};
+const LB_WBCN={neutrophil:'Neutrophil',lymphocyte:'Lymphocyte',monocyte:'Monocyte',eosinophil:'Eosinophil'};
+function lbSmear(r){const k=pick(r,Object.keys(LB_WBCN));const rbc=lbScatter(r,46,19,[[150,150,46]]).map(([x,y])=>`<circle cx="${x}" cy="${y}" r="10" fill="#f19aa8"/><circle cx="${x}" cy="${y}" r="4.5" fill="#f8c9d0"/>`).join('');
+  const plt=lbScatter(r,4,40,[[150,150,46]]).map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.6" fill="#8a5fb8"/>`).join('');
+  return{cat:'Blood smear · 100× oil',svg:lbScope(rbc+plt+LB_WBC[k](150,150,r),'#fbeef0'),q:'Which white blood cell is in the center?',a:LB_WBCN[k],ch:shuffle(r,Object.values(LB_WBCN)),why:{neutrophil:'Segmented nucleus (3–5 lobes), pale cytoplasm.',lymphocyte:'Small, with a round nucleus that fills almost the whole cell.',monocyte:'The biggest WBC: bean-shaped nucleus, gray-blue cytoplasm with vacuoles.',eosinophil:'Orange-pink granules and a lobed nucleus.'}[k]}}
+/* urine sediment */
+const LB_XTAL={
+ struvite:(x,y,r)=>{const a=r()*180,s=.7+r()*.6;return `<g transform="translate(${x} ${y}) rotate(${a}) scale(${s})"><path d="M-26 0 L-16 -12 L16 -12 L26 0 L16 12 L-16 12Z" fill="#fff" fill-opacity=".5" stroke="#6d7a80" stroke-width="1.6"/><path d="M-16 -12 L-8 0 L8 0 L16 -12 M-16 12 L-8 0 M8 0 L16 12 M-26 0 L-8 0 M8 0 L26 0" stroke="#8a979c" stroke-width="1.1" fill="none"/></g>`},
+ caox2:(x,y,r)=>{const a=r()*40-20,s=.5+r()*.5;return `<g transform="translate(${x} ${y}) rotate(${a}) scale(${s})"><rect x="-14" y="-14" width="28" height="28" fill="#fff" fill-opacity=".5" stroke="#6d7a80" stroke-width="1.8"/><path d="M-14 -14 L14 14 M14 -14 L-14 14" stroke="#6d7a80" stroke-width="1.6"/></g>`},
+ caox1:(x,y,r)=>{const a=r()*180,s=.7+r()*.4;return `<g transform="translate(${x} ${y}) rotate(${a}) scale(${s})"><rect x="-20" y="-4" width="40" height="8" rx="1.5" fill="#fff" fill-opacity=".5" stroke="#6d7a80" stroke-width="1.6"/><path d="M-20 -4 L-24 0 L-20 4 M20 -4 L24 0 L20 4" fill="none" stroke="#6d7a80" stroke-width="1.6"/></g>`},
+ bilirubin:(x,y,r)=>{let n='';for(let i=0;i<9;i++){const a=r()*Math.PI*2;n+=`<path d="M${x} ${y} L${(x+Math.cos(a)*(12+r()*12)).toFixed(1)} ${(y+Math.sin(a)*(12+r()*12)).toFixed(1)}" stroke="#d98a1c" stroke-width="2"/>`}return n}
+};
+const LB_XN={struvite:'Struvite crystals',caox2:'Calcium oxalate dihydrate crystals',caox1:'Calcium oxalate monohydrate crystals',bilirubin:'Bilirubin crystals'};
+function lbUrine(r){const k=pick(r,Object.keys(LB_XN));const cells=lbScatter(r,8,22).map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5.5" fill="#f3c5c5" fill-opacity=".7" stroke="#c99" stroke-width=".8"/>`).join('');
+  const xs=lbScatter(r,k==='struvite'?4:6,50).map(([x,y])=>LB_XTAL[k](x,y,r)).join('');
+  return{cat:'Urine sediment · 40×',svg:lbScope(cells+xs,'#f7f1d4'),q:'Which crystals are these?',a:LB_XN[k],ch:shuffle(r,Object.values(LB_XN)),why:{struvite:'“Coffin-lid” prisms — common in alkaline urine.',caox2:'Squares with an X — the “envelope” look.',caox1:'Flat “picket-fence” slats — think ethylene glycol and tell the doctor.',caox1x:'',bilirubin:'Golden-orange needles, often in clusters.'}[k]}}
+/* ear cytology */
+function lbEar(r){const k=pick(r,['yeast','cocci','rods','mixed']);let o='';
+  const sq=lbScatter(r,4,90).map(([x,y])=>`<path d="M${x-40} ${y-20} L${x+10} ${y-34} L${x+42} ${y-6} L${x+20} ${y+30} L${x-34} ${y+22}Z" fill="#d7d3ea" opacity=".55" stroke="#b7b0d6"/>`).join('');
+  const Y=([x,y])=>{const a=r()*180;return `<g transform="translate(${x} ${y}) rotate(${a})"><ellipse cx="-4" rx="7" ry="5.5" fill="#3f1d74"/><ellipse cx="5" rx="5" ry="4.2" fill="#3f1d74"/></g>`};
+  const C=([x,y])=>{let s='';for(let i=0;i<7;i++)s+=`<circle cx="${x+(r()-.5)*16}" cy="${y+(r()-.5)*16}" r="2.4" fill="#3f1d74"/>`;return s};
+  const R=([x,y])=>{let s='';for(let i=0;i<4;i++){const a=r()*180,dx=(r()-.5)*24,dy=(r()-.5)*24;s+=`<rect x="${x+dx-5}" y="${y+dy-1.6}" width="10" height="3.2" rx="1.6" transform="rotate(${a} ${x+dx} ${y+dy})" fill="#3f1d74"/>`}return s};
+  if(k==='yeast'||k==='mixed')o+=lbScatter(r,10,24).map(Y).join('');
+  if(k==='cocci'||k==='mixed')o+=lbScatter(r,7,30).map(C).join('');
+  if(k==='rods')o+=lbScatter(r,9,30).map(R).join('');
+  const N={yeast:'Yeast (Malassezia) only',cocci:'Cocci (round bacteria) only',rods:'Rods (rod-shaped bacteria)',mixed:'Yeast and cocci together'};
+  return{cat:'Ear cytology · 100× oil',svg:lbScope(sq+o,'#f4f2fb'),q:'What do you see?',a:N[k],ch:shuffle(r,Object.values(N)),why:{yeast:'Peanut / footprint-shaped yeast.',cocci:'Tiny round dots in clusters.',rods:'Rod-shaped bacteria — often Pseudomonas. Tell the doctor; it can need a culture.',mixed:'Both peanut-shaped yeast and tiny round cocci.'}[k]}}
+/* refractometer */
+function lbRefract(r){const mode=pick(r,['sg','sg','tp']);const sg=pick(r,[1.010,1.015,1.020,1.025,1.030,1.035,1.040,1.045]),tp=pick(r,[4.0,5.0,5.5,6.0,6.5,7.0,7.5,8.0,9.0]);
+  // SG scale 1.000 (y=250) → 1.050 (y=60); TP scale 0 (y=250) → 12 (y=60)
+  const ys=v=>250-(v-1)/0.05*190,yt=v=>250-v/12*190,line=mode==='sg'?ys(sg):yt(tp);
+  let sc='';for(let i=0;i<=50;i+=5){const v=1+i/1000,y=ys(v);sc+=`<path d="M120 ${y} L${i%10?132:140} ${y}" stroke="#1b2a4a" stroke-width="1.4"/>`;if(i%10===0)sc+=`<text x="116" y="${y+4}" text-anchor="end" font-size="11" font-family="sans-serif" fill="#1b2a4a" font-weight="700">${v.toFixed(3)}</text>`}
+  for(let i=0;i<=12;i++){const y=yt(i);sc+=`<path d="M168 ${y} L${i%2?176:184} ${y}" stroke="#1b2a4a" stroke-width="1.4"/>`;if(i%2===0)sc+=`<text x="190" y="${y+4}" font-size="11" font-family="sans-serif" fill="#1b2a4a" font-weight="700">${i}</text>`}
+  sc+=`<text x="88" y="44" font-size="11" font-family="sans-serif" fill="#1b2a4a" font-weight="800">U.G.</text><text x="182" y="44" font-size="11" font-family="sans-serif" fill="#1b2a4a" font-weight="800">g/dL</text><path d="M150 50 L150 260" stroke="#1b2a4a" stroke-width="1"/>`;
+  const inner=`<rect width="300" height="${line}" fill="#4f7fc4"/><rect y="${line}" width="300" height="${300-line}" fill="#f4f8ff"/>${sc}`;
+  if(mode==='sg'){const opts=[...new Set([sg,+(sg+.005).toFixed(3),+(sg-.005).toFixed(3),+(sg+.01).toFixed(3),+(sg-.01).toFixed(3)])].filter(x=>x>1&&x<1.05);const ch=shuffle(r,[sg,...shuffle(r,opts.filter(x=>x!==sg)).slice(0,3)]).map(x=>x.toFixed(3));
+    return{cat:'Refractometer · urine',svg:lbScope(inner,'#f4f8ff'),q:'What’s the urine specific gravity?',a:sg.toFixed(3),ch,why:`Read where blue meets white on the left (U.G.) scale: ${sg.toFixed(3)}.${sg<=1.012?' That’s dilute — worth flagging to the doctor.':''}`}}
+  const opts=[tp+.5,tp-.5,tp+1,tp-1].filter(x=>x>2&&x<11);const ch=shuffle(r,[tp,...shuffle(r,opts).slice(0,3)]).map(x=>x.toFixed(1));
+  return{cat:'Refractometer · plasma',svg:lbScope(inner,'#f4f8ff'),q:'What’s the total protein (g/dL)?',a:tp.toFixed(1),ch,why:`Read the right-hand scale where blue meets white: ${tp.toFixed(1)} g/dL.`}}
+/* PCV tube */
+function lbPCV(r){const mode=pick(r,['pcv','pcv','plasma']);const pcv=pick(r,[12,18,22,28,35,42,48,55]),pl=pick(r,['normal','icteric','lipemic','hemolyzed']);
+  const PC={normal:'#f6e7a8',icteric:'#f2b51e',lipemic:'#f3efe6',hemolyzed:'#e2566a'},x0=40,x1=262,clay=22,L=x1-(x0+clay),rb=L*pcv/100;
+  let ticks='';for(let i=0;i<=100;i+=10){const x=x0+clay+L*i/100;ticks+=`<path d="M${x} 150 L${x} ${i%50?160:166}" stroke="#555" stroke-width="1.3"/>`;if(i%20===0)ticks+=`<text x="${x}" y="180" text-anchor="middle" font-size="11" font-family="sans-serif" fill="#333" font-weight="700">${i}%</text>`}
+  const svg=`<svg viewBox="0 0 300 200" class="lbsvg wide"><rect width="300" height="200" rx="18" fill="#eef1f4"/><text x="150" y="40" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#555" font-weight="800">Hematocrit tube on a reader card</text>
+   <clipPath id="lbtube"><rect x="${x0}" y="112" width="${x1-x0}" height="22" rx="11"/></clipPath>
+   <rect x="${x0}" y="112" width="${x1-x0}" height="22" rx="11" fill="#fff"/><g clip-path="url(#lbtube)">
+   <rect x="${x0}" y="113" width="${clay}" height="20" fill="#8a8f96"/>
+   <rect x="${x0+clay}" y="113" width="${rb}" height="20" fill="#9c1027"/>
+   <rect x="${x0+clay+rb}" y="113" width="3" height="20" fill="#fff"/>
+   <rect x="${x0+clay+rb+3}" y="113" width="${L-rb-3}" height="20" fill="${PC[pl]}" fill-opacity=".9"/></g><rect x="${x0}" y="112" width="${x1-x0}" height="22" rx="11" fill="none" stroke="#9aa" stroke-width="1.5"/>
+   ${ticks}<text x="${x0+4}" y="104" font-size="10" font-family="sans-serif" fill="#555">clay</text></svg>`;
+  if(mode==='pcv'){const opts=[pcv+10,pcv-10,pcv+20,pcv-20,pcv+6,pcv-6].filter(x=>x>5&&x<70);const ch=shuffle(r,[pcv,...shuffle(r,opts).slice(0,3)]).map(x=>x+'%');
+    return{cat:'PCV · spun hematocrit',svg,q:'What’s the PCV?',a:pcv+'%',ch,why:`The red cell column ends at ${pcv}% on the reader.${pcv<25?' That’s low (anemic) for a dog or cat — tell the doctor.':''}`}}
+  const N={normal:'Normal (clear, straw-colored)',icteric:'Icteric (yellow)',lipemic:'Lipemic (milky)',hemolyzed:'Hemolyzed (red)'};
+  return{cat:'PCV · plasma color',svg,q:'Look at the plasma above the buffy coat. What is it?',a:N[pl],ch:shuffle(r,Object.values(N)),why:{normal:'Clear and pale straw-colored.',icteric:'Bright yellow plasma — bilirubin. Tell the doctor.',lipemic:'Milky white — fat. Ask if the pet ate before the draw.',hemolyzed:'Red-tinged — red cells broke open. Could be a rough draw or disease.'}[pl]}}
+const LB_N=10,LB_LIVES=3;
+let LB=null,lbT=null;
+function lbStop(){clearInterval(lbT);lbT=null}
+function lbMakers(){return myLevel()>=2?[lbFecal,lbFecal,lbSmear,lbSmear,lbUrine,lbEar,lbRefract,lbPCV,lbPCV]:[lbFecal,lbFecal,lbEar,lbRefract,lbPCV,lbPCV]}
+function lbStart(r){lbStop();const mk=lbMakers();LB={r,list:Array.from({length:LB_N},()=>pick(r,mk)(r)),i:0,score:0,lives:LB_LIVES,res:null,done:false,started:false,log:[]};lbDraw()}
+const LB_SECS=20;
+function lbBegin(){LB.started=true;LB.end=Date.now()+LB_SECS*1000;lbDraw();lbStop();lbT=setInterval(()=>{if(!LB||mode!=='lab'||LB.done||LB.res)return;const l=Math.max(0,Math.ceil((LB.end-Date.now())/1000)),e=document.getElementById('lbclock');if(e){e.textContent='⏱ '+l+'s';e.classList.toggle('low',l<=6)}if(l<=0)lbJudge(-1)},250)}
+function lbJudge(j){const S=LB.list[LB.i],pk=j<0?null:S.ch[j],ok=pk===S.a,left=Math.max(0,(LB.end-Date.now())/1000);
+  if(ok){const pts=10+Math.round(left);LB.score+=pts;kib(1);LB.res={ok,j,msg:`✓ ${S.a}. ${S.why} +${pts}`}}else{LB.lives--;LB.log.push(S);LB.res={ok,j,msg:`${j<0?'⏰ Time’s up.':'✗'} It’s ${S.a}. ${S.why}`}}
+  say(ok?'Nice read':'Missed it',1);lbDraw()}
+function lbNext(){LB.i++;LB.res=null;if(LB.i>=LB.list.length||LB.lives<=0){LB.done=true;lbStop();const k=Math.min(10,Math.floor(LB.score/20));if(k)kib(k,'Lab Bench');LB.kib=k;try{const b=+localStorage.getItem('cdx-lbbest')||0;if(LB.score>b){localStorage.setItem('cdx-lbbest',LB.score);LB.newBest=true}}catch(_){}lbDraw();return}LB.end=Date.now()+LB_SECS*1000;lbDraw()}
+function lbDraw(){const R=LB;let h=`<div class="ruhd"><span id="lbclock" class="rutime">⏱ ${R.started&&!R.done&&!R.res?Math.max(0,Math.ceil((R.end-Date.now())/1000)):LB_SECS}s</span><span class="ruscore">${R.score} pts</span><span>${Math.min(R.i+1,LB_N)}/${LB_N}</span><span class="rulives">${'❤️'.repeat(Math.max(0,R.lives))}${'🖤'.repeat(LB_LIVES-Math.max(0,R.lives))}</span></div>`;
+  if(!R.started){h+=`<div class="mq rintro"><span class="tag">${myLevel()>=2?'Tech':'Assistant'} level · ${LB_N} specimens</span><h3>🔬 Lab Bench</h3><p>Read what’s on the slide, scope or tube — ${LB_SECS} seconds each.</p><ul><li>Fecal floats${myLevel()>=2?', blood smears, urine crystals':''} and ear cytology</li><li>Refractometer and PCV readings</li><li>3 misses and the lab closes</li></ul><div class="row"><button class="btn solid" data-a="lbgo">Start reading</button></div></div>`;stage.innerHTML=h;return}
+  if(R.done){h+=`<div class="mfb ${R.lives>0?'ok':'no'}">${R.lives>0?'🔬 Bench cleared!':'😿 Too many misses — lab closed.'} ${R.score} points${R.kib?` · +${R.kib} kibbles`:''}${R.newBest?' · 🎉 New best!':''}</div>`;
+    if(R.log.length)h+=`<div class="mq rureview"><b>Review</b>${R.log.map(S=>`<div class="rurev lbrev">${S.svg}<p><span>${soEsc(S.cat)}</span><br><b>${soEsc(S.a)}</b> — ${soEsc(S.why)}</p></div>`).join('')}</div>`;
+    h+=`<div class="row"><button class="btn solid" data-a="lbagain">New set of specimens</button></div>`;stage.innerHTML=h;return}
+  const S=R.list[R.i],res=R.res;
+  h+=`<div class="mq lbq"><span class="tag">${soEsc(S.cat)}</span><div class="lbview">${S.svg}</div><p class="cfq">${soEsc(S.q)}</p><div class="lbch">${S.ch.map((x,j)=>`<button class="ruch${res?(x===S.a?' good':res.j===j?' badp':''):''}" data-lbj="${j}" ${res?'disabled':''}>${soEsc(x)}</button>`).join('')}</div>`;
+  if(res)h+=`<div class="ruflash ${res.ok?'ok':'no'}">${soEsc(res.msg)}</div><div class="row"><button class="btn solid" data-a="lbnext">${R.i+1>=LB_N||R.lives<=0?'See results':'Next specimen →'}</button></div>`;
+  h+=`</div>`;stage.innerHTML=h}
+function lbClick(e){if(!LB)return false;const b=e.target.closest('[data-lbj],[data-a="lbgo"],[data-a="lbnext"],[data-a="lbagain"]');if(!b)return false;const d=b.dataset;
+  if(d.a==='lbgo'){lbBegin();return true}if(d.a==='lbnext'){lbNext();return true}if(d.a==='lbagain'){fresh();return true}
+  if(d.lbj!=null&&!LB.res&&LB.started){lbJudge(+d.lbj);return true}return false}
+
+const START={path:pathsStart,triage:triageStart,sop:sopStart,terms:termsStart,team:teamStart,words:wordsStart,paint:paintStart,numbers:numbersStart,dx:dxStart,cross:crossStart,tet:tetStart,hunt:huntStart,escape:escStart,rush:rushStart,case:caseStart,rx:rxStart,lab:lbStart};
+const SALT={path:131,triage:137,sop:101,terms:113,team:127,words:11,paint:23,numbers:37,dx:53,cross:71,tet:89,hunt:97,escape:103,rush:107,case:109,rx:113,lab:127};
 let mode='path',seed=0;
 /* ---------- KIBBLES (VetPawzzle rewards) ---------- */
 const GBONE='<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="#ffd23f" stroke="#b8860b" stroke-width="1"><circle cx="5.5" cy="8.5" r="3.3"/><circle cx="5.5" cy="15.5" r="3.3"/><circle cx="18.5" cy="8.5" r="3.3"/><circle cx="18.5" cy="15.5" r="3.3"/></g><rect x="5" y="8.6" width="14" height="6.8" rx="2" fill="#ffd23f"/><path d="M20 2 l.8 1.9 1.9 .8 -1.9 .8 -.8 1.9 -.8 -1.9 -1.9 -.8 1.9 -.8 Z" fill="#fff"/></svg>';
@@ -2729,7 +3188,7 @@ function lvlDraw(p,gain){
   return `<div class="lvlup">${grow?`<div class="grow">${stickSVG(a.sp,a.col,RINGS[2][0],80,true)}<span>➜</span>${stickSVG(a.sp,a.col,RINGS[3][0],120,false)}</div><p style="font-weight:800;color:#ffd23f;margin:4px 0 0">Your ${stkName(a.sp,true).toLowerCase()} grew up into a ${stkName(a.sp,false).toLowerCase()}!</p>`:`<div class="cbadge" style="margin:0 auto">${avatarSVG(a,110)}</div>`}<h2>${nx<=2?'Level up!':'Track complete!'}</h2><p style="font-size:18px">${nx<=2?'You’re now <b>'+TRACK[nx]+'</b>':'You finished <b>Scrubbed In</b> — the whole track!'}</p>${gain?`<div class="kgain">${BONE}+${gain} kibbles</div>`:''}${nx>2&&KIB.g?`<div class="kgain" style="color:#ffd23f">${GBONE}${PA&&PA.gold?'+'+PA.gold:KIB.g} golden kibbles</div>`:''}${unl.length?'<p class="fine">Unlocked</p><ul>'+unl.map(u=>'<li>'+soEsc(u)+'</li>').join('')+'</ul>':''}</div><div class="row"><button class="btn solid" data-a="pacert">View certificate</button><button class="btn" data-a="paback">All paths</button></div>`;
 }
 function start(){
-  if(typeof tmStop==='function')tmStop();rushStop();
+  if(typeof tmStop==='function')tmStop();rushStop();rxStop();lbStop();
   if(T)tetStop();
   $('#code').textContent='Puzzle #'+seed;
   $('#rule').textContent=RULES[mode];
@@ -2974,6 +3433,9 @@ function flagOpen(){
 if(typeof document!=='undefined'&&document.addEventListener)document.addEventListener('click',e=>{const t=e.target&&e.target.closest&&e.target.closest('[data-flag]');if(t){e.preventDefault();flagOpen()}});
 stage.addEventListener('click',e=>{
   if(mode==='rush'&&rushClick(e))return;
+  if(mode==='case'&&caseClick(e))return;
+  if(mode==='rx'&&rxClick(e))return;
+  if(mode==='lab'&&lbClick(e))return;
   if(e.target.closest('[data-ac],[data-acrole],[data-actype],[data-dset],[data-dopen],[data-drm]')){acctAct(e);return}
   const cf=e.target.closest('[data-cfg]');if(cf&&isMgr()){CFGMSG='';return cfgDraw()}
   if(e.target.closest('[data-a="cfgsave"]')&&isMgr()){const v=id=>(document.getElementById(id)||{}).value;const pin=(v('cfg-pin')||'').trim();
