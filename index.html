@@ -43,7 +43,7 @@ h1{font:400 clamp(26px,7vw,40px)/1.05 "Lilita One",sans-serif;margin:0;letter-sp
 
 .tabs{align-items:flex-end;padding-top:12px;margin-top:6px!important}.tabs button[aria-selected=true]::before{content:'';position:absolute;left:50%;top:-11px;width:24px;height:24px;margin-left:-12px;border-radius:50%;background:inherit}.tabs button{min-height:44px!important}.tabs button[aria-selected=true]{min-height:56px!important;font-size:16px}
 [data-m=path]{--tc:#ff5a5f;--tx:#000}[data-m=triage]{--tc:#c6f432;--tx:#000}[data-m=sop]{--tc:#00d1c1;--tx:#000}[data-m=terms]{--tc:#ff2e7e;--tx:#fff}[data-m=team]{--tc:#ffd23f;--tx:#000}[data-m=words]{--tc:#ff7a1a;--tx:#000}[data-m=paint]{--tc:#a77bff;--tx:#000}
-[data-m=numbers]{--tc:#3ccf91;--tx:#000}[data-m=dx]{--tc:#4d96ff;--tx:#000}[data-m=cross]{--tc:#ff6bd6;--tx:#000}[data-m=tet],[data-m=hunt]{--tc:#ffb020;--tx:#000}[data-m=escape]{--tc:#ff8fb8;--tx:#000}
+[data-m=numbers]{--tc:#3ccf91;--tx:#000}[data-m=dx]{--tc:#4d96ff;--tx:#000}[data-m=cross]{--tc:#ff6bd6;--tx:#000}[data-m=tet],[data-m=hunt]{--tc:#ffb020;--tx:#000}[data-m=escape]{--tc:#ff8fb8;--tx:#000}[data-m=rush]{--tc:#ff7a1a;--tx:#000}[data-m=case]{--tc:#ff6bd6;--tx:#000}[data-m=rx]{--tc:#7ee0ff;--tx:#000}[data-m=lab]{--tc:#9be15d;--tx:#000}[data-m=sd]{--tc:#ff4f6d;--tx:#fff}
 main{max-width:560px;margin:0 auto;padding:18px 16px 40px}
 .rule{color:var(--mute);font-size:15px;margin:0 0 14px;text-align:center}
 .rule{font-size:16.5px;font-weight:700;line-height:1.4}
@@ -243,6 +243,7 @@ main{max-width:560px;margin:0 auto;padding:18px 16px 40px}
 .lbq{text-align:left}.lbview{margin:10px auto;max-width:300px}.lbsvg{width:100%;height:auto;display:block}.lbsvg.wide{max-width:300px}
 .ruch.good{border-color:#3ccf91;background:#3ccf9122}.ruch.badp{border-color:#ff4f6d;background:#ff4f6d22}
 .lbrev{display:grid;grid-template-columns:110px 1fr;gap:10px;align-items:center}.lbrev svg{width:110px;height:auto}
+.sdboard{text-align:left;margin-top:12px}.sdboard tr.me td{color:var(--acc);font-weight:800}.sdboard small{color:var(--mute);font-weight:700;margin-left:4px}.sdq{font-size:17px;line-height:1.4}
 .mfb{margin-top:12px;border-radius:14px;padding:14px 16px;font-weight:700}
 .mfb.ok{background:var(--aqua);color:#000}.mfb.no{background:var(--red);color:#fff}
 .mfb ol{margin:8px 0 0;padding-left:20px;font-weight:600}
@@ -314,6 +315,7 @@ main{max-width:560px;margin:0 auto;padding:18px 16px 40px}
     <button role="tab" data-m="case">Case Files</button>
     <button role="tab" data-m="rx">Pharmacy Check</button>
     <button role="tab" data-m="lab">Lab Bench</button>
+    <button role="tab" data-m="sd">Sudden Death</button>
     <button role="tab" data-m="escape">Pawzzi’s Escape</button>
   </nav>
   <button class="joinbar" id="joinbar" hidden><b>☁️ Join your clinic team</b><span>Tap here to sign in and enter your clinic code</span></button>
@@ -365,6 +367,7 @@ const RULES={
  case:'Follow one patient from first call to going home. Every choice affects the patient and the client — and some mistakes come back later.',
  rx:'Check each label against the doctor’s order. Approve it, or tap the line that’s wrong — before the clock runs out.',
  lab:'Read real specimens — fecal floats, smears, crystals, ear cytology, refractometer and PCV — 20 seconds each.',
+ sd:'One wrong answer ends your run. Play the Daily Challenge to get on your clinic’s weekly leaderboard.',
  escape:'Help Pawzzi, our stick cat, escape! Tap a tool to walk Pawzzi to it, then answer what it is or what it’s for. Each right answer earns a key — collect enough to unlock the EXIT. A wrong answer locks that tool, and you can only afford one per room. Each EXIT leads to the next room — get Pawzzi all the way through the clinic for a big bonus.',
  cross:'A fresh vet crossword every time. Tap a square (tap again to switch Across/Down) and type.',
  dx:'Clues are revealed one at a time, hardest first. Guess the diagnosis, drug, breed or toxin in as few clues as you can. A wrong guess reveals the next clue. (For fun, not medical advice!)'
@@ -2665,7 +2668,7 @@ tech:[
  {e:'💧',t:'Doctor orders fluids: 60 mL/kg/day on a 10 kg dog',p:1,s:38,q:'What do you set the pump to?',a:'25 mL/hr',w:['60 mL/hr','15 mL/hr','600 mL/hr'],why:'60 × 10 = 600 mL a day ÷ 24 = 25 mL/hr.',f:'The fluids never got started.'},
  {e:'🩸',t:'Blood draw needed for a stat chemistry',p:1,s:34,q:'Which tube?',a:'Green-top (lithium heparin)',w:['Purple-top (EDTA)','Red-top, run right away','Blue-top (citrate)'],why:'In-house stat chemistries are usually run on heparin plasma.',f:'The doctor is still waiting for the chem.'}
 ]};
-const RUSH_SECS=90,RUSH_LIVES=3;
+const RUSH_SECS=90,RUSH_LIVES=3,RUSH_EXTRA=6; // extra seconds on every card
 let RU=null,rushT=null;
 function rushStop(){clearInterval(rushT);rushT=null}
 function rushPool(){const lv=myLevel(),src=lv>=2?[...RUSH_EV.tech,...RUSH_EV.assistant.filter(e=>e.p>=2)]:lv>=1?[...RUSH_EV.assistant,...RUSH_EV.front.filter(e=>e.p===3)]:[...RUSH_EV.front];return src.filter(e=>!(e.la&&SMALL()))}
@@ -2676,7 +2679,7 @@ function rushStart(r){
 function rushGo(){RU.started=true;RU.t0=Date.now();for(let i=0;i<2;i++)rushSpawn();RU.next=Date.now()+6000;rushDraw();rushT=setInterval(rushTick,200)}
 function rushSpawn(){if(!RU.deck.length)RU.deck=shuffle(RU.r,rushPool());const ev=RU.deck.shift(),now=Date.now();
   // patience shrinks as the shift goes on
-  const squeeze=Math.max(.7,1-(now-RU.t0)/1000/RUSH_SECS*.3);RU.cards.push({ev,id:Math.random().toString(36).slice(2,7),born:now,end:now+ev.s*squeeze*1000,ch:shuffle(RU.r,[ev.a,...ev.w])})}
+  const squeeze=Math.max(.7,1-(now-RU.t0)/1000/RUSH_SECS*.3);RU.cards.push({ev,id:Math.random().toString(36).slice(2,7),born:now,end:now+(ev.s+RUSH_EXTRA)*squeeze*1000,ch:shuffle(RU.r,[ev.a,...ev.w])})}
 function rushTick(){if(!RU||RU.done||mode!=='rush'){rushStop();return}
   const now=Date.now();RU.left=Math.max(0,RUSH_SECS-Math.floor((now-RU.t0)/1000));
   if(now>=RU.next&&RU.cards.length<5){rushSpawn();const el=(now-RU.t0)/1000;RU.next=now+Math.max(3200,7500-el*55);rushDraw();return}
@@ -3158,8 +3161,70 @@ function lbClick(e){if(!LB)return false;const b=e.target.closest('[data-lbj],[da
   if(d.a==='lbgo'){lbBegin();return true}if(d.a==='lbnext'){lbNext();return true}if(d.a==='lbagain'){fresh();return true}
   if(d.lbj!=null&&!LB.res&&LB.started){lbJudge(+d.lbj);return true}return false}
 
-const START={path:pathsStart,triage:triageStart,sop:sopStart,terms:termsStart,team:teamStart,words:wordsStart,paint:paintStart,numbers:numbersStart,dx:dxStart,cross:crossStart,tet:tetStart,hunt:huntStart,escape:escStart,rush:rushStart,case:caseStart,rx:rxStart,lab:lbStart};
-const SALT={path:131,triage:137,sop:101,terms:113,team:127,words:11,paint:23,numbers:37,dx:53,cross:71,tet:89,hunt:97,escape:103,rush:107,case:109,rx:113,lab:127};
+/* ---------- SUDDEN DEATH: one wrong answer ends the run ---------- */
+function sdRushQ(ev){return r=>({cat:'Shift Rush',q:`${ev.e} <b>${soEsc(ev.t)}</b>. ${soEsc(ev.q)}`,a:ev.a,ch:shuffle(r,[ev.a,...ev.w]),why:ev.why})}
+function sdCaseQ(lv){return r=>{const pool=CFCASES.filter(c=>c.role===['front','assistant','tech'][lv]);const c=pick(r,pool),st=pick(r,c.steps.filter(s=>!s.if)),a=st.o.find(x=>x[1]);
+  return{cat:'Case File',q:`${c.pet} <b>${soEsc(c.name)}</b> — ${soEsc(st.n)} ${soEsc(st.q)}`,a:a[0],ch:shuffle(r,st.o.map(x=>x[0])),why:a[4]}}}
+function sdLabQ(r){const S=pick(r,[lbFecal,lbFecal,lbSmear,lbUrine,lbEar,lbRefract,lbPCV])(r);return{cat:'Lab Bench',q:soEsc(S.q),svg:S.svg,a:S.a,ch:S.ch,why:S.why}}
+function sdGens(lv){const role=['front','assistant','tech'][lv],p=PATHS.find(x=>x.lv===lv),g=[];
+  for(const m of (p?p.mods:[]))g.push(m[1]);
+  const evs=RUSH_EV[role].filter(e=>!(e.la&&SMALL())),rq=r=>sdRushQ(pick(r,evs))(r);g.push(rq,rq,rq);
+  g.push(sdCaseQ(lv),sdCaseQ(lv));
+  return g}
+// difficulty climbs: your level first, then the next level up, then everything incl. the lab
+function sdTier(n){return n<5?0:n<12?1:2}
+function sdQuestion(r,n){const lv=myLevel(),t=sdTier(n),lvs=[lv];if(t>=1)lvs.push(Math.min(2,lv+1));if(t>=2)lvs.push(2);
+  for(let k=0;k<12;k++){const L=pick(r,lvs),gs=sdGens(L);let Q;
+    if(t>=2&&r()<.25)Q=sdLabQ(r);else{try{Q=pick(r,gs)(r)}catch(_){continue}}
+    if(!Q||!Q.ch||Q.ch.length<2||Q.a==null)continue;Q.ch=Q.ch.map(String);Q.a=String(Q.a);if(!Q.ch.includes(Q.a))continue;
+    const key=Q.q+'|'+Q.a;if(SD.seen[key])continue;SD.seen[key]=1;return Q}
+  return sdLabQ(r)}
+const sdSecs=n=>Math.max(9,20-Math.floor(n/3));
+const sdToday=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const sdWeek=()=>{const d=new Date(),t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())),day=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-day);const y=t.getUTCFullYear(),w=Math.ceil(((t-Date.UTC(y,0,1))/864e5+1)/7);return y+'-W'+String(w).padStart(2,'0')};
+let SD=null,sdT=null;
+function sdStop(){clearInterval(sdT);sdT=null}
+function sdLS(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(_){return null}}
+function sdStart(r){sdStop();SD={r,state:'menu',n:0,Q:null,res:null,seen:{},daily:false,board:null,boardErr:''};sdDraw();sdBoard()}
+function sdBegin(daily){const seedN=daily?(+sdToday().replace(/-/g,''))*7+myLevel():Math.floor(Math.random()*1e9);
+  SD.r=rng(seedN);SD.daily=daily;SD.state='play';SD.n=0;SD.seen={};SD.res=null;if(daily)sdLS('cdx-sd-day',sdToday());sdAsk()}
+function sdAsk(){SD.Q=sdQuestion(SD.r,SD.n);SD.Q.ord=SD.Q.ch;SD.res=null;SD.end=Date.now()+sdSecs(SD.n)*1000;sdDraw();sdStop();
+  sdT=setInterval(()=>{if(!SD||mode!=='sd'||SD.state!=='play'||SD.res)return;const l=Math.max(0,Math.ceil((SD.end-Date.now())/1000)),e=document.getElementById('sdclock');if(e){e.textContent='⏱ '+l+'s';e.classList.toggle('low',l<=5)}if(l<=0)sdAnswer(-1)},200)}
+function sdAnswer(j){const Q=SD.Q,ok=j>=0&&Q.ch[j]===Q.a;SD.res={ok,j};
+  if(ok){SD.n++;kib(1);say(SD.n%5===0?`🔥 ${SD.n} in a row!`:'Correct',1);sdDraw();setTimeout(()=>{if(SD&&SD.state==='play'&&SD.res&&SD.res.ok)sdAsk()},900)}
+  else{sdStop();sdOver()}}
+function sdOver(){SD.state='over';const n=SD.n,best=+(sdLS('cdx-sdbest-'+myLevel())||0);SD.newBest=n>best;if(SD.newBest)sdLS('cdx-sdbest-'+myLevel(),n);
+  const k=Math.min(15,Math.floor(n/2));if(k)kib(k,'Sudden Death');SD.kib=k;
+  if(SD.daily)sdSubmit(n);say(n>=10?'What a run!':'Run over',1);sdDraw()}
+async function sdSubmit(n){if(!SB||!ME||!ME.clinic_id)return;try{const {error}=await SB.rpc('submit_score',{p_game:'sd',p_period:sdWeek(),p_score:n});if(error)SD.boardErr='';await sdBoard()}catch(_){}}
+async function sdBoard(){if(!SB||!ME||!ME.clinic_id){SD.board=null;return}
+  try{const {data,error}=await SB.from('scores').select('name,role,best,user_id').eq('game','sd').eq('period',sdWeek()).order('best',{ascending:false}).limit(15);
+    if(error){SD.boardErr=/relation|does not exist|schema cache/i.test(error.message||'')?'Leaderboard isn’t set up yet — ask your manager.':'';SD.board=null}else SD.board=data||[]}catch(_){SD.board=null}
+  if(SD.state==='menu'||SD.state==='over')sdDraw()}
+function sdBoardHTML(){if(!SB||!ME||!ME.clinic_id)return `<div class="mq sdboard"><b>🏆 This week’s clinic leaderboard</b><p class="fine">Sign in and join your clinic to see how you stack up.</p></div>`;
+  if(SD.boardErr)return `<div class="mq sdboard"><b>🏆 This week’s clinic leaderboard</b><p class="fine">${soEsc(SD.boardErr)}</p></div>`;
+  if(!SD.board)return `<div class="mq sdboard"><b>🏆 This week’s clinic leaderboard</b><p class="fine">Loading…</p></div>`;
+  if(!SD.board.length)return `<div class="mq sdboard"><b>🏆 This week’s clinic leaderboard</b><p class="fine">No scores yet this week — be the first! Only the Daily Challenge counts.</p></div>`;
+  const me=SESSION&&SESSION.user&&SESSION.user.id,md=['🥇','🥈','🥉'];
+  return `<div class="mq sdboard"><b>🏆 This week’s clinic leaderboard</b><table class="ktab">${SD.board.map((x,i)=>`<tr class="${x.user_id===me?'me':''}"><td>${md[i]||i+1+'.'} ${soEsc(x.name||'Teammate')} <small>${RNAME[x.role]||''}</small></td><td>${x.best}</td></tr>`).join('')}</table><p class="fine">Best Daily Challenge streak this week. Resets Monday.</p></div>`}
+function sdDraw(){const S=SD,best=+(sdLS('cdx-sdbest-'+myLevel())||0),played=sdLS('cdx-sd-day')===sdToday();let h='';
+  if(S.state==='menu'){h+=`<div class="mq rintro"><span class="tag">One wrong answer and you’re out</span><h3>💀 Sudden Death</h3><p>Questions from every game, getting harder as you go. The clock gets shorter too. How far can you get?</p><ul><li>First 5: your own level</li><li>Then the next level up</li><li>Past 12: everything — lab specimens included</li></ul>${best?`<p class="fine">Your best: <b>${best} in a row</b></p>`:''}
+      <div class="row" style="flex-direction:column;gap:8px"><button class="btn solid" data-a="sdday" ${played?'disabled':''}>${played?'✅ Today’s challenge done — come back tomorrow':'📅 Daily Challenge (counts for the leaderboard)'}</button><button class="btn" data-a="sdprac">Practice run</button></div></div>`+sdBoardHTML();stage.innerHTML=h;return}
+  if(S.state==='over'){const Q=S.Q;h+=`<div class="mfb ${S.n>=5?'ok':'no'}">💀 ${S.n} in a row${S.newBest?' · 🎉 New personal best!':''}${S.kib?` · +${S.kib} kibbles`:''}${S.daily?' · Daily Challenge':''}</div>`;
+    h+=`<div class="mq rureview"><b>The one that got you</b><div class="rurev">${Q.svg?`<div class="lbview" style="max-width:200px">${Q.svg}</div>`:''}<p>${Q.q}<br>${S.res&&S.res.j>=0?`You chose: <s>${soEsc(Q.ch[S.res.j])}</s><br>`:'⏰ Ran out of time.<br>'}<b>Answer:</b> ${soEsc(Q.a)}${Q.why?`<br><small>${soEsc(String(Q.why).replace(/<[^>]+>/g,''))}</small>`:''}</p></div></div>`;
+    h+=`<div class="row"><button class="btn solid" data-a="sdprac">Practice run</button><button class="btn" data-a="sdmenu">Leaderboard</button></div>`+(S.daily?sdBoardHTML():'');stage.innerHTML=h;return}
+  const Q=S.Q,res=S.res,tier=['Your level','Level up','Everything'][sdTier(S.n)];
+  h+=`<div class="ruhd"><span id="sdclock" class="rutime">⏱ ${sdSecs(S.n)}s</span><span class="ruscore">🔥 ${S.n}</span><span>${tier}</span></div>`;
+  h+=`<div class="mq lbq"><span class="tag">${soEsc(Q.cat||'Question')}</span>${Q.svg?`<div class="lbview">${Q.svg}</div>`:''}<p class="cfq sdq">${Q.q}</p><div class="lbch">${Q.ch.map((x,j)=>`<button class="ruch${res?(x===Q.a?' good':res.j===j?' badp':''):''}" data-sdj="${j}" ${res?'disabled':''}>${soEsc(x)}</button>`).join('')}</div></div>`;
+  stage.innerHTML=h}
+function sdClick(e){if(!SD)return false;const b=e.target.closest('[data-sdj],[data-a="sdday"],[data-a="sdprac"],[data-a="sdmenu"]');if(!b)return false;const d=b.dataset;
+  if(d.a==='sdday'){if(sdLS('cdx-sd-day')!==sdToday())sdBegin(true);return true}
+  if(d.a==='sdprac'){sdBegin(false);return true}
+  if(d.a==='sdmenu'){SD.state='menu';sdDraw();sdBoard();return true}
+  if(d.sdj!=null&&SD.state==='play'&&!SD.res){sdAnswer(+d.sdj);return true}return false}
+
+const START={path:pathsStart,triage:triageStart,sop:sopStart,terms:termsStart,team:teamStart,words:wordsStart,paint:paintStart,numbers:numbersStart,dx:dxStart,cross:crossStart,tet:tetStart,hunt:huntStart,escape:escStart,rush:rushStart,case:caseStart,rx:rxStart,lab:lbStart,sd:sdStart};
+const SALT={path:131,triage:137,sop:101,terms:113,team:127,words:11,paint:23,numbers:37,dx:53,cross:71,tet:89,hunt:97,escape:103,rush:107,case:109,rx:113,lab:127,sd:131};
 let mode='path',seed=0;
 /* ---------- KIBBLES (VetPawzzle rewards) ---------- */
 const GBONE='<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="#ffd23f" stroke="#b8860b" stroke-width="1"><circle cx="5.5" cy="8.5" r="3.3"/><circle cx="5.5" cy="15.5" r="3.3"/><circle cx="18.5" cy="8.5" r="3.3"/><circle cx="18.5" cy="15.5" r="3.3"/></g><rect x="5" y="8.6" width="14" height="6.8" rx="2" fill="#ffd23f"/><path d="M20 2 l.8 1.9 1.9 .8 -1.9 .8 -.8 1.9 -.8 -1.9 -1.9 -.8 1.9 -.8 Z" fill="#fff"/></svg>';
@@ -3188,7 +3253,7 @@ function lvlDraw(p,gain){
   return `<div class="lvlup">${grow?`<div class="grow">${stickSVG(a.sp,a.col,RINGS[2][0],80,true)}<span>➜</span>${stickSVG(a.sp,a.col,RINGS[3][0],120,false)}</div><p style="font-weight:800;color:#ffd23f;margin:4px 0 0">Your ${stkName(a.sp,true).toLowerCase()} grew up into a ${stkName(a.sp,false).toLowerCase()}!</p>`:`<div class="cbadge" style="margin:0 auto">${avatarSVG(a,110)}</div>`}<h2>${nx<=2?'Level up!':'Track complete!'}</h2><p style="font-size:18px">${nx<=2?'You’re now <b>'+TRACK[nx]+'</b>':'You finished <b>Scrubbed In</b> — the whole track!'}</p>${gain?`<div class="kgain">${BONE}+${gain} kibbles</div>`:''}${nx>2&&KIB.g?`<div class="kgain" style="color:#ffd23f">${GBONE}${PA&&PA.gold?'+'+PA.gold:KIB.g} golden kibbles</div>`:''}${unl.length?'<p class="fine">Unlocked</p><ul>'+unl.map(u=>'<li>'+soEsc(u)+'</li>').join('')+'</ul>':''}</div><div class="row"><button class="btn solid" data-a="pacert">View certificate</button><button class="btn" data-a="paback">All paths</button></div>`;
 }
 function start(){
-  if(typeof tmStop==='function')tmStop();rushStop();rxStop();lbStop();
+  if(typeof tmStop==='function')tmStop();rushStop();rxStop();lbStop();sdStop();
   if(T)tetStop();
   $('#code').textContent='Puzzle #'+seed;
   $('#rule').textContent=RULES[mode];
@@ -3436,6 +3501,7 @@ stage.addEventListener('click',e=>{
   if(mode==='case'&&caseClick(e))return;
   if(mode==='rx'&&rxClick(e))return;
   if(mode==='lab'&&lbClick(e))return;
+  if(mode==='sd'&&sdClick(e))return;
   if(e.target.closest('[data-ac],[data-acrole],[data-actype],[data-dset],[data-dopen],[data-drm]')){acctAct(e);return}
   const cf=e.target.closest('[data-cfg]');if(cf&&isMgr()){CFGMSG='';return cfgDraw()}
   if(e.target.closest('[data-a="cfgsave"]')&&isMgr()){const v=id=>(document.getElementById(id)||{}).value;const pin=(v('cfg-pin')||'').trim();
