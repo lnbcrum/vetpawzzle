@@ -262,6 +262,7 @@ main{max-width:560px;margin:0 auto;padding:18px 16px 40px}
 .lbrev .chemprint{font-size:10px;padding:6px}
 .subtabs{display:flex;gap:6px;justify-content:center;margin:0 0 10px}.subtabs button{flex:1;max-width:200px;padding:10px 8px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:inherit;font:800 15px Nunito;cursor:pointer}.subtabs button.on{border-color:var(--acc);background:var(--acc);color:#000}
 .cgcard{border-radius:14px;padding:12px 14px;margin:0 0 10px;background:light-dark(#fffdf3,#1c1a12);border:2px dashed light-dark(#d9c98f,#4a4226);text-align:left}.cgcard small{display:block;color:var(--mute);font-weight:800}.cgcard b{display:block;font-size:18px;margin:4px 0}.cgcard span{font-size:13px;color:var(--mute)}
+.cgtogs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.cgtog{display:flex;flex-direction:column;gap:3px;text-align:left;padding:10px;border-radius:14px;border:2px solid var(--line,#ccc);background:var(--card,#fff);color:inherit;font:inherit;cursor:pointer}.cgtog b{font-size:15px}.cgtog small{font-size:12px;opacity:.75;line-height:1.25}.cgtog.on{border-color:var(--pur);background:color-mix(in srgb,var(--pur) 12%,transparent)}
 .pal.cgpal button{width:auto!important;height:auto!important;min-height:64px;border-radius:12px!important;padding:6px 2px!important;flex-direction:column!important;display:flex!important;background:var(--card)!important;box-shadow:none}.pal.cgpal button i{flex:none;width:30px!important;height:30px!important;border-radius:50%!important;border:2px solid light-dark(#0005,#fff8)!important}.pal.cgpal button.on{outline:3px solid var(--acc);outline-offset:1px}
 .cgpal{display:grid!important;grid-template-columns:repeat(3,1fr);gap:6px}.cgpal button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 2px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:inherit;font:700 11px Nunito;width:auto;height:auto;cursor:pointer}.cgpal button i{display:block;width:34px;height:34px;border-radius:50%;border:2px solid #0004}.cgpal button.on{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
 .cgbad{stroke:#ff2d55!important;stroke-width:6px!important;stroke-dasharray:none!important}.pbface .cgbad{stroke-width:14px!important}
@@ -3459,6 +3460,9 @@ function cgDraw(){const A=ART.horse,flashSet=new Set(CG.checked?CG.wrong.map(w=>
   h+=`<div class="zw ${pbZoom?'big':''}" id="pbzw"><svg class="horse" viewBox="${bx} ${by} ${bw} ${bh}" role="img" aria-label="Horse, left side">${g}</svg></div>`;
   h+=faceSVG(id=>CG.fill[id]||(id==='face:forelock'?null:CG.fill.head),CG.fill.head||base,null,CG.fill.head||base).replace(/class=""/g,'').replace(/(data-r="(face:[a-zA-Z]+)")/g,(m0,m1,id)=>flashSet.has(id)?m1+' class="cgbad"':m1);
   h+='<div class="pal cgpal">'+CGCOL.map(([n,c])=>`<button data-cg="${n}" class="${CG.col===n?'on':''}"><i style="background:${CGSW[c]?`radial-gradient(circle at 30% 30%,#fff 0 2px,transparent 3px),radial-gradient(circle at 70% 55%,#fff 0 2px,transparent 3px),radial-gradient(circle at 40% 75%,#fff 0 2px,transparent 3px),${CGSW[c]}`:c}"></i>${n}</button>`).join('')+'</div>';
+  {const K=CGHEX.Black,pOn=CG.fill.mane===K&&CG.fill.tail===K&&CG.fill['face:forelock']===K,dOn=CG.fill.dorsal===K;
+  h+=`<div class="cgtogs"><button class="cgtog ${pOn?'on':''}" data-a="cgpoints" aria-pressed="${pOn}"><b>${pOn?'✅':'⬜'} Black points</b><small>Black mane, forelock, tail and lower legs (bay, buckskin, dun, grulla)</small></button>`+
+     `<button class="cgtog ${dOn?'on':''}" data-a="cgdorsal" aria-pressed="${dOn}"><b>${dOn?'✅':'⬜'} Dorsal stripe</b><small>Dark stripe down the middle of the back (dun, grulla)</small></button></div>`}
   h+=`<div class="row"><button class="btn" data-a="cgfill" ${CG.col?'':'disabled'}>🪣 Fill the whole horse${CG.col?' '+CG.col.toLowerCase():''}</button></div>`;
   if(CG.checked){if(done)h+=`<div class="mfb ok">🎉 That matches the Coggins! ${soEsc(COATS[CG.coat].why)}</div>`;
     else{const show=CG.wrong.slice(0,6).map(w=>`<li><b>${soEsc(cgName(w.id))}</b>: ${w.got?soEsc(w.got.toLowerCase()):'not painted'} → should be ${soEsc(w.want.join(' or ').toLowerCase())}</li>`).join('');
@@ -3469,10 +3473,14 @@ function paintTabs(){return SMALL()?'':`<div class="subtabs"><button data-ps="pa
 function paintEntry(r){if(paintSub==='coggins'&&!SMALL())return cgStart(r);return paintStart(r)}
 function paintClick(e){const ps=e.target.closest('[data-ps]');if(ps){paintSub=ps.dataset.ps;try{localStorage.setItem('cdx-paintsub',paintSub)}catch(_){}fresh();return true}
   if(paintSub!=='coggins'||SMALL()||!CG)return false;
-  const b=e.target.closest('[data-cg],[data-a="cgfill"],[data-a="cgcheck"],[data-a="cgnext"],[data-a="pbzoom"],[data-r]');if(!b)return true;const d=b.dataset;
+  const b=e.target.closest('[data-cg],[data-a="cgpoints"],[data-a="cgdorsal"],[data-a="cgfill"],[data-a="cgcheck"],[data-a="cgnext"],[data-a="pbzoom"],[data-r]');if(!b)return true;const d=b.dataset;
   if(d.cg){CG.col=d.cg;cgDraw();return true}
   if(d.a==='pbzoom'){pbZoom=!pbZoom;cgDraw();const z=$('#pbzw');if(pbZoom&&z&&z.scrollWidth)z.scrollLeft=(z.scrollWidth-z.clientWidth)/2;return true}
   if(d.a==='cgfill'&&CG.col){const c=CGHEX[CG.col];CG.fill={};ART.horse.r.forEach(([id])=>{if(!/hoof$/.test(id))CG.fill[id]=c});CG.checked=false;cgDraw();return true}
+  if(d.a==='cgpoints'||d.a==='cgdorsal'){const K=CGHEX.Black,ids=d.a==='cgdorsal'?['dorsal']:['mane','tail','face:forelock',...['NF','FF','NH','FH'].flatMap(k=>['cannon','fetlock','pastern'].map(p=>k+':'+p))];
+    const on=ids.slice(0,d.a==='cgdorsal'?1:3).every(i=>CG.fill[i]===K);
+    for(const i of ids){if(on){if(CG.fill[i]===K){if(CG.fill.back&&CG.fill.back!==K)CG.fill[i]=CG.fill.back;else delete CG.fill[i]}}else if(CG.fill[i]!==CGHEX.White)CG.fill[i]=K}
+    if(CG.checked)CG.wrong=CG.wrong.filter(w=>!ids.includes(w.id));cgDraw();return true}
   if(d.a==='cgcheck'){cgCheck();return true}
   if(d.a==='cgnext'){fresh();return true}
   const id=b.getAttribute('data-r');if(id){if(!CG.col){say('Pick a color first');return true}CG.fill[id]=CGHEX[CG.col];if(CG.checked)CG.wrong=CG.wrong.filter(w=>w.id!==id);cgDraw();return true}
