@@ -267,6 +267,7 @@ main{max-width:560px;margin:0 auto;padding:18px 16px 40px}
 .lbrev .chemprint{font-size:10px;padding:6px}
 .subtabs{display:flex;gap:6px;justify-content:center;margin:0 0 10px}.subtabs button{flex:1;max-width:200px;padding:10px 8px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:inherit;font:800 15px Nunito;cursor:pointer}.subtabs button.on{border-color:var(--acc);background:var(--acc);color:#000}
 .cgcard{border-radius:14px;padding:12px 14px;margin:0 0 10px;background:var(--ld7);border:2px dashed var(--ld10);text-align:left}.cgcard small{display:block;color:var(--mute);font-weight:800}.cgcard b{display:block;font-size:18px;margin:4px 0}.cgcard span{font-size:13px;color:var(--mute)}
+.demotag{font-size:12px;background:var(--yel);color:#2a1a00;border-radius:6px;padding:2px 6px;vertical-align:middle}
 .cgtogs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.cgtog{display:flex;flex-direction:column;gap:3px;text-align:left;padding:10px;border-radius:14px;border:2px solid var(--line,#ccc);background:var(--card,#fff);color:inherit;font:inherit;cursor:pointer}.cgtog b{font-size:15px}.cgtog small{font-size:12px;opacity:.75;line-height:1.25}.cgtog.on{border-color:var(--pur);background:color-mix(in srgb,var(--pur) 12%,transparent)}
 .pal.cgpal button{width:auto!important;height:auto!important;min-height:64px;border-radius:12px!important;padding:6px 2px!important;flex-direction:column!important;display:flex!important;background:var(--card)!important;box-shadow:none}.pal.cgpal button i{flex:none;width:30px!important;height:30px!important;border-radius:50%!important;border:2px solid var(--ld11)!important}.pal.cgpal button.on{outline:3px solid var(--acc);outline-offset:1px}
 .cgpal{display:grid!important;grid-template-columns:repeat(3,1fr);gap:6px}.cgpal button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 2px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:inherit;font:700 11px Nunito;width:auto;height:auto;cursor:pointer}.cgpal button i{display:block;width:34px;height:34px;border-radius:50%;border:2px solid #0004}.cgpal button.on{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
@@ -1320,7 +1321,6 @@ const CODY_SOPS=[
   ['The treatment team hands the client to you and says when the next visit is due','Start checkout before the team is done'],
   ['Ask how the visit went and whether all their questions were answered','Hand over the invoice first'],
   ['Book the next appointment — always forward book','Tell them to call when it’s due'],
-  ['Ask if they need any food or treats today','Assume they have food at home'],
   ['Take payment','Skip payment and bill them later'],
   ['Walk them out or hold the door — never let the invoice be the last interaction','Hand over the receipt and turn back to the computer']]},
  {t:'An upset client in the lobby',role:'front',steps:[
@@ -1362,37 +1362,31 @@ const CODY_SOPS=[
   ['Disinfect both exam-room doorways','Wipe down only the exam table'],
   ['Hang a contagious-animal sign on the door for 24 hours','Take the sign down when the pet leaves'],
   ['Leave gowns in isolation and put everything else in the isolation trash','Toss the gown in the regular laundry']]},
- {t:'Admitting a boarder',role:'assistant',steps:[
+ {t:'Admitting a medical boarder',role:'assistant',steps:[
+  ['Confirm the pet is boarding for medical care — we don’t board for regular kenneling','Accept any pet for vacation boarding'],
   ['Ask how the pet’s been and about any concerns','Take the leash and say goodbye'],
-  ['Ask about medications, supplements, heartworm prevention and food brand','Feed whatever we have on hand'],
-  ['Write client, pet, check-out date, services and concerns on the whiteboard under “Boarders”','Keep the details in your head'],
-  ['Start a SOAP in the computer','Skip the record for boarders'],
+  ['Ask about medications and the treatment plan, supplements, heartworm prevention and food brand','Feed whatever we have on hand'],
+  ['Start a SOAP in Pulse and add the pet to the Pulse treatment board','Skip the record for boarders'],
   ['Take a TPR only if the pet will be examined that day (exam within 6 hours)','Take a TPR on every boarder at drop-off']]},
  {t:'A pet visit for a hospitalized patient',role:'assistant',steps:[
-  ['The vet decides after morning rounds whether visits are OK — never for isolation patients','Let clients visit any patient'],
+  ['Note the visit in the patient’s record','Skip writing it down'],
   ['Let the pet eliminate and groom it as its condition allows','Bring the pet out straight from the cage'],
   ['Bring the pet to a room with blankets','Visit in the treatment area'],
   ['Give the client privacy and check in halfway','Stand in the room the whole time'],
   ['End the visit at 30 minutes (or as the doctor allows) and return the pet','Let the visit run as long as they like']]},
  {t:'Scanning for a microchip',role:'assistant',steps:[
-  ['Scan every patient at every visit, during the TPR','Scan only new patients'],
+  ['Scan new patients and any found or stray animal','Scan only when the owner asks'],
   ['Scan the whole body — chips can migrate','Scan only between the shoulders'],
   ['Has a chip: check it matches the record, or add it if missing','Assume the record is right'],
   ['No chip: explain the benefits and give a brochure','Say nothing about microchips'],
   ['Remind owners to keep the chip registry updated with new addresses and numbers','Tell owners the chip updates itself']]},
- {t:'Taking a patient photo',role:'assistant',steps:[
-  ['Photograph the animal from the side','Take a close-up of the face'],
-  ['Include the feet and tail','Crop out the legs'],
-  ['Don’t let the person holding it block its body','Hold the pet in front of you'],
-  ['Use good light so the animal is easy to see','Take it in a dark kennel'],
-  ['Check the printed cage-card photo and retake if needed','Never look at the printout']]},
  {t:'Proofing a prescription label',role:'assistant',steps:[
   ['Check it’s the right patient','Check only the drug name'],
-  ['Check the attending vet or refill code is listed','Leave the vet’s name off'],
+  ['Check the attending vet is on the treatment board and a treatment plan is in place','Fill it before there’s a plan'],
   ['Check the product is right for the species','Accept a feline product on a dog’s label'],
   ['Check the instructions and expiration date','Skip the instructions if they look fine'],
   ['Count the pills — label, invoice and bottle must match','Trust the count on the label'],
-  ['Controlled drug? Make sure it’s on the controlled log, then initial the label','Initial it before checking the log']]},
+  ['Controlled drug? Make sure it’s on the controlled log, have a buddy count it, and both initial','Initial it alone before checking the log']]},
  {t:'Before anesthesia',role:'tech',steps:[
   ['Leak-test the anesthesia machine','Leak-test it after induction'],
   ['Check the intake paperwork: last meal, meds, all procedures, signed consents','Ask about procedures after the patient is asleep'],
@@ -1425,10 +1419,9 @@ const CODY_SOPS=[
   ['Inflate the cuff — no more than 3 mL in cats or 6 mL in dogs','Inflate the cuff with 10 mL'],
   ['Disconnect the breathing circuit any time you move or roll the patient','Roll the patient while still connected']]},
  {t:'Prepping a surgical patient',role:'tech',steps:[
-  ['Let the patient urinate and defecate before anesthesia','Prep without a potty break'],
   ['Start prep only once the patient is stable under anesthesia','Clip before induction'],
   ['Clip with a #40 blade with the grain, then against it; vacuum the hair','Clip with a #10 blade, against the grain only'],
-  ['For limbs, cover the foot with Zonas tape and Vetrap stirrups and hang the leg','Leave the foot uncovered'],
+  ['For orthopedic limb prep, cover the foot with Zonas tape and Vetrap stirrups and hang the leg','Leave the foot uncovered for orthopedic prep'],
   ['Scrub with chlorhexidine from the center outward, alternating with alcohol, for 10 minutes','Scrub from the edges inward for 2 minutes'],
   ['Finish with Betadine spray and wipe fluid off the table','Leave the table wet']]},
  {t:'Sterilizing surgical packs',role:'tech',steps:[
@@ -1460,18 +1453,18 @@ const CODY_SOPS=[
  {t:'Rabies and bite rules',role:'assistant',rules:true,steps:[
   ['Wyoming requires rabies vaccine for healthy dogs, cats and ferrets over 3 months old','Rabies vaccine is optional in Wyoming'],
   ['A dog or cat that bites a person is observed for 10 days from the bite','Bite quarantine lasts 3 days'],
-  ['A vaccinated biter may quarantine at home if animal control allows','Every biter must be euthanized'],
+  ['A vaccinated biter may quarantine at home — Wyoming allows it, with animal control’s okay','Every biter must be euthanized'],
   ['If signs of rabies appear, humanely euthanize and submit the head for testing','Release the animal and watch it at home'],
   ['Surgery patients must be current on rabies unless the surgeon approves in writing','Surgery patients never need rabies'],
   ['Only with doctor approval, add a chart alert that the pet is unvaccinated','Add the alert without asking the doctor']]},
  {t:'Heartworm prevention rules',role:'front',rules:true,steps:[
-  ['Heartworm test patients 6 months and older, every year','Test only once, as a puppy'],
+  ['Heartworm test dogs at 9–12 months old, then every year','Test only once, as a puppy'],
   ['The pet needs an exam by one of our doctors within the last year','No exam is needed to buy prevention'],
   ['With a current test, dispense up to 12 months — never past one year from the test','Dispense 3 years at a time'],
   ['Test expired but proof of prevention: dispense 1 month, once, to allow time to test','Dispense a year while waiting to test'],
-  ['Client declines the test: doctor’s call, and they sign the yearly waiver','Decline the sale with no waiver option']]},
+  ['Client declines the test: they sign the yearly waiver — no need to ask the doctor','Decline the sale with no waiver option']]},
  {t:'Vaccine rules',role:'tech',rules:true,steps:[
-  ['Doctors give vaccines','Anyone can give any vaccine'],
+  ['Techs give vaccines under a doctor’s instruction','Anyone can give any vaccine'],
   ['At the doctor’s discretion, a CVT or tech assistant may give Bordetella','Assistants may give rabies vaccines alone'],
   ['A CVT or tech assistant may give the second Lepto booster','A CSR may give the second Lepto booster'],
   ['Only if the patient is healthy and its yearly exam is current','Even if the patient is sick'],
@@ -1486,7 +1479,7 @@ const CODY_SOPS=[
 ];
 const CODY_SCEN=[
  {role:'front',q:'A caller starts swearing at you about a bill and won’t stop.',a:'Give one calm warning; if it continues, say you’re ending the call and the Manager will follow up',w:['Hang up without warning','Promise a refund so they calm down','Put them on hold until they cool off']},
- {role:'front',q:'A client in the lobby threatens to hurt a team member.',a:'Get people away, call 911 (or use the panic button), then tell the Manager or Owner',w:['Try to calm them down and talk it through','Ask them to step outside so you can talk privately','Wait for the Manager to get back from lunch']},
+ {role:'front',q:'A client in the lobby threatens to hurt a team member.',a:'Get people away, call 911, then tell the Manager or Owner',w:['Try to calm them down and talk it through','Ask them to step outside so you can talk privately','Wait for the Manager to get back from lunch']},
  {role:'front',q:'No manager or doctor is in the building and a client is upset about a decline in service.',a:'The most senior team member takes the lead, calls the Manager, then the Owner, and tells the client exactly when they’ll hear back',w:['Give the client a discount to smooth it over','Tell the client the manager will call sometime this week','Explain the policy and tell them there’s nothing you can do']},
  {role:'front',q:'A client walks in with a coughing dog, unannounced.',a:'Get the dog into Room 3 right away and disinfect the lobby with 10% bleach',w:['Have them sit and fill out forms','Use the next open room','Ask them to wait outside until a room opens, then use any room']},
  {role:'front',q:'Someone at the front desk demands the controlled drugs.',a:'Don’t confront; hand over what’s demanded, note their description, let them leave, then call 911',w:['Refuse and tell them you’re calling the police','Stall them while someone calls 911','Hand them over and follow them out to get a plate number']},
@@ -1510,7 +1503,7 @@ const CALLS=[
  ['sa','Her dog’s face swelled up suddenly and he’s breathing hard.',0,'Facial swelling with trouble breathing — come in now.'],
  ['sa','Her unspayed dog has discharge from her vulva and is drinking a lot.',0,'Possible pyometra — come in now.'],
  ['sa','His dog was hit by a car but is walking now.',1,'Ask more: Is he breathing hard? Are his gums pale? Is he bleeding, limping or crying in pain? Any yes = come in now. Injuries inside can show up hours later, so offer a same-day check.'],
- ['sa','His dog was just bitten on the face by a rattlesnake.',0,'Rattlesnake bites are emergencies — come in now. We use antivenin in every case, so let them know to expect about $1,000.'],
+ ['sa','His dog was just bitten on the face by a rattlesnake.',0,'Rattlesnake bites are emergencies — come in now. Antivenin is often needed and can be costly, so let them know the doctor will go over an estimate.'],
  ['sa','Her dog hasn’t urinated in over 24 hours.',0,'Ongoing problem + no urine in 24 hours = emergency.'],
  ['sa','His dog was in a fight and has a bleeding cut on his leg.',1,'Ask more: Is it still bleeding after 5 minutes of pressure? Is it deep or gaping? Any bites on the chest, belly or neck? Any yes = come in now. Otherwise book a same-day visit — bites get infected.'],
  ['sa','Her dog has been coughing for three days but is eating and acting normal.',2,'A sick visit — and tell them we’ll isolate on arrival.'],
@@ -1588,7 +1581,9 @@ TERMS.push(...[
  ['Withers','Top of a horse’s shoulders'],['Fetlock','The “ankle” joint just above a horse’s hoof'],['Hock','The big joint in the middle of the hind leg'],['Frog','The V-shaped pad on the bottom of the hoof'],['Rumen','First and largest stomach of a cow']
 ].map(([t,d])=>({c:'la',t,d})));
 /* ---------- SOP TRAINING ---------- */
-let SO=null,soFmt='order',soRole='all',soPack=(()=>{try{return localStorage.getItem('cdx-pack')||'cody'}catch(e){return 'cody'}})();
+let SO=null,soFmt='order',soRole='all',soPack=(()=>{try{const p=localStorage.getItem('cdx-pack');if(p)return p;return (localStorage.getItem('cdx-role')||localStorage.getItem('cdx-kib'))?'cody':'starter'}catch(e){return 'starter'}})();
+// The Cody pack is CVH's own content; other clinics only see the starter pack
+const isCVH=()=>/cody vet/i.test(CFG.name||'');
 let CSOPS=(()=>{try{const a=JSON.parse(localStorage.getItem('cdx-csops')||'[]');return Array.isArray(a)?a:[]}catch(e){return []}})();
 function csopsSet(a){CSOPS=(a||[]).filter(x=>x&&x.t&&Array.isArray(x.steps)&&x.steps.length>=3);try{localStorage.setItem('cdx-csops',JSON.stringify(CSOPS))}catch(e){}for(const k in SEEN)if(k.startsWith('sop:'))delete SEEN[k]}
 const ownSops=()=>CSOPS.map(x=>({t:x.t,role:x.role,own:true,id:x.id,steps:x.steps.map(z=>[z])}));
@@ -1627,7 +1622,7 @@ function sopNew(){
 function sopDraw(){
   const I=SO.it;
   let h='<div class="kind"><div class="tool">'+[['order','Put it in order'],['next','What’s next?'],['mistake','Spot the mistake']].map(([k,l])=>`<button data-sf="${k}" class="${soFmt===k?'on':''}">${l}</button>`).join('')+'</div></div>';
-  h+='<div class="roles">'+[['cody','Cody Vet SOPs'],['starter','Starter SOPs']].map(([k,l])=>`<button data-sp="${k}" class="${soPack===k?'on':''}">${l}</button>`).join('')+'</div>';
+  if(isCVH()&&isMgr())h+='<div class="roles">'+[['cody','Cody Vet SOPs'],['starter','Starter SOPs']].map(([k,l])=>`<button data-sp="${k}" class="${soPack===k?'on':''}">${l}</button>`).join('')+'</div>';
   h+='<div class="roles">'+SROLES.map(([k,l])=>{const lk=k!=='all'&&RLV[k]>myLevel();return `<button data-sr="${k}" class="${soRole===k?'on':''}" ${lk?'disabled':''}>${lk?'🔒 ':''}${l}</button>`}).join('')+'</div>';
   if(soFmt==='order'){
     const n=I.sop.steps.length,done=I.placed.length===n;
@@ -1655,7 +1650,7 @@ function sopDraw(){
 function sopAct(d){
   if(d.sf){soFmt=d.sf;return sopNew()}
   if(d.sr){soRole=d.sr;return sopNew()}
-  if(d.sp){soPack=d.sp;try{localStorage.setItem('cdx-pack',soPack)}catch(e){}return sopNew()}
+  if(d.sp&&isMgr()){soPack=d.sp;try{localStorage.setItem('cdx-pack',soPack);soPack==='cody'?localStorage.removeItem('cdx-packpin'):localStorage.setItem('cdx-packpin','1')}catch(e){}return sopNew()}
   if(d.a==='snext')return sopNew();
   const I=SO.it;
   if(d.so!=null&&soFmt==='order'){const i=+d.so;
@@ -1697,7 +1692,7 @@ function tOpts(c){
 function termsDraw(){
   const k=TC.known,tot=TC.list.length,kn=TC.list.filter(x=>k[x.t]).length,c=TC.q[0];
   let h='<div class="roles">'+TCATS.filter(([v])=>!(v==='la'&&SMALL())).map(([v,l])=>`<button data-tk="${v}" class="${tCat===v?'on':''}" ${tOpen(v)?'':'disabled'}>${tOpen(v)?'':'🔒 '}${l}</button>`).join('')+'</div>';
-  if(tCat==='vax'){h+=`<div class="row" style="margin:0 0 8px"><button class="btn" data-a="tvchart">${TC.vchart?'Back to the cards':'📋 Cody vaccine schedule'}</button></div>`;if(TC.vchart){stage.innerHTML=h+vaxChart();return}}
+  if(tCat==='vax'&&soPack==='cody'){h+=`<div class="row" style="margin:0 0 8px"><button class="btn" data-a="tvchart">${TC.vchart?'Back to the cards':'📋 Cody vaccine schedule'}</button></div>`;if(TC.vchart){stage.innerHTML=h+vaxChart();return}}
   h+=`<div class="roles" style="margin-top:-4px"><button data-tm="quiz" class="${tStudy?'':'on'}">Quiz</button><button data-tm="study" class="${tStudy?'on':''}">Study cards</button></div>`;
   h+=`<div class="tprog"><div style="width:${Math.round(kn/tot*100)}%"></div></div><div class="mscore" style="margin:4px 0 12px">You know ${kn} of ${tot} ${tCat==='all'?'terms':TCATS.find(x=>x[0]===tCat)[1].toLowerCase()}</div>`;
   if(!c){h+=tStudy?`<div class="mfb ok">Study round done. Take the quiz to mark terms as known and earn kibbles.</div><div class="row"><button class="btn solid" data-tm="quiz">Take the quiz</button><button class="btn" data-a="tagain">Study more</button></div>`
@@ -1935,7 +1930,7 @@ function gTermsCat(c){if(c==='spell')return r=>{const t=pick(r,TERMS.filter(x=>x
   return r()<.5?{cat:'Terms',q:`What does <b>${soEsc(t.t)}</b> mean?`,a:t.d,ch:shuffle(r,[t.d,...o.map(x=>x.d)])}:{cat:'Terms',q:`Which term means “${soEsc(t.d)}”?`,a:t.t,ch:shuffle(r,[t.t,...o.map(x=>x.t)])}}}
 // “You’re checking in a patient.” only works for -ing titles; others read as a situation
 function sopLead(t){const w=String(t).split(/\s+/)[0]||'';return /^[A-Za-z]+ing$/.test(w)&&!/^(During|Morning|Evening|Bring|Thing|Spring|King|Ring|Wing|String)$/i.test(w)?`You’re <b>${soEsc(t[0].toLowerCase()+t.slice(1))}</b>.`:`Situation: <b>${soEsc(t)}</b>.`}
-function gSopOne(title){const ts=[].concat(title);return r=>{const sop=pick(r,ts.map(t=>CODY_SOPS.concat(SOPS).find(s=>s.t===t))),n=sop.steps.length,k=r();
+function gSopOne(title){const ts=[].concat(title);return r=>{const sop=pick(r,ts.map(t=>(soPack==='cody'?CODY_SOPS.concat(SOPS):SOPS.concat(CODY_SOPS)).find(s=>s.t===t))),n=sop.steps.length,k=r();
   if(sop.rules||sop.flex){const W=sop.flex?'Done right: ':'The rule: ';if(k<.55){const w=Math.floor(r()*n),o=shuffle(r,sop.steps.map((_,i)=>i).filter(i=>i!==w)).slice(0,3);return{cat:sop.t,q:'Which of these is <b>wrong</b>?',a:sop.steps[w][1],ch:shuffle(r,[sop.steps[w][1],...o.map(i=>sop.steps[i][0])]),why:W+sop.steps[w][0]}}
     const i=Math.floor(r()*n),o=shuffle(r,sop.steps.map((_,j)=>j).filter(j=>j!==i)).slice(0,3);return{cat:sop.t,q:'Which of these is <b>correct</b>?',a:sop.steps[i][0],ch:shuffle(r,[sop.steps[i][0],...o.map(j=>sop.steps[j][1])]),why:W+sop.steps[i][0]}}
   if(k<.3){const o=shuffle(r,sop.steps.slice(1).map(s=>s[0])).slice(0,3);return{cat:sop.t,q:'Which step comes <b>first</b>?',a:sop.steps[0][0],ch:shuffle(r,[sop.steps[0][0],...o]),why:'First: '+sop.steps[0][0]}}
@@ -1978,7 +1973,7 @@ const VAX_CAT=[
  VQ('A 9-week-old kitten comes in. What’s the FVRCP plan?','3 FVRCP doses, 3–4 weeks apart',['1 FVRCP dose','2 doses a week apart','FVRCP once a year only'],'Kittens get 3 FVRCP, 3–4 weeks apart.'),
  VQ('An adult indoor cat with no vaccine history comes in. FVRCP plan?','2 FVRCP doses, 1 month apart',['3 doses, 1 week apart','1 dose, then every 3 years','No FVRCP for indoor cats'],'Older cats get 2 FVRCP, 1 month apart.'),
  VQ('When does a kitten get its first rabies?','At 16 weeks — a 1-year rabies',['At 8 weeks','At 16 weeks — a 3-year rabies','Indoor cats don’t need rabies'],'First rabies is a 1-year at 16 weeks.'),
- VQ('A cat finished its kitten series last year. What’s due now?','FVRCP (now a 3-year) and a 3-year rabies',['3 more FVRCP doses','Only FeLV','FVRCP and a 1-year rabies'],'The year after: FVRCP counts as 3-year, and rabies goes to 3-year.'),
+ VQ('A cat finished its kitten series last year. What’s due now?','FVRCP (now a 3-year), a 3-year rabies, and FeLV if she had that series',['3 more FVRCP doses','Only FeLV','FVRCP and a 1-year rabies'],'The year after: FVRCP counts as 3-year, rabies goes to 3-year, and FeLV is boosted if she had the kitten FeLV series.'),
  VQ('An adult cat has had its kitten series and its 1-year boosters. How often is FVRCP due now?','Every 3 years',['Every year','Every 6 months','Never again'],'Series, booster at 1 year, then every 3 years.'),
  VQ('What are the core vaccines for an indoor-only cat?','FVRCP and rabies',['FVRCP, rabies and FeLV','Just FeLV','None — indoor cats don’t need any'],'FVRCP and rabies are core. FeLV is lifestyle.'),
  VQ('Which cats is the leukemia (FeLV) vaccine mainly for?','Outdoor cats — it’s optional/lifestyle',['Every cat — it’s core','Only indoor cats','Only senior cats'],'FeLV is optional, mainly for outdoor kitties.'),
@@ -2024,8 +2019,8 @@ const TRAVEL_DOCS=[
  {q:'What is a Coggins test?',a:'A blood test for equine infectious anemia (EIA)',w:['A test for strangles','A blood test for West Nile virus','A test for equine herpes (EHV)'],why:'Horses need a negative Coggins to travel, show, sell or board.'},
  {q:'A client needs a Coggins for a show this Saturday. It’s Tuesday.',a:'Book the blood draw today and warn them results can take a few days',w:['Book it for Friday so it’s fresh','Tell them a pending test is fine for the show','Say results are always same-day'],why:'Lab results take time — earlier is better.'},
  {q:'How recent does a Coggins usually need to be?',a:'Most places want one from the last 12 months — check the destination’s rules',w:['Within the last 6 months everywhere','Within the last 2 years','Within the last 30 days'],why:'Some states and events want 6 months — always check.'},
- {q:'What’s a health certificate (CVI)?',a:'A vet’s signed paper saying an animal was examined and looks healthy to travel',w:['A vaccine record from the owner','A brand inspection','A Coggins test result'],why:'A certificate of veterinary inspection is needed to move animals across state lines.'},
- {q:'A client hauls cattle to Montana next week. What do they need from us?',a:'A health certificate, which needs a vet to inspect the cattle first — book it now',w:['Nothing — Montana is next door','Just a brand inspection','A health certificate we can sign without seeing the cattle'],why:'Crossing state lines needs a CVI, and some states also need tests or a permit number.'},
+ {q:'What’s a health certificate (CVI)?',a:'A vet’s signed certificate that the animals listed don’t currently show signs of illness or contagious disease',w:['A vaccine record from the owner','A brand inspection','A Coggins test result'],why:'A certificate of veterinary inspection is needed to move animals across state lines.'},
+ {q:'A client hauls cattle to Montana next week. What do they need from us?',a:'Tests based on the cattle’s sex, breed and age, plus a health certificate with the results — book now, time may already be tight',w:['Nothing — Montana is next door','Just a brand inspection','A health certificate we can sign without seeing the cattle'],why:'Montana requires testing depending on sex, breed and age. Results go on the health certificate, possibly with state-issued ID tags — and there may not be enough time even booking today.'},
  {q:'A client asks us for a brand inspection.',a:'Brand inspections are done by the Wyoming Livestock Board, not the clinic — give them the Board’s contact',w:['Have the vet do it on the farm call','Book it with any doctor','Tell them it’s part of the health certificate'],why:'Brand inspectors are with the state Livestock Board.'},
  {q:'How long is a health certificate usually good for?',a:'About 30 days for most states — check the destination state',w:['One year','6 months','10 days everywhere'],why:'Book the inspection close to the travel date.'},
  {q:'Who can sign a health certificate?',a:'An accredited veterinarian',w:['Any licensed vet tech','Any veterinarian, accredited or not','The practice manager'],why:'Only an accredited vet can sign a CVI.'},
@@ -2034,7 +2029,7 @@ const TRAVEL_DOCS=[
  {q:"A rancher is selling 20 heifers to a neighbor in the same county. Do they need a brucellosis test?",a:"Yes — a change of ownership means intact females must be tested",w:["No — only if they leave the county", "No — heifers are too young", "Only if they look sick"],why:"Change of ownership OR leaving the county — either one triggers the test for intact females."},
  {q:"A rancher is hauling 30 steers out of the county. Do they need brucellosis tests?",a:"No brucellosis test for steers — but call to check the destination’s rules for anything else",w:["Yes — every animal leaving the county needs a brucellosis test", "Only the ones over a year old need a brucellosis test", "No paperwork or tests of any kind — steers are exempt from everything"],why:"Steers don’t need the brucellosis test, but other rules may apply depending on where they’re going — always call to check."},
  {q:"A rancher is selling a bull to another ranch. Does the bull need a brucellosis test?",a:"Not for brucellosis — but he may need a trich test, so check the destination’s rules",w:["Yes — every bovine sold needs a brucellosis test", "No tests of any kind are ever needed for bulls", "Only a brucellosis test, and only if he’s over 2"],why:"Bulls don’t get the brucellosis test, but they often need trich testing, and other tests may be required depending on the destination. Always call to check."},
- {q:"A rancher is moving cattle to another state. Besides brucellosis, what else might they need?",a:"It depends on where they’re going — call to check (bulls often need trich)",w:["Nothing — brucellosis covers everything", "Just a brand inspection, always", "Only a Coggins"],why:"Every destination has its own rules — health certificates, trich testing for bulls and more. Always call to check."},
+ {q:"A rancher is moving cattle to another state. Besides brucellosis, what else might they need?",a:"It depends on where they’re going — call to check (bulls often need trich, and TB testing is common too)",w:["Nothing — brucellosis covers everything", "Just a brand inspection, always", "Only a Coggins"],why:"Every destination has its own rules — health certificates, trich testing for bulls, TB tests and more. Always call to check."},
  {q:"How long is a brucellosis test good for?",a:"30 days",w:["1 year", "6 months", "60 days"],why:"The test is good for 30 days — book the testing close to the sale or move date."},
  {q:"Cows were tested 40 days ago and are shipping out of the county today. Are they good to go?",a:"No — the test is only good for 30 days; they need a new one",w:["Yes — the test is good for a year", "Yes — it’s good for 60 days", "Only the bred cows need retesting"],why:"Past 30 days, the test has expired."},
  {q:"Heifers were tested 20 days ago. They’re going to the sale in 2 weeks. What do you tell the rancher?",a:"They’ll need a new test — by sale day it will be past 30 days",w:["They’re fine — the test was recent", "They only need a health certificate", "Test just the oldest heifers"],why:"20 + 14 = 34 days — past the 30-day window. Plan the retest closer to sale day."}];
@@ -2044,9 +2039,9 @@ const CSR_DUTIES=QS([
  ['When can you check a client out?','After you see a 211 or the appointment is marked completed in Pulse',['As soon as the doctor leaves the room','Before the exam starts','Whenever the client asks'],'Wait for the 211 or completed appointment.'],
  ['A new patient comes in. What must be done in Pulse?','The patient description is complete and reminders are entered',['The owner’s contact info is entered — the rest can wait for the doctor','The weight and reason for visit are entered','The patient is linked to an existing household account'],'Complete description and reminders for every new patient.'],
  ['Lab results arrive by email. What do you do?','Attach them to the chart and let the doctor know',['Forward them to the client so they have a copy','Print them and put them in the doctor’s box','Leave them in the inbox for the doctor to review'],'Check email every day and attach results.'],
- ['There are faxes from overnight. What do you do?','Attach them and send the doctor the paperwork in Weave so they can call the owner',['File them in the patient’s chart and move on','Call the client yourself with the results','Leave them in the tray for the doctor'],'Attach, then let the doctor know through Weave.'],
+ ['There are faxes from overnight. What do you do?','It depends what they are — script renewals you handle like any refill request; anything else, attach and send the doctor the paperwork in Weave',['File them all in the patient’s chart and move on','Call the client yourself with the results','Leave them in the tray for the doctor'],'Many overnight faxes are script renewals, which a CSR handles like any other refill. Everything else goes to the doctor in Weave.'],
  ['What do you do between appointments?','Check that the rooms are clean',['Return phone messages before anything else','Restock the retail shelves','Start on tomorrow’s reminder calls'],'Rooms should always be ready.'],
- ['When a patient checks in, where does its weight go?','Into Pulse',['On a sticky note on the kennel card for the tech','On the travel sheet only — the tech enters it later','In the appointment notes, not the weight field'],'Enter weights in Pulse at check-in.'],
+ ['When a patient checks in, where does its weight go?','Into Pulse and on the check-in paperwork',['On a sticky note on the kennel card for the tech','On the travel sheet only — the tech enters it later','In the appointment notes, not the weight field'],'Enter weights in Pulse and on the check-in paperwork.'],
  ['You sell a rabies vaccine. What else do you do?','Make the rabies tag (keep the numbers matched) and update vaccines in Pulse',['Give the client the tag and update vaccines at the next visit','Make the tag — the vaccine record updates itself in Pulse','Write the tag number on the invoice only'],'Tags and vaccine records stay in sync.'],
  ['What’s part of closing the front?','Trash, windows, counters and mats; reconcile the drawer; close Pulse and the card machine; lock up and lights off',['Turn off the oxygen','Clean the kennels','Weigh the controlled drugs'],'The oxygen and drugs belong to the tech closing list.'],
  ['It’s time to go home. What’s the last thing to check?','Ask the back if they need help — and help if needed',['That the phones are switched to the answering service','That the lobby lights are off','That tomorrow’s schedule is printed'],'We help each other before leaving.']]);
@@ -2059,7 +2054,7 @@ const CSR_PHONES=QS([
  ['A message is urgent. What do you do?','Follow up with the doctor until it’s handled',['Mark it urgent and put it in the doctor’s box','Send it to the doctor in Weave and move on','Tell the client the doctor will call within the hour'],'Urgent messages need follow-up.'],
  ['A caller asks what medicine to give their dog. What do you do?','Don’t give veterinary advice without a doctor’s okay — take a message or offer a visit',['Tell them what the doctor usually prescribes for that','Suggest Benadryl — it’s safe for most dogs','Look up the dose on the label and read it to them'],'No medical advice without a doctor.'],
  ['A worried caller is upset. What helps most?','Show empathy and try to solve the problem before taking a message',['Take a message quickly so the doctor can call','Book the first available appointment and end the call','Put them on hold while you find a tech'],'They’re calling with concerns — give them direction.'],
-  ['A non-client calls with what sounds like an emergency. What do you do?','Check with a doctor whether we can fit them in',['Book them right away like any client','Turn them away without asking','Tell them to come in and wait'],'Our clients come first. For a non-client, a doctor decides whether it’s a true emergency we can fit in.'],
+  ['A non-client calls with what sounds like an emergency. What do you do?','Check with a doctor whether we can fit them in, ask who their regular vet is so we can get a history, and tell them emergency fees apply',['Book them right away like any client','Turn them away without asking','Tell them to come in and wait'],'Our clients come first. For a non-client, a doctor decides whether we can fit them in — get their vet’s name for a history and let them know emergency fees will apply.'],
   ['One of our clients has a daytime emergency and the schedule is full. What can happen?','We may reschedule other appointments to fit them in',['They wait until tomorrow','We send them to another clinic','They take the next opening next week'],'Our clients get priority — we will move appointments to fit in a client’s emergency.'],
   ['A client calls with an urgent concern and there are no openings today. What can you offer?','A drop-off — they leave their pet in our care and the doctor sees them during the day',['Tell them to call back tomorrow','Book the next open appointment next week','Send them to the emergency clinic'],'For urgent concerns, a drop-off lets us see the pet today without a set appointment.'],
   ['A non-client asks to drop off their dog today. What do you tell them?','We don’t usually take drop-offs from non-clients — check with a doctor if it sounds urgent',['Sure — bring them anytime','Drop-offs are only for cats','Drop off after we close'],'Drop-offs depend on knowing the client and having a relationship with them.'],
@@ -2067,26 +2062,26 @@ const CSR_PHONES=QS([
   ['A drop-off just came in. What do you get before the pet goes back?','The pet’s weight, written on the drop-off form',['The weight — the tech will write it on the form','A deposit on their card','The pet’s vaccine history from the owner'],'Weigh every drop-off and write it on the form.'],
   ['You put a drop-off pet in kennel 4. Where does that number go?','On the drop-off form',['On the kennel card only','In the appointment notes in Pulse','On the whiteboard next to the pet’s name only'],'Write the kennel number on the drop-off form so everyone knows where the pet is.'],
   ['How does the treatment team know a drop-off is here?','The pet’s and owner’s names go on the whiteboard in the treatment area',['The CSR tells whoever is in treatment','It shows up on the Pulse schedule','The kennel card on the door'],'Write the names on the treatment-area whiteboard.'],
-  ['A client is dropping off their cat. What do you give them?','The drop-off form, so they write down a clear history',['An estimate for the day','A consent form for anesthesia','A copy of their last invoice'],'A clear written history helps the doctor when the owner isn’t there.'],
+  ['A client is dropping off their cat. What do you give them?','The drop-off form, so they write down a clear history',['An estimate for the day','A consent form for anesthesia','A copy of their last invoice'],'A clear written history helps the doctor when the owner isn’t there. Label the cat’s kennel before it goes to the back.'],
   ['On the drop-off form, what do you ask about diagnostics?','Whether they’re okay with us running diagnostics before the doctor calls',['Whether they want the cheapest option only','Whether they have a spending limit for the day','Whether they want results emailed or mailed'],'Asking up front lets the doctor start bloodwork or X-rays without waiting to reach the owner.'],
-  ['A client says their 90-lb Lab ate one chocolate chip cookie. What matters most?','How much and what kind of chocolate, how big the dog is, and when it happened — then check with the vet',['It’s a big dog, so tell them it’s fine','Chocolate is always an emergency — come in now','How long ago they last fed the dog'],'Toxicity depends on how much they ate and the animal’s size. A big dog with a tiny bit of milk chocolate is very different from a small dog with dark chocolate.'],
+  ['A client says their 90-lb Lab ate one chocolate chip cookie. What matters most?','How much and what kind of chocolate, how big the dog is, and when it happened — then check with the vet',['It’s a big dog, so tell them it’s fine','Chocolate is always an emergency — come in now','How long ago they last fed the dog'],'This one usually isn’t an emergency — toxicity depends on how much they ate and the animal’s size. A big dog with one cookie is very different from a small dog with dark chocolate. Get the details and check with the vet.'],
   ['A drop-off client asks, “What time will the doctor see my dog?” What do you say?','We triage throughout the day and see the most critical patients first, so we can’t promise a time — we’ll call with updates',['“At 2 o’clock.”','“First thing, I promise.”','“Right after lunch.”'],'Never promise a time. When the doctor sees them depends on how serious their concern is compared to the rest of the day.'],
   ['A drop-off client asks when they can pick up their pet. What do you tell them?','Usually before we close — we’ll call when they’re ready',['Tomorrow morning','Right after the doctor sees them','By noon'],'Drop-off patients are usually discharged before closing.'],
-  ['A client’s dog was bitten by a rattlesnake and they ask what it will cost. What do you tell them?','About $1,000 — we use antivenin in every case, and they should come in now',['About $300 — the rattlesnake vaccine covers most of it','About $1,000 — but watch at home first to see if it swells','About $500 — antivenin is only used if it gets worse'],'Rattlesnake bites are emergencies. We use antivenin in 100% of cases, so it runs about $1,000.']]);
+  ['A client’s dog was bitten by a rattlesnake and they ask what it will cost. What do you tell them?','It’s likely to cost around $1,000, because we use antivenin — and they should come in now',['About $300 — the rattlesnake vaccine covers most of it','About $1,000 — but watch at home first to see if it swells','About $500 — antivenin is only used if it gets worse'],'Rattlesnake bites are emergencies. We use antivenin, so it’s likely around $1,000.']]);
 const CSR_SCHED=QS([
  ['How long do you book a cat neuter?','10 minutes',['30 minutes','1 hour','45 minutes'],'Cat neuter 10 · cat spay 25 · dog neuter 30 · dog spay 45.'],
  ['How long do you book a cat spay?','25 minutes',['10 minutes','45 minutes','2 hours'],'Cat spay is 25 minutes.'],
  ['How long do you book a dog spay?','45 minutes',['25 minutes','10 minutes','4 hours'],'Dog spay is 45 minutes.'],
  ['How long do you book a dog neuter?','30 minutes',['10 minutes','45 minutes','2 hours'],'Dog neuter is 30 minutes.'],
- ['A dog neuter turns out to be a cryptorchid (a testicle retained in the belly). What changes?','Add 1 hour',['Add 30 minutes','Nothing — book it as a normal neuter','Book it as a dog spay (45 minutes)'],'A cryptorchid neuter means going into the abdomen — add 1 hour.'],
-  ['A dog spay also needs a gastropexy. What changes?','Add 1 hour',['Add 30 minutes','Nothing — it’s done during the spay','Add 2 hours'],'A gastropexy adds 1 hour.'],
+ ['A dog neuter turns out to be a cryptorchid (a testicle retained in the belly). What changes?','Add 45 minutes',['Add 30 minutes','Nothing — book it as a normal neuter','Add 2 hours'],'A cryptorchid neuter means going into the abdomen — add 45 minutes.'],
+  ['A dog spay also needs a gastropexy. What changes?','Add 45 minutes — and discuss it with the client before the morning of the appointment',['Add 30 minutes, and bring it up at drop-off','Nothing — it’s done during the spay','Add 2 hours'],'A gastropexy adds 45 minutes. The client should know about it before surgery morning.'],
  ['When are surgeries booked?','In the morning',['In the afternoon','Any time a slot is open','First appointment after lunch'],'Surgeries are AM appointments.'],
- ['How many dentals can each doctor have in a day?','2 at most',['3','4','1'],'Dentals: 2 max per doctor.'],
- ['A vaccine appointment with no concerns — how long?','30 minutes',['10 minutes','1 hour','2 hours'],'30 minutes with no concerns; 1 hour+ with concerns.'],
+ ['How many dentals can each doctor have in a day?','2 at most — only 1 if we know one has multiple extractions',['3, if they’re small dogs','4','2, even if one has multiple extractions'],'Dentals: 2 max per doctor, or just 1 when a known multiple-extraction case is on the schedule.'],
+ ['A vaccine appointment with no concerns — how long?','30 minutes — 20 for the visit and 10 to finish the chart',['20 minutes — the chart can wait','10 minutes','1 hour'],'Book 30: about 20 for the visit and 10 to finish the chart. 1 hour+ with concerns.'],
  ['A sick patient or a new patient — how long?','1 hour or more',['30 minutes','45 minutes','2 hours'],'Sick and new patients get 1 hour+.'],
- ['Any patient that needs sedation — how long?','2 hours minimum',['1 hour','30 minutes','90 minutes'],'Sedated animals: 2 hours minimum.'],
- ['How long do you book a float?','1 hour',['30 minutes','2 hours','45 minutes'],'Floats are 1 hour.'],
- ['A large animal castration — how long?','1 hour',['30 minutes','2 hours','90 minutes'],'Castration 1 hour; hernia repair 2 hours.'],
+ ['Any patient that needs sedation — how long?','Book it as a drop-off — the procedure takes 30 minutes to 2 hours, depending on what’s done',['A 1-hour appointment, owner waits in the lobby','30 minutes, any time','A quick 15-minute visit'],'Sedated patients are dropped off. The procedure itself runs 30 minutes to 2 hours depending on what’s being done.'],
+ ['How long do you book a float?','45 minutes',['30 minutes','2 hours','1 hour'],'Floats are 45 minutes.'],
+ ['A large animal castration — how long?','45 minutes for a routine castration — a drop-off is a good idea',['30 minutes, owner waits','2 hours','1 hour, never a drop-off'],'Routine castration 45 minutes (dropping off is a good idea); hernia repair 2 hours.'],
  ['Who does TPLOs, and when can you book one?','Dr. Fred only — and only after the initial X-rays (rads) and a consult',['Dr. Fred — book the surgery on the first call','Any doctor — 1 hour','Dr. Stephanie — 30 minutes'],'TPLOs are Dr. Fred only, and only after the initial rads and consultation. Then the surgery is booked for 4 hours.'],
   ['A client calls wanting a TPLO for their dog’s knee. Nothing’s been done yet. What do you book first?','An exam with X-rays (rads) and a consult with Dr. Fred',['The TPLO surgery with Dr. Fred','A lateral suture with Dr. Fred','A recheck with any doctor'],'No TPLO goes on the books until Dr. Fred has done the rads and the consult.'],
  ['Who do you book a lateral suture with?','Dr. Fred — 3 hours',['Dr. Danielle — 1 hour','Any doctor — 30 minutes','Dr. Stephanie — 45 minutes'],'Lateral suture is Dr. Fred, 3 hours.'],
@@ -2096,8 +2091,8 @@ const CSR_SCHED=QS([
  ['Where do next-day drop-offs go?','In the doctor’s drop-off section, booked the day before',['In the surgery block','In the first open appointment slot','In the lobby notes'],'Same-day drop-offs are for sick patients that need to be seen.'],
  ['We’re slammed. Which can we still fit in as a drop-off?','An ear infection, a cat abscess or a UTI',['A TPLO','A new-puppy exam','A dental'],'Ear infections, cat abscesses, UTIs and ADRs not drinking can usually be fit in.'],
  ['An existing client needs a Coggins. What can you do?','Squeeze it in without a drop-off',['Book the next open appointment','Make it a drop-off for the day','Book it with the next large animal out-call'],'Coggins, health certificates, Bordetella, tetanus and flu can usually be squeezed in.'],
-  ['A breeder wants dewclaws removed and tails docked on a new litter. When do you book it?','When the puppies are 2–3 days old',['At 8 weeks with their first shots','At 6 months with the spay or neuter','Any time — age doesn’t matter'],'Newborn dewclaws and tails get an appointment at about 2–3 days old.'],
-  ['The litter is now 8 weeks old and the owner still wants dewclaws removed. What do we recommend?','Keeping them — surgery later is tough on the patient',['Book it for tomorrow','Remove them during the first vaccines','Wait until they’re 1 year old'],'If the 2–3 day window is missed, we recommend keeping the dewclaws and tails.']]);
+  ['A breeder wants dewclaws removed and tails docked on a new litter. When do you book it?','When the puppies are 1–3 days old',['At 8 weeks with their first shots','At 6 months with the spay or neuter','Any time — age doesn’t matter'],'Newborn dewclaws and tails get an appointment at 1–3 days old.'],
+  ['The litter is now 8 weeks old and the owner still wants dewclaws removed. What do we recommend?','Talk it over with the owner — removing them now is an amputation, so leaving them is usually better',['Book it for tomorrow — it’s quick at this age','Remove them during the first vaccines','Wait until they’re 1 year old'],'After the 1–3 day window, removal is an amputation: slower to heal, painful even with pain medication, with bandages and rechecks. Leaving them is mostly cosmetic. Remove them later only if they keep tearing or catching on things.']]);
 const CSR_REFILL=QS([
  ['When can you refill a medication without asking a doctor?','We’ve seen the patient within the last year, there’s a history of refilling it, and no doctor note says otherwise',['We’ve seen the patient within the last 2 years','There’s a history of refilling it, even with no exam this year','The client has used it before and it’s still on the shelf'],'Don’t bother the doctors for routine refills that meet the rules.'],
  ['A client wants a refill of an NSAID, thyroid med or phenobarbital. What do you check first?','Whether testing is required before the refill — ask if you’re not sure',['When it was last filled','Whether we have it in stock','Whether they’d rather order online'],'Some drugs need bloodwork before refills.'],
@@ -2106,22 +2101,22 @@ const CSR_REFILL=QS([
  ['A client wants to order their cat’s meds online. Which online pharmacy is ours?','Covetrus',['Chewy','Amazon','PetMeds'],'Our online pharmacy is Covetrus — suggest it, and let them compare prices.'],
  ['A Chewy refill request comes in. What do you do after approving it?','Record the medication and directions in the chart',['Nothing — Chewy keeps the record','Email the client that it was approved','Print it and file it in the refill binder'],'Every refill gets recorded, including online pharmacies.'],
   ['A client says they get their pet’s meds from Chewy. What do you suggest?','Invite them to check our online pharmacy (Covetrus) to compare prices',['Tell them Chewy is always cheaper','Tell them we don’t allow online pharmacies','Give them Chewy’s phone number'],'Encourage clients to shop our Covetrus online pharmacy and compare it with Chewy.'],
-  ['Where can a client order their pet’s meds and food online from us?','Our Covetrus online pharmacy',['Only Chewy','Amazon','We don’t have an online option'],'Point clients to our Covetrus online pharmacy first.'],
+  ['Where can a client order their pet’s meds and food online from us?','Our Covetrus online pharmacy — or Hill’s to Home for Hill’s food, which we set up and email them',['Only Chewy','Amazon','We don’t have an online option'],'Point clients to our Covetrus online pharmacy first. For Hill’s food, we can set up Hill’s to Home and send them an email.'],
  ['You’re handing a client their meds. What do you check?','That the bag holds the right medication',['That the price matches the invoice','That the client signed for it','That the label has the clinic phone number'],'Always double-check the bag.']]);
 const CSR_PAY=QS([
  ['Which payments do we accept?','Cash, checks, Visa, Mastercard, Amex, Discover, CareCredit and Cherry',['Cash, checks and the major cards — no financing','Cards, CareCredit and Cherry — no checks','Cash, cards and in-house payment plans'],'We take cash, checks, the major cards, CareCredit and Cherry.'],
  ['A good, long-time client asks us to hold a check or card until payday. Can we?','Yes — we can hold checks or cards for good clients',['Never — no one gets a held check','Yes — for any client who asks','Only for brand-new clients'],'Held checks and held cards are only for good clients. If you’re not sure, ask the manager.'],
  ['A client asks about a payment plan. What do you offer?','Cherry or CareCredit',['An in-house payment plan','A held check until payday','Splitting it into two visits'],'Payment plans go through Cherry or CareCredit.'],
  ['When is payment due?','At the time of service',['Within 30 days','At the next visit','When the client picks up the pet the next day'],'Payment is expected at the time of service.'],
- ['A client asks how much a spay costs. What do you say?','Give the basic price as a “minimum” for the “routine procedure”',['Give an exact final price','Tell them you can’t give prices over the phone','Give the price from last year’s estimate'],'Only basics, unless a doctor approved an estimate.'],
- ['A client asks for a quote on a complicated surgery.','Only a doctor-approved estimate — offer to get one',['Quote the routine surgery price as a starting point','Give your best guess based on a similar case','Tell them we can’t quote that'],'Quotes beyond basics need a doctor’s estimate.'],
+ ['A client asks how much a spay costs. What do you say?','Describe what’s included — catheter, IV fluids, monitoring, surgery, recovery and pain control — then give the basic price as a “minimum” for the “routine procedure”',['Give an exact final price','Tell them you can’t give prices over the phone','Give the price from last year’s estimate'],'Explain the value first, then only the basic price, unless a doctor approved an estimate.'],
+ ['A client asks for a quote on a complicated surgery.','Only a doctor-approved estimate — offer to get one from the doctor and send it to the client',['Quote the routine surgery price as a starting point','Give your best guess based on a similar case','Tell them we can’t quote that'],'Quotes beyond basics need a doctor’s estimate, which you send to the client.'],
  ['A client alert in Pulse says not to book this client. What do you do?','Refer the client to Leslie',['Book them if it’s an emergency','Book them with a different doctor','Ask a tech if it’s okay'],'Always pay attention to client alerts.'],
  ['A client says, “Just bill me.” What do you say?','“Our policies have changed — we collect as services are given. How would you like to take care of your bill today?”',['“Sure — we’ll mail you a statement.”','“Only if you’ve been a client for a year.”','“We can bill you if you leave a card on file.”'],'Kind, firm and the same for everyone.'],
  ['Not sure about a billing question?','Ask the manager or a doctor',['Make your best call — the client is waiting','Ask another CSR','Tell the client you’ll call them back next week'],'When unsure, ask.']]);
 const CSR_SURGDAY=QS([
  ['What do you tell a surgery client about breakfast?','A tiny breakfast is okay — about ¼ of the normal amount',['No food or water after midnight','No food after midnight, but water is fine','Feed a normal breakfast'],'About ¼ of the normal breakfast.'],
  ['When is surgery drop-off?','8:00–8:30 am, unless the doctor says otherwise',['7:00–7:30 am','9:00–9:30 am','Any time before 10 am'],'Drop off 8:00–8:30.'],
- ['When is surgery pickup usually?','Between 3:00 and 5:00 pm',['Between 1:00 and 2:00 pm','Right at 12:00 noon','Between 5:00 and 6:00 pm'],'Pickup is usually 3–5.'],
+ ['When is surgery pickup usually?','Between 3:00 and 5:00 pm, unless the doctor says otherwise',['Between 1:00 and 2:00 pm','Right at 12:00 noon','Between 5:00 and 6:00 pm'],'Pickup is usually 3–5, unless the doctor says otherwise.'],
  ['How much food and water tonight after a routine surgery?','About ⅓ of the normal amount',['None until tomorrow morning','Their normal amount','Water only tonight'],'Go easy tonight — about ⅓.'],
  ['A client asks about the stitches after a routine surgery.','They dissolve; they can be removed after 2 weeks if they bother the pet',['Come back in 10–14 days to have them removed','They dissolve in 3 days','They need to be removed if they’re still there at 1 week'],'Routine sutures are dissolvable.'],
  ['What should the owner do with the little “band-aid” on the leg from the IV catheter?','Take it off when they get home',['Leave it on for 24 hours','Leave it on until the recheck','Leave it until it falls off on its own'],'The IV catheter band-aid comes off once they’re home. A real bandage is different — follow the doctor’s instructions for it.'],
@@ -2137,30 +2132,30 @@ const CSR_DISCH=QS([
  ['The pet needs a recheck. When do you book it?','Today, before they leave',['Have them call when it’s due','Send a reminder card closer to the date','At their next routine visit'],'Book follow-ups before they leave.']]);
 const CSR_RECORDS=QS([
  ['Another clinic asks for records. What do you check first?','That our doctor’s notes are in the chart — don’t send records without them',['That the client paid in full','That the client called to approve it, then send what’s there','That the other clinic faxed a signed request'],'No records out without doctor notes.'],
- ['A client brings records from another clinic. What do you enter?','Previous vaccine history and reminders',['Just scan them in — nothing else to enter','The other clinic’s name and phone number','Only the rabies date'],'Enter outside vaccine history.'],
+ ['A client brings records from another clinic. What do you enter?','Previous vaccine history and reminders — then scan the records into the chart, named with the date',['Just scan them in — nothing else to enter','The other clinic’s name and phone number','Only the rabies date'],'Enter outside vaccine history, then scan the records into the chart and name them with the date.'],
  ['A client has a breeding question. What do you do?','Take a message so our breeding team can find the answer and call them back',['Answer it if you know the breeding protocol','Transfer them to the first doctor available','Tell them to email the clinic'],'Don’t guess on breeding questions. Take a good message for the breeding team; a doctor is only the last resort.'],
-  ['You’re taking a message about a breeding question. What do you get?','Client name, best phone number, the mare’s name and exactly what they’re asking',['Client name and phone number — the team will ask the rest','The mare’s name and the stallion’s name','Client name and the best time to call'],'A complete message lets the breeding team call back with the right answer.'],
+  ['You’re taking a message about a breeding question. What do you get?','Client name, best phone, the mare’s name and age, whether she’s foaled, and what they’re considering — live cover, AI or another procedure',['Client name and phone number — the team will ask the rest','The mare’s name and the stallion’s name','Client name and the best time to call'],'A complete message lets the breeding team call back with the right answer.'],
  ['What breeding services do we offer?','Insemination with fresh cooled or frozen semen, embryo transfer, ICSI, and collecting, freezing and shipping semen',['AI with fresh cooled semen and embryo transfer — no frozen semen','AI with fresh cooled or frozen semen — no embryo transfer or ICSI','Embryo transfer and ICSI only — AI is sent out'],'We offer AI with fresh cooled or frozen semen, embryo transfer and ICSI, and we collect, freeze and ship semen.'],
-  ['A stallion owner wants semen collected, frozen and shipped to a mare in another state. Can we help?','Yes — we collect, freeze and ship semen',['No — we only breed mares here','Only if the mare comes to us','No — we don’t freeze semen'],'We collect, freeze and ship semen.'],
+  ['A stallion owner wants semen collected, frozen and shipped to a mare in another state. Can we help?','Yes — we do, but check with the team first in case we’re full',['No — we only breed mares here','Only if the mare comes to us','Yes — book it for the next open day without asking'],'We collect, freeze and ship semen, but the breeding schedule can fill up — always check with the team.'],
   ['A mare owner asks about embryo transfer. What do you say?','Yes, we offer it — take a message so the breeding team can call with details',['We don’t do that','Just book it with any doctor','Tell them to try a different clinic'],'We offer embryo transfer. The breeding team handles the details.'],
   ['Which of these is one of our advanced breeding services?','ICSI',['Sexed semen sorting','Mare cloning','In-house DNA parentage testing'],'ICSI is one of our breeding services, along with embryo transfer and AI with fresh cooled or frozen semen.'],
   ['A mare owner is using frozen semen from a stallion far away. Can we inseminate her?','Yes — we inseminate with frozen semen as well as fresh cooled',['Only with fresh cooled semen','Only with live cover','No, frozen semen isn’t used'],'We do AI with both fresh cooled and frozen semen.'],
- ['A friend asks about a client’s pet they saw at the clinic. What do you say?','“What happens at the vet, stays at the vet!” 🐾',['Share a little since they already saw the pet','Tell them to ask the owner, but confirm the pet was there','Show them a cute photo without the chart'],'Client and patient info is confidential — no details, no photos, no posts. Like Vegas, but with more fur.'],
+ ['A friend asks about a client’s pet they saw at the clinic. What do you say?','“I’m sorry, I can’t share anything about our clients or patients — it’s confidential.”',['Share a little since they already saw the pet','Tell them to ask the owner, but confirm the pet was there','Show them a cute photo without the chart'],'Client and patient info is confidential — no details, no photos, no posts. (“What happens at the vet stays at the vet” is just for us.)'],
  ['You have a conflict with a coworker. What’s the first step?','Try to work it out yourself; if that doesn’t work, talk with Leslie or Steph',['Go straight to Leslie or Steph','Ask a coworker for advice on how to handle them','Wait and see if it blows over'],'No gossip.']]);
 const CSR_CHARGES=QS([
  ['Why does the provider on a charge matter?','Doctors are paid from that field',['It sets which doctor’s schedule it goes on','It changes the tax on the invoice','It’s only for the client’s records'],'Get the provider right every time.'],
  ['Who gets credit for a refill?','Hospital',['The doctor who saw the pet last','The doctor who first prescribed it','Whoever approved the refill'],'Refills go to Hospital.'],
- ['Who gets credit for food?','Hospital',['The doctor who recommended it','Whoever sold it','The doctor on the appointment'],'Food goes to Hospital.'],
+ ['Who gets credit for food?','The doctor who recommends it — but only the first time it’s prescribed; after that, Hospital',['Hospital, always','Whoever sold it','The doctor who recommended it, every time it’s bought'],'The recommending doctor gets the first sale. Refills of the food go to Hospital.'],
  ['Who gets credit for mileage?','Hospital',['The doctor who drove','Equine or Cattle, depending on the call','The doctor on the out-call'],'Mileage, food, refills and non-vet items go to Hospital.'],
  ['Who gets credit for a first-time prescription?','The prescribing doctor',['Hospital','The doctor on duty that day','The tech who filled it'],'Initial scripts go to the doctor.'],
  ['Who gets credit for services?','The doctor or technician who did them',['Hospital','Whoever entered the charge','The doctor on the appointment, even if a tech did it'],'Services go to the provider.'],
  ['Who gets credit for dispensed medications?','Hospital, Equine or Cattle',['The prescribing doctor','The doctor who saw the pet last','Whoever filled it'],'Pick the right department.']]);
 const CSR_MEDRULES=QS([
  ['A client asks if their pet must fast for regular bloodwork.','No fasting is required',['Yes — no food for 12 hours','Yes — no food or water after midnight','Only if it’s a senior pet'],'Regular bloodwork: no fasting.'],
- ['A diabetic pet is coming in for a glucose curve. What do you tell the owner?','Feed the pet and give its insulin before coming',['Don’t feed or give insulin — we’ll do it here','Feed the pet but skip the insulin','Give the insulin but skip breakfast'],'The pet must eat and get insulin first.'],
+ ['A diabetic pet is coming in for a glucose curve. What do you tell the owner?','Feed the pet and give its insulin before coming — unless the doctor said otherwise',['Don’t feed or give insulin — we’ll do it here','Feed the pet but skip the insulin','Give the insulin but skip breakfast'],'The pet eats and gets insulin first, unless the doctor directed something different.'],
  ['When do we recommend a heartworm test for a dog starting preventative?','At 9–12 months of age, then every year',['At 6 months, then every 2 years','Only once, before starting','Every 6 months'],'Test at 9–12 months, then annually.'],
  ['Is heartworm common in Cody?','Not in native dogs, but we see it in dogs that travel or were imported',['Yes — it’s common in all Wyoming dogs','No — it never shows up here','Only in dogs that swim in the river'],'Travel and imported dogs are the risk.'],
- ['You’re not sure a medication can be refilled. What do you do?','Ask — always ask if you’re not sure',['Refill it if it’s been filled before','Tell the client it needs an exam','Check with another CSR and go with their call'],'The cheat sheets help, but always ask.']]);
+ ['You’re not sure a medication can be refilled. What do you do?','Read the chart for the answer first — then ask if you’re still not sure',['Refill it if it’s been filled before','Tell the client it needs an exam','Check with another CSR and go with their call'],'The chart usually has the answer. If it doesn’t, always ask.']]);
 const EMQ=QS([
  ['Any emergency call — what do you ask first?','Have we seen this animal before?',['What’s your name and phone number?','How old is the animal?','Can you get here in the next hour?'],'Always start there.'],
  ['A horse stepped on a nail. What do you tell the owner?','Don’t pull it out — ask when, which foot, and what they’ve given, and get the horse in the same day for X-rays and treatment',['Pull it out and soak the foot, then come in tomorrow','Pull it out so it doesn’t go deeper, then come in','Wrap the foot and watch it for a couple of days'],'Leave the nail in for the doctor. The horse should come in the same day for rads and treatment.'],
@@ -2245,7 +2240,11 @@ const TECH_DUTIES=QS([
  ['What’s on the tech closing list?','Oxygen off, lock the kennel door, horse pens and feed, trash, and pick up horse manure in the lot',['Reconcile the cash drawer','Call tomorrow’s surgery clients','Turn the oxygen back on for overnight'],'Then clean, sweep, mop and vacuum.']]);
 
 const gMix=(...g)=>r=>pick(r,g)(r);
-const SIGNOFF={"front": [["Front Desk Skills", ["Greets clients warmly; answers phones with the clinic name and their own name", "Manages multiple lines: hold, call back, takes complete messages", "Opens and closes the front (opening and closing lists)", "Books appointments using the scheduling guide, drop-offs and squeeze-ins", "Asks the right emergency questions and routes to a doctor", "Checks in patients and enters weights in Pulse", "Checks out only after a 211 or completed appointment; takes all payment types including CareCredit and Cherry", "Uses client alerts correctly", "Follows refill rules and records refills in the chart", "Enters charges with the correct provider", "Gives pre-op instructions and routine discharge instructions; follows the discharging checklist", "Prepares forms for drop-offs, surgeries and euthanasia/cremation", "Scans and attaches records, lab results and faxes; emails records, radiographs and rabies certificates", "Enters previous vaccine history; knows juvenile and yearly vaccines for dogs, cats and horses", "Prepares Coggins and health certificate paperwork; prints rabies tags and certificates"]]], "assistant": [["Onboarding & Kennels", ["Reviewed onboarding paperwork, training schedule and daily routine", "Can clock in and out", "Performs all duties on the opening and closing checklists", "Disease control and prevention, clipper maintenance, laundry and cleaning protocols", "Cleans dog and cat kennels properly", "Reads boarding sheets (food, meds, belongings)", "Cleans horse pens properly", "Morning care of hospitalized and boarding patients"]], ["Safe & Gentle Handling", ["Approaches dogs and cats of all demeanors properly", "Recognizes signs of anxiety and fear", "Moves patients safely through the day", "Handles fearful and aggressive patients appropriately", "Loads and unloads animals from kennels and carriers safely", "Towel restraint for dogs and cats", "Places a leash muzzle and a traditional muzzle safely", "Handles patients in delirium (restraint, safety, alerting the team)", "Safe restraint for doctor exams, injections and technician procedures"]], ["Intake & Release", ["Knows intake and release times for all procedures", "Introduces self to owners and explains their role", "Knows higher-risk patients (obese, senior, compromised, short-nosed)", "Knows why a small breakfast and pre-anesthetic bloodwork are recommended", "Reviews intake paperwork for completeness; knows the paperwork flow", "Lets the owner take their own leash back; labels the kennels", "Obtains weights and enters them in Pulse; uses AI (Scribble) appropriately", "Sizes and places e-collars and knows when", "Inspects incisions and recognizes problems before release", "Removes catheters and bandages before release", "Recognizes abnormal behavior and alerts a doctor before release", "Explains take-home instructions and answers basic questions"]], ["Vaccines & Drugs", ["Knows CVH recommended vaccines and booster timing", "Cat, dog and equine core vaccines: where to give them and needle size", "Bovine vaccines per doctor", "Knows common pain meds (meloxicam, carprofen, buprenorphine, local blocks) and antibiotics", "Knows common misc drugs (trazodone, Cerenia, omeprazole, dexamethasone, Simparica, Proin and others)", "Fills medications and makes prescription labels (initials all)", "Knows why SQ fluids are given and gives them properly", "Gives SQ and IM injections in the correct place", "Recognizes vaccine reaction signs", "Knows medical terms, abbreviations and directional terms", "Makes and labels IV catheter flushes; knows how to check a catheter is patent", "Calculates IV fluid rates and sets the fluid pump"]], ["Surgery, Anesthesia & Recovery", ["Sets up the prep and surgery tables and the anesthesia machine for patient size", "Eye lube under anesthesia and why", "Keeps the ET tube from rotating when turning the patient, and why", "Understands GDV and predisposed patients", "Shaves correct margins (female: xiphoid to pubis with 1–2\" past the mammary chain; male dog: 1–2\" around the scrotum)", "Preps the site aseptically, inside to outside, and knows why not to retrace", "Knows the risks of a dirty patient going to surgery", "Hooks up and unhooks patients from anesthesia; carries patients into the OR safely", "Knows normal awake vitals for dogs and cats", "Knows why no isoflurane without oxygen; oxygen and iso maintenance rates", "Fluid pump setup and alarms; pulse oximeter values, alarms, probe placement and troubleshooting", "Sets up surgical lights; opens packs sterilely; positions and ties patients safely", "Knows what to do for a low heart rate and for no heartbeat", "Monitors breathing; gets a manual heart rate and knows pulse locations", "Keeps surgery flowing: anticipates, readies stations, communicates, prioritizes", "Knows the signs a patient is recovered; deflates the ET tube and extubates at the right time", "Calculates and gives SQ fluids in recovery; dysphoria and delirium procedures; reversal injections (and charges them)", "Sets up and breaks down recovery; prevents hypothermia; knows hypoglycemia risks and prevention; recognizes diabetic bloodwork"]], ["Anesthesia Machine & Oxygen", ["Attaches breathing circuits and reservoir bags; knows correct bag size and why", "Turns oxygen on and off at the tank and flow meter; changes tanks", "Estimates oxygen left in a tank and time remaining; knows when and how to order", "Performs a leak test", "Checks and refills isoflurane", "Knows the flush valve and its proper use", "Knows the occlusion valve vs the accessory occlusion valve", "Knows the machine parts and how oxygen flows through it", "Maintains breathing circuits and bags; changes CO2 absorbent with PPE and knows how long it lasts"]]], "tech": [["Cross-training & Intake", ["Signed off on the full Veterinary Assistant checklist", "Performs patient care processes: surgery discharge, TPR of all animals, vaccine protocols", "Knows prices and availability of services and medications", "Reviews medical history with owners: age, history, medications", "Identifies high-risk patients at check-in", "Pre-doctor evaluation: sex, hydration, gum color, mentation, umbilical hernia and more", "Knows age and weight requirements for surgery and for vaccines; consults the doctor when needed", "Reviews estimates and answers cost questions", "Performs surgery discharges (castration/spay, dentals, orthopedic and others)", "Knows when a doctor is needed for an intake"]], ["Paperwork & Controlled Drugs", ["Drug log format and use; transfers information to the drug log; notes “changes” correctly", "Knows clinic abbreviations (BID, SID, ADR, VD and others)", "Fills out kennel cards and post-op instructions; highlights correctly; attaches handouts", "Notes additional instructions (TGH meds and others)", "Completes outpatient records and anesthesia reports; records drug amounts and routes and the doctor’s surgical technique", "Attaches rabies certificates to post-op instructions and files them", "Makes prescription labels and fills medications", "Balances daily controlled drug totals; weighs drugs at the start and end of the day", "Knows when and to whom to report a controlled drug discrepancy", "Obtains, records and labels controlled drugs for the day"]], ["Diagnostics & Surgery Setup", ["Runs and reads PCV/TP", "Makes a blood smear and does a platelet estimate", "Runs bloodwork on the IDEXX machines", "Runs a urinalysis and a fecal flotation", "Basic maintenance on diagnostic equipment", "Receives and triages medical phone calls", "Uses Pulse: finds records, books surgeries", "Lists surgery patients on the board; completes the morning surgery checklist", "Knows the tools in each surgery pack; wraps packs and gowns; runs the autoclave"]], ["Drugs, Appointments & Technical Skills", ["Pre-medicates dogs and cats; knows when re-dosing is needed and talks with the doctor", "Works with the doctor on drug doses and fluid rates; uses dosing charts", "Proper drug-drawing technique and labeling", "Right patient, right weight, right drug, right dose, right route, right documentation", "Keeps the tech station organized", "Takes histories in objective language and relays them to the doctor", "Assists with restraint, diagnostics and vaccination; cleans rooms after appointments", "Knows drug protocols for dogs, cats, puppies and brachycephalic patients"]]]};
+const SIGNOFF_RAW={"front": [["Front Desk Skills", ["Greets clients warmly; answers phones with the clinic name and their own name", "Manages multiple lines: hold, call back, takes complete messages", "Opens and closes the front (opening and closing lists)", "Books appointments using the scheduling guide, drop-offs and squeeze-ins", "Asks the right emergency questions and routes to a doctor", "Checks in patients and enters weights in Pulse", "Checks out only after the doctor signs off or the appointment is marked completed; takes all payment types, including payment plans", "Uses client alerts correctly", "Follows refill rules and records refills in the chart", "Enters charges with the correct provider", "Gives pre-op instructions and routine discharge instructions; follows the discharging checklist", "Prepares forms for drop-offs, surgeries and euthanasia/cremation", "Scans and attaches records, lab results and faxes; emails records, radiographs and rabies certificates", "Enters previous vaccine history; knows juvenile and yearly vaccines for dogs, cats and horses", "Prepares Coggins and health certificate paperwork; prints rabies tags and certificates"]]], "assistant": [["Onboarding & Kennels", ["Reviewed onboarding paperwork, training schedule and daily routine", "Can clock in and out", "Performs all duties on the opening and closing checklists", "Disease control and prevention, clipper maintenance, laundry and cleaning protocols", "Cleans dog and cat kennels properly", "Reads boarding sheets (food, meds, belongings)", "Cleans horse pens properly", "Morning care of hospitalized and boarding patients"]], ["Safe & Gentle Handling", ["Approaches dogs and cats of all demeanors properly", "Recognizes signs of anxiety and fear", "Moves patients safely through the day", "Handles fearful and aggressive patients appropriately", "Loads and unloads animals from kennels and carriers safely", "Towel restraint for dogs and cats", "Places a leash muzzle and a traditional muzzle safely", "Handles patients in delirium (restraint, safety, alerting the team)", "Safe restraint for doctor exams, injections and technician procedures"]], ["Intake & Release", ["Knows intake and release times for all procedures", "Introduces self to owners and explains their role", "Knows higher-risk patients (obese, senior, compromised, short-nosed)", "Knows why a small breakfast and pre-anesthetic bloodwork are recommended", "Reviews intake paperwork for completeness; knows the paperwork flow", "Lets the owner take their own leash back; labels the kennels", "Obtains weights and enters them in Pulse; uses the clinic’s AI scribe appropriately", "Sizes and places e-collars and knows when", "Inspects incisions and recognizes problems before release", "Removes catheters and bandages before release", "Recognizes abnormal behavior and alerts a doctor before release", "Explains take-home instructions and answers basic questions"]], ["Vaccines & Drugs", ["Knows CVH recommended vaccines and booster timing", "Cat, dog and equine core vaccines: where to give them and needle size", "Bovine vaccines per doctor", "Knows common pain meds (meloxicam, carprofen, buprenorphine, local blocks) and antibiotics", "Knows common misc drugs (trazodone, Cerenia, omeprazole, dexamethasone, Simparica, Proin and others)", "Fills medications and makes prescription labels (initials all)", "Knows why SQ fluids are given and gives them properly", "Gives SQ and IM injections in the correct place", "Recognizes vaccine reaction signs", "Knows medical terms, abbreviations and directional terms", "Makes and labels IV catheter flushes; knows how to check a catheter is patent", "Calculates IV fluid rates and sets the fluid pump"]], ["Surgery, Anesthesia & Recovery", ["Sets up the prep and surgery tables and the anesthesia machine for patient size", "Eye lube under anesthesia and why", "Keeps the ET tube from rotating when turning the patient, and why", "Understands GDV and predisposed patients", "Shaves correct margins (female: xiphoid to pubis with 1–2\" past the mammary chain; male dog: 1–2\" around the scrotum)", "Preps the site aseptically, inside to outside, and knows why not to retrace", "Knows the risks of a dirty patient going to surgery", "Hooks up and unhooks patients from anesthesia; carries patients into the OR safely", "Knows normal awake vitals for dogs and cats", "Knows why no isoflurane without oxygen; oxygen and iso maintenance rates", "Fluid pump setup and alarms; pulse oximeter values, alarms, probe placement and troubleshooting", "Sets up surgical lights; opens packs sterilely; positions and ties patients safely", "Knows what to do for a low heart rate and for no heartbeat", "Monitors breathing; gets a manual heart rate and knows pulse locations", "Keeps surgery flowing: anticipates, readies stations, communicates, prioritizes", "Knows the signs a patient is recovered; deflates the ET tube and extubates at the right time", "Calculates and gives SQ fluids in recovery; dysphoria and delirium procedures; reversal injections (and charges them)", "Sets up and breaks down recovery; prevents hypothermia; knows hypoglycemia risks and prevention; recognizes diabetic bloodwork"]], ["Anesthesia Machine & Oxygen", ["Attaches breathing circuits and reservoir bags; knows correct bag size and why", "Turns oxygen on and off at the tank and flow meter; changes tanks", "Estimates oxygen left in a tank and time remaining; knows when and how to order", "Performs a leak test", "Checks and refills isoflurane", "Knows the flush valve and its proper use", "Knows the occlusion valve vs the accessory occlusion valve", "Knows the machine parts and how oxygen flows through it", "Maintains breathing circuits and bags; changes CO2 absorbent with PPE and knows how long it lasts"]]], "tech": [["Cross-training & Intake", ["Signed off on the full Veterinary Assistant checklist", "Performs patient care processes: surgery discharge, TPR of all animals, vaccine protocols", "Knows prices and availability of services and medications", "Reviews medical history with owners: age, history, medications", "Identifies high-risk patients at check-in", "Pre-doctor evaluation: sex, hydration, gum color, mentation, umbilical hernia and more", "Knows age and weight requirements for surgery and for vaccines; consults the doctor when needed", "Reviews estimates and answers cost questions", "Performs surgery discharges (castration/spay, dentals, orthopedic and others)", "Knows when a doctor is needed for an intake"]], ["Paperwork & Controlled Drugs", ["Drug log format and use; transfers information to the drug log; notes “changes” correctly", "Knows clinic abbreviations (BID, SID, ADR, VD and others)", "Fills out kennel cards and post-op instructions; highlights correctly; attaches handouts", "Notes additional instructions (TGH meds and others)", "Completes outpatient records and anesthesia reports; records drug amounts and routes and the doctor’s surgical technique", "Attaches rabies certificates to post-op instructions and files them", "Makes prescription labels and fills medications", "Balances daily controlled drug totals; weighs drugs at the start and end of the day", "Knows when and to whom to report a controlled drug discrepancy", "Obtains, records and labels controlled drugs for the day"]], ["Diagnostics & Surgery Setup", ["Runs and reads PCV/TP", "Makes a blood smear and does a platelet estimate", "Runs bloodwork on the in-house lab machines", "Runs a urinalysis and a fecal flotation", "Basic maintenance on diagnostic equipment", "Receives and triages medical phone calls", "Uses Pulse: finds records, books surgeries", "Lists surgery patients on the board; completes the morning surgery checklist", "Knows the tools in each surgery pack; wraps packs and gowns; runs the autoclave"]], ["Drugs, Appointments & Technical Skills", ["Pre-medicates dogs and cats; knows when re-dosing is needed and talks with the doctor", "Works with the doctor on drug doses and fluid rates; uses dosing charts", "Proper drug-drawing technique and labeling", "Right patient, right weight, right drug, right dose, right route, right documentation", "Keeps the tech station organized", "Takes histories in objective language and relays them to the doctor", "Assists with restraint, diagnostics and vaccination; cleans rooms after appointments", "Knows drug protocols for dogs, cats, puppies and brachycephalic patients"]]]};
+// Same checklist for every clinic, minus CVH-only wording (same order, so saved sign-offs line up)
+const SIGNOFF_CVH=SIGNOFF_RAW,SO_GEN_SWAP=[['Knows CVH recommended vaccines and booster timing','Knows the clinic’s recommended vaccines and booster timing'],['Knows why a small breakfast and pre-anesthetic bloodwork are recommended','Knows the clinic’s fasting instructions and why pre-anesthetic bloodwork is recommended'],['Notes additional instructions (TGH meds and others)','Notes additional instructions (medications to go home and others)'],['Reads boarding sheets (food, meds, belongings)','Reads boarding and hospital sheets (food, meds, belongings)']];
+const SIGNOFF_GEN=JSON.parse(SO_GEN_SWAP.reduce((t,[a,b])=>t.split(a).join(b),JSON.stringify(SIGNOFF_RAW)));
+const SIGNOFF=typeof Proxy!=='undefined'?new Proxy({},{get:(_,k)=>(soPack==='cody'?SIGNOFF_CVH:SIGNOFF_GEN)[k],has:(_,k)=>k in SIGNOFF_RAW}):SIGNOFF_RAW;
 /* No-show SOP paused while the policy is rewritten. Old version:
  {t:'Charging a no-show',role:'front',steps:[
   ['When booking, tell clients we need 24 hours’ notice to cancel','Mention the policy only after they miss'],
@@ -2267,9 +2266,267 @@ const CODY_TRACK={
   ['Medical terms',gTermsCat('med'),8],['Taking a TPR',gSopOne('Taking a TPR'),5],['Normal vitals',gVitals,8],['Lab guide',gBank('Lab guide',LABQ),8],['Tech duties & assignments',gBank('Tech duties',TECH_DUTIES),6],
   ['Controlled drug log',gSopOne('Logging a controlled drug'),5],['Controlled substance rules',gSopOne('Controlled substance rules'),6],['Tech Math Camp',gMathRole('tech'),6],
   ['Before anesthesia',gSopOne('Before anesthesia'),5],['Throat pack & recovery',gSopOne(['Throat pack safety (dentals)','Induction through recovery']),6],['Giving a vaccine',gSopOne('Giving a vaccine'),5],['Vaccine protocol review',gBank('Cody vaccine protocol',[...VAX_DOG,...VAX_CAT,...VAX_HORSE]),8]]}};
+/* ---------- STARTER PACK (any clinic) ----------
+   Generic training content for clinics that aren't CVH. Medical content follows AAHA's published
+   guidelines plus federal rules (DEA, OSHA); anything that truly varies by clinic is taught as
+   "follow your clinic's protocol" instead of a made-up number. */
+const G_PHONES=QS([
+ ['How do you answer the phone?','With the clinic name, your name and an offer to help',['“Hello, vet clinic.”','“Please hold.”','With your name only'],'Clients should know right away they reached the right place and who they’re talking to.'],
+ ['A client is at the counter and the phone rings. What do you do?','Help the person in front first — ask the caller to hold or offer a call back',['Answer it right away — callers can’t see you’re busy','Let it go to voicemail every time','Ask the client at the counter to wait while you take the call'],'The person in front of you comes first, but don’t leave a caller ringing.'],
+ ['What should every phone message for the doctor include?','Client and pet names, the best call-back number, the date and time, and what’s going on',['The client’s name and the reason they called','The pet’s name and the phone number','The client’s name, the date and the details'],'A doctor shouldn’t have to look anything up to call back.'],
+ ['A client asks when the doctor will call back. What do you say?','Don’t promise a specific time — tell them the doctor will call as soon as they can',['“Within the hour.”','“At 3 o’clock.”','“First thing tomorrow, guaranteed.”'],'Doctors’ days change fast. Never promise a time you don’t control.'],
+ ['A caller asks what medicine to give their dog at home. What do you do?','Don’t give medical advice — take a message for the doctor or offer an appointment',['Suggest an over-the-counter pain reliever','Look up a dose online and read it to them','Tell them what the doctor usually prescribes'],'Only a veterinarian who knows the patient can recommend medication.'],
+ ['A caller is upset and worried about their pet. What helps most?','Show empathy, listen, and give them a clear next step',['Take a message quickly so the doctor can call','Book the first available appointment and end the call','Put them on hold while you find a tech'],'A calm, clear plan is what a worried owner needs.'],
+ ['A message is urgent. What do you do?','Make sure the doctor or a tech actually gets it — follow up until it’s handled',['Mark it urgent and leave it in the doctor’s box','Send it in the message system and move on','Tell the client someone will call within the hour'],'Urgent messages need a person, not a pile.'],
+ ['A caller wants test results that just came back. What do you do?','Let the doctor or a tech share them, unless the doctor has told you what to pass on',['Read the values to them','Email them the lab report right away','Tell them the results look normal'],'Results come with an explanation. The doctor decides how they’re shared.'],
+ ['A caller asks for a price on a routine service. What do you say?','Give the basic price and explain what’s included, and that the final cost depends on the exam',['Give an exact final price','Refuse to give any prices over the phone','Give the price from last year'],'Honest ranges build trust and avoid surprises at checkout.'],
+ ['You need to put a caller on hold. What do you do first?','Ask if they can hold and wait for their answer',['Press hold right away','Tell them to call back later','Put the phone down on the counter'],'Someone with an emergency may not be able to hold.']
+]);
+const G_SCHED=QS([
+ ['A new patient or a sick pet needs an appointment. How long should it be?','Longer than a routine wellness visit — follow your clinic’s booking guide',['The shortest slot available','The same as a nail trim','Whatever slot the client prefers'],'New and sick patients need more history and exam time.'],
+ ['A client calls with a possible emergency and the schedule is full. What do you do?','Ask the emergency screening questions and get a doctor’s decision right away',['Book the next open appointment','Tell them to call back tomorrow','Send them to another clinic without asking'],'A full schedule never decides whether an emergency gets seen — a doctor does.'],
+ ['Why do clinics book surgeries in set blocks?','So patients can be admitted, prepped and recovered with enough staff watching',['To keep the afternoon free for lunch','So surgery clients pay first','It doesn’t matter when surgeries are booked'],'Anesthesia needs planning and monitoring from start to recovery.'],
+ ['A client asks to book a surgery or dental. What do they need before the day?','Pre-surgical instructions, including when to stop food, and usually an estimate',['Nothing — they just show up','Only the drop-off time','A list of other clinics'],'Clear instructions keep patients safe under anesthesia.'],
+ ['A patient will need sedation. How do you book it?','With extra time — sedated patients need monitoring before they go home',['As a quick 10-minute visit','Back to back with another sedation','At the very end of the day'],'Sedation means recovery time and monitoring.'],
+ ['A client wants an appointment “whenever.” What’s the best way to book it?','Offer a specific day and time, and a second choice if that doesn’t work',['Read every open slot for the week','Tell them to call back when they decide','Book the first slot without asking'],'Two clear choices are easier for the client and fill the schedule.'],
+ ['A client calls to cancel. What do you do?','Offer to reschedule right away and note the cancellation',['Just delete the appointment','Tell them they’ll be charged','Ask them to call back to rebook'],'A rescheduled appointment keeps the pet’s care on track.'],
+ ['A pet needs a recheck after today’s visit. When do you book it?','Before they leave today',['Have them call when it’s due','Send a reminder card closer to the date','At their next routine visit'],'Forward booking means rechecks actually happen.']
+]);
+const G_PAY=QS([
+ ['When is payment usually due?','When services are provided, unless your clinic has approved other arrangements',['Within 30 days','At the next visit','Whenever the client is able'],'Most clinics collect at checkout. Know your clinic’s policy.'],
+ ['A client asks about payment plans. What do you do?','Explain the financing options your clinic offers',['Set up your own payment plan','Tell them to pay half now and half whenever','Tell them there are no options'],'Only offer the options your clinic actually uses.'],
+ ['A client is surprised the bill is higher than the estimate. What do you do?','Listen calmly, go over the invoice line by line, and offer to have the doctor explain changes',['Tell them the price is the price','Take off charges so they leave happy','Tell them to call back when the manager is in'],'Explain, don’t argue — and don’t remove charges without permission.'],
+ ['Why do we give estimates before procedures?','So the client knows the expected cost and can agree to it before care starts',['Because it’s required for every visit','To guarantee the final price','So we can charge more later'],'Estimates are about informed consent and no surprises.'],
+ ['A client wants you to bill them later. What do you say?','Kindly explain payment is due at the time of service and ask how they’d like to pay',['“Sure, we’ll mail you a statement.”','“Only if you leave a card.”','“You can’t leave until you pay.”'],'Kind, firm and the same for every client.'],
+ ['You’re not sure how to handle a billing question. What do you do?','Ask the practice manager or a doctor',['Make your best call','Ask another CSR and go with their answer','Tell the client you’ll call them next week'],'When in doubt, ask.']
+]);
+const G_DISCH=QS([
+ ['A pet is going home with medication. What do you go over?','Each medication: what it’s for, how much, how often, and when the next dose is due',['Only the price','Nothing — it’s all on the label','Just the number of refills'],'Clients forget. Go over every medication.'],
+ ['What do you check before the pet leaves?','IV catheter out, belongings returned, and instructions given',['The pet has eaten a full meal','The nails were trimmed','The reminder card is printed'],'Catheters and leashes left behind are common mistakes.'],
+ ['Bloodwork was run today. What should the client leave with?','A copy of the results, after the doctor has gone over them',['Nothing until the doctor calls next week','An emailed copy later in the week','A copy only if they ask'],'Owners should understand and have their pet’s results.'],
+ ['A pet had anesthesia today. What should the owner expect tonight?','Some grogginess and a lighter appetite — and call if they see anything worrying',['Completely normal behavior','Vomiting and fever for 3 days','Sleeping through all of tomorrow'],'Tell them what’s normal and what’s not.'],
+ ['How do we keep a pet from licking an incision?','An e-collar or a recovery suit, as the doctor recommends',['A bandage over the incision','Bitter spray on the incision','Nothing — licking helps it heal'],'Licking can open or infect an incision.'],
+ ['What do you tell an owner about food the night after surgery?','Follow the discharge instructions — usually a small meal to start',['No food until the next evening','A double meal to make up for fasting','As much as they want'],'A small first meal is easier on a stomach after anesthesia.'],
+ ['A pet goes home with a bandage. What does the owner need to know?','Keep it clean and dry, watch for swelling or odor, and when it should be checked or changed',['They can take it off whenever they like','Get it wet to keep it cool','Trim it if it slips'],'Bandages can cause serious problems if they slip or get wet.'],
+ ['When should a client be told to call the clinic after a visit?','If anything worries them, or if they see signs listed on the discharge sheet',['Only if the pet stops eating for 3 days','Never — wait for the recheck','Only during the first hour home'],'Make it easy for clients to reach out.']
+]);
+const G_RECORDS=QS([
+ ['A friend asks about a client’s pet they saw at the clinic. What do you say?','Nothing — client and patient information stays private',['Share a little since they already saw the pet','Confirm the pet was there but nothing else','Show them a cute photo without the chart'],'Client privacy covers who was here and why.'],
+ ['Another clinic requests a patient’s records. What do you check first?','That the client has authorized it and the doctor’s notes are complete',['Send whatever is in the chart right away','That the client paid in full','Nothing — clinics share freely'],'Records go out complete, and only with the owner’s okay.'],
+ ['A client asks for a copy of their pet’s records. What do you do?','Accept the request, follow your clinic’s review process, then send a copy — the original stays',['Hand over the original chart','Tell them records only go to other clinics','Email it before anyone reviews it'],'Owners can have copies; the original stays with the clinic.'],
+ ['A new client brings records from another clinic. What do you enter?','Vaccine history and due dates, so reminders are right',['Nothing — just scan them in','Only the other clinic’s phone number','Only the rabies date'],'Accurate reminders depend on the vaccine history.'],
+ ['Where do notes about a phone call with a client go?','In the patient’s medical record',['On a sticky note on the monitor','In your personal notes','Nowhere — calls aren’t recorded'],'If it isn’t in the record, it didn’t happen.'],
+ ['A client complains about a team member. Where is that written up?','In a separate report to the manager — not in the medical record',['In the pet’s medical record','On the client’s invoice','Nowhere — let it go'],'Medical records are for medical information.']
+]);
+const G_VAX=QS([
+ ['Which of these is a core vaccine for every dog under AAHA guidelines?','Rabies',['Bordetella','Canine influenza','Lyme'],'AAHA core for dogs: distemper, adenovirus, parvovirus and rabies — and since 2024, leptospirosis too.'],
+ ['In 2024, AAHA added which vaccine to the core list for all dogs?','Leptospirosis',['Bordetella','Canine influenza','Lyme disease'],'Lepto is now recommended as core for all dogs.'],
+ ['Which dog vaccine is “lifestyle” (noncore) — given based on risk?','Bordetella (kennel cough)',['Parvovirus','Distemper','Rabies'],'Noncore vaccines like Bordetella, influenza and Lyme depend on the dog’s lifestyle and risk.'],
+ ['A puppy starts its distemper-parvo series. How long do the boosters continue?','Every 2–4 weeks until at least 16 weeks old',['Just one shot at 8 weeks','Every week until 6 months','Every 6 weeks until 1 year'],'Mom’s antibodies can block early doses, so the series runs to at least 16 weeks.'],
+ ['What does the “FVRCP” cat vaccine protect against?','Feline rhinotracheitis (herpes), calicivirus and panleukopenia',['FeLV, rabies and calicivirus','Feline flu, FIV and parvo','Ringworm, rabies and panleukopenia'],'FVRCP is the core combination vaccine for cats.'],
+ ['Why is FeLV vaccine recommended for kittens even if they’ll live indoors?','Kittens are most at risk and their lifestyle can change — a test is offered first',['It also prevents FIV','It’s required by law','It replaces the rabies vaccine'],'Kittens get FeLV protection; adults are based on risk. Test before vaccinating.'],
+ ['What must be recorded when a vaccine is given?','The vaccine, manufacturer, lot number, expiration, site, date and who gave it',['Just that a vaccine was given','Only the vaccine name','Only the date'],'Lot numbers matter if there’s ever a reaction or recall.'],
+ ['What are signs of a vaccine reaction to watch for?','Facial swelling, hives, vomiting, trouble breathing or collapse — tell a doctor right away',['Only a small lump at the site','Mild sleepiness only','Sneezing for a week'],'Most reactions happen within hours. Serious ones are emergencies.'],
+ ['Who decides which vaccines a patient gets?','The veterinarian, based on an exam and the pet’s risk',['The front desk, from the reminder list','The client, from a price list','Whoever is giving the shot'],'Vaccine plans are a medical decision for each patient.'],
+ ['A dog’s vaccine history is unknown. What does AAHA suggest in most cases?','Vaccinate — the benefits usually outweigh the risks',['Never vaccinate without records','Run titers before any vaccine','Wait a year and see'],'AAHA’s rule of thumb: when in doubt, vaccinate.']
+]);
+const G_ANES=QS([
+ ['When does anesthesia care start, according to AAHA?','At home, before the pet arrives — it runs through recovery and back home',['When the patient is induced','When surgery starts','When the patient is extubated'],'AAHA treats anesthesia as a continuum: preanesthesia, induction, maintenance and recovery.'],
+ ['How often should anesthetic vitals be recorded?','At least every 5 minutes, with continuous monitoring in between',['Once at the start and once at the end','Every 30 minutes','Only if something looks wrong'],'Trends catch problems early.'],
+ ['Why is a pre-anesthetic exam and bloodwork important?','To find problems that change the anesthesia plan before the patient goes under',['To check the blood type','Only for billing','To check for fleas'],'Organ function affects how drugs are processed.'],
+ ['Why is an IV catheter placed for anesthesia?','For fluids and fast access to give emergency drugs',['Only to draw blood','To keep the patient asleep longer','It’s just for big dogs'],'Venous access can save a life in a crisis.'],
+ ['When can you stop monitoring a patient in recovery?','Not until it’s extubated, sternal, warm and its vitals are normal',['As soon as the gas is off','When the procedure ends','When it opens its eyes'],'Many anesthetic deaths happen in recovery.'],
+ ['Why do we keep anesthetized patients warm?','Low body temperature slows recovery and causes complications',['It keeps them asleep longer, which is good','Only small dogs get cold','Just for comfort'],'Hypothermia is one of the most common anesthetic complications.'],
+ ['Which patients are higher risk under anesthesia?','Seniors, very young, obese, sick and short-nosed (brachycephalic) patients',['Young healthy adults','Patients that fasted','Any cat'],'Know your high-risk patients before induction.'],
+ ['Why do we lube the eyes under anesthesia?','Pets don’t blink under anesthesia, so the corneas can dry and get damaged',['To dilate the pupils','So the doctor can check the retina','To keep them asleep'],'Protect the corneas.'],
+ ['When do you pull the endotracheal tube?','When the patient is swallowing — deflate the cuff first',['As soon as the gas is turned off','When the patient opens its eyes','When it starts swallowing — leave the cuff inflated'],'An inflated cuff can tear the trachea.'],
+ ['What should you check on the anesthesia machine before every procedure?','A leak test and that oxygen is on and the scavenger works',['Only that the vaporizer is full','Nothing — it was checked yesterday','Just the power cord'],'Machine checks prevent avoidable emergencies.']
+]);
+const G_LAB=QS([
+ ['Which tube is used for a CBC?','Lavender (purple) top — EDTA',['Red top','Green top','Blue top'],'Invert gently right after filling so it doesn’t clot.'],
+ ['What do you do right after filling a lavender-top tube?','Gently invert it several times',['Let it clot 20 minutes','Shake it hard','Spin it right away'],'EDTA has to mix with the blood to stop clotting.'],
+ ['What do you do with a red-top tube for serum chemistry?','Let it clot, then spin it and separate the serum',['Invert it and run it right away','Freeze it whole','Run it on the CBC machine'],'Serum comes from clotted blood.'],
+ ['Which tube is used for clotting tests?','Blue top — citrate',['Lavender top','Red top','Gray top'],'Blue tops must be filled to the line — the ratio matters.'],
+ ['When should a urine sample be analyzed?','Within about 30 minutes, or refrigerated and run as soon as possible',['Any time that day at room temperature','Next week','After freezing'],'Urine changes fast as it sits.'],
+ ['What must be on every lab sample?','Patient and client name, date, and sample type',['Just the pet’s first name','Only the date','Nothing if it goes right to the machine'],'An unlabeled sample is a useless sample.'],
+ ['How is a biopsy (histopath) sample usually preserved?','In formalin, about 10 times the tissue’s volume',['On ice in an empty tube','In saline','Frozen'],'Formalin fixes the tissue so the pathologist can read it.'],
+ ['How do you fill a PCV tube?','By capillary action, then seal one end with clay and spin',['With a syringe','By pouring from the tube','With a pipette into a cup'],'Two tubes are usually run.'],
+ ['Why must a fecal flotation sit for the full time?','So parasite eggs have time to float up to the coverslip',['To let it dry','So it clots','It doesn’t matter how long'],'Reading too early misses eggs.'],
+ ['What do you wear when handling lab samples?','Gloves — and wash your hands after',['Nothing — samples are safe','Only a mask','Gloves only for blood'],'Some diseases spread from animals to people (zoonotic).']
+]);
+const G_INFECT=QS([
+ ['What’s the single best way to prevent spreading disease in the clinic?','Hand hygiene — before and after every patient',['Wearing the same gloves all day','Air fresheners','Cleaning once a day'],'Clean hands stop most spread.'],
+ ['Why does disinfectant “contact time” matter?','The surface must stay wet for the label time or germs aren’t killed',['It doesn’t — wipe right away','It only matters for floors','It makes it smell better'],'Read the label for each product.'],
+ ['A possible parvo puppy arrives. Where does it go?','Straight to isolation, without walking through the lobby',['The main ward, with a sign','The lobby until a room opens','The treatment table'],'Parvo spreads easily and survives a long time.'],
+ ['Which disinfectant should be used for parvovirus?','One labeled to kill parvovirus, such as diluted bleach or accelerated hydrogen peroxide',['Any household cleaner','Alcohol wipes','Soap and water only'],'Not every disinfectant kills parvo.'],
+ ['What PPE do you wear to handle an isolation patient?','Gown, gloves and shoe covers — removed before leaving isolation',['Just gloves','Nothing if it looks okay','The same gown all day'],'PPE stays in isolation.'],
+ ['When is a team member told about a zoonotic disease risk?','As soon as it’s suspected',['After the test comes back','Only if they ask','At the next staff meeting'],'People can catch some diseases from patients.']
+]);
+const G_CS=QS([
+ ['How must controlled drugs be stored?','In a securely locked, substantially built cabinet or safe',['On an open shelf in the pharmacy','In an unlocked drawer during the day','In the fridge with vaccines'],'DEA requires secure storage.'],
+ ['When is a controlled drug use logged?','Right away — drug, amount, patient, client, date and initials',['At the end of the day','At the end of the week','Only if it’s a large amount'],'Logs must always match what’s on the shelf.'],
+ ['The controlled drug count doesn’t match the log. What do you do?','Recount with a witness and report it right away — never change the log to match',['Adjust the log so it balances','Ignore small differences','Fix it at the next weekly count'],'Discrepancies must be investigated and reported.'],
+ ['How long must controlled substance records be kept (federal rule)?','At least 2 years',['6 months','1 year','Until the bottle is empty'],'Some states require longer.'],
+ ['How often is a full controlled substance inventory required by the DEA?','At least every 2 years',['Every 10 years','Only when a new vet starts','Never'],'Many clinics and states count far more often.'],
+ ['Can a Schedule II prescription be refilled?','No',['Yes, up to 5 times','Yes, once','Yes, for 6 months'],'Schedule II prescriptions need a new prescription each time.'],
+ ['A controlled drug is stolen. What happens?','The DEA is notified in writing within 1 business day, and a Form 106 follows',['Report it at the next inventory','Tell only the manager','Nothing if it’s a small amount'],'Theft or significant loss must be reported fast.'],
+ ['A dose of a controlled drug is partly wasted. What do you do?','Have the waste witnessed and recorded',['Throw it out quietly','Save it for the next patient','Put it back in the bottle'],'Every mL is accounted for.']
+]);
+// generic versions of CVH SOPs for the starter pack (pack-first lookup finds these before the Cody ones)
+SOPS.push(
+ {t:'Answering the phone',role:'front',steps:[
+  ['Answer with a smile: the clinic name, your name and “How can I help?”','Answer with just “Vet clinic, please hold”'],
+  ['Get the client’s and pet’s names and use them','Skip the names and go straight to booking'],
+  ['Find out what’s going on and screen for emergency signs','Book the first slot without asking why'],
+  ['Offer a specific appointment; if it doesn’t work, offer a second choice','Read off every open slot for the week'],
+  ['Confirm the reason, day and time','Hang up as soon as a time is picked'],
+  ['Ask if there’s anything else and thank them for calling','End the call without a goodbye']]},
+ {t:'Handling a late arrival',role:'front',steps:[
+  ['Call the client when they’re a few minutes late','Wait 30 minutes before calling'],
+  ['Check how far away they are','Cancel as soon as they’re late'],
+  ['Ask the doctor whether they can still be seen','Tell them yes without asking the doctor'],
+  ['If not, reschedule — the same day if possible','Cancel without offering a new time'],
+  ['Explain kindly and note it in the record','Tell them the doctor refused to see them']]},
+ {t:'Taking an emergency phone call',role:'front',steps:[
+  ['Get the client’s and pet’s names','Start with the payment policy'],
+  ['Find out the species and size','Skip size — the team will see it'],
+  ['Ask what happened and what they see now','Just say “come in” and hang up'],
+  ['Ask how long until they arrive','Tell them to come whenever'],
+  ['Get a call-back number in case you’re disconnected','Take only the number on file'],
+  ['Hang up and alert the doctor and team right away','Tell the team when the patient arrives']]},
+ {t:'When an emergency arrives',role:'front',steps:[
+  ['Alert the team and get the patient straight to treatment','Make the client fill out forms first'],
+  ['Take the client to a quiet room','Seat the client in the busy lobby'],
+  ['Do the paperwork with the client in the room','Hold the patient at the desk for paperwork'],
+  ['Let waiting clients know there’s an emergency and a delay','Let waiting clients wonder what’s going on'],
+  ['Call clients booked soon to warn them of the delay','Wait until they arrive to tell them']]},
+ {t:'Checking a client out',role:'front',steps:[
+  ['Wait until the doctor has finished and the visit is complete','Start checkout before the team is done'],
+  ['Ask how the visit went and if all their questions were answered','Hand over the invoice first'],
+  ['Book the next appointment or recheck','Tell them to call when it’s due'],
+  ['Go over the invoice and take payment','Hand over the total without explaining'],
+  ['Thank them and walk them out — the invoice isn’t the last impression','Hand over the receipt and turn back to the computer']]},
+ {t:'An upset client in the lobby',role:'front',steps:[
+  ['Listen without getting defensive','Explain why they’re wrong'],
+  ['Empathize and apologize for their experience','Tell them it isn’t your fault'],
+  ['Repeat back what you heard','Move on before they finish'],
+  ['Move them to a private room and bring in the manager','Keep talking at the front desk'],
+  ['Write it up for the manager the same day','Forget about it once they leave']]},
+ {t:'An abusive phone caller',role:'front',steps:[
+  ['Stay calm and keep your voice low; let them finish','Raise your voice to match theirs'],
+  ['Show you heard them: “I understand you’re upset that…”','Tell them to calm down'],
+  ['Fix what’s in your role — never promise refunds or discounts','Promise a refund to end the call'],
+  ['If the abuse continues, give one calm warning','Hang up without any warning'],
+  ['If it still continues, end the call and say the manager will follow up','Stay on until they hang up'],
+  ['Write it up for the manager the same day','Forget about it once the call ends']]},
+ {t:'Emergency evacuation',role:'front',steps:[
+  ['Leave right away by the nearest safe exit','Grab your belongings first'],
+  ['Help any clients and visitors out','Let visitors find their own way'],
+  ['Go to the clinic’s meeting spot','Wait in your car'],
+  ['Make sure everyone is accounted for and 911 was called','Assume someone else called'],
+  ['People first — only go back for animals when it’s declared safe','Run back in for the boarders'],
+  ['Stay until emergency crews say it’s safe','Go home once you’re out']]},
+ {t:'Admitting a boarder',role:'assistant',steps:[
+  ['Ask how the pet’s been and about any concerns','Take the leash and say goodbye'],
+  ['Get medications, food, feeding times and an emergency contact','Feed whatever is on hand'],
+  ['Check vaccine records are current','Skip vaccines for short stays'],
+  ['Label the kennel and note belongings','Keep the details in your head'],
+  ['Record it all in the patient’s record','Skip the record for boarders']]},
+ {t:'Scanning for a microchip',role:'assistant',steps:[
+  ['Scan the patient at the visit','Scan only stray animals'],
+  ['Scan the whole body — chips can migrate','Scan only between the shoulders'],
+  ['If there’s a chip, check it matches the record','Assume the record is right'],
+  ['If there’s no chip, let the doctor know so it can be offered','Say nothing about microchips'],
+  ['Remind owners to keep their registry contact info current','Tell owners the chip updates itself']]},
+ {t:'Proofing a prescription label',role:'assistant',steps:[
+  ['Check it’s the right patient and client','Check only the drug name'],
+  ['Check the drug, strength and that it’s right for the species','Accept a cat product on a dog’s label'],
+  ['Check the directions match the doctor’s order','Skip the directions if they look fine'],
+  ['Check the quantity and expiration date','Trust the count without checking'],
+  ['Make sure the prescribing doctor is on the label','Leave the doctor’s name off'],
+  ['Controlled drug? Make sure it’s logged before it goes out','Log it after the client leaves']]},
+ {t:'Before anesthesia',role:'tech',steps:[
+  ['Check the anesthesia machine: leak test, oxygen and scavenger','Check the machine after induction'],
+  ['Confirm consent, fasting, meds given at home and all planned procedures','Ask about procedures after the patient is asleep'],
+  ['Weigh the patient and do a pre-anesthetic exam and TPR','Use last visit’s weight'],
+  ['The doctor reviews bloodwork and sets the anesthesia plan','Pick the drugs yourself'],
+  ['Calculate emergency drug doses for this patient','Look up emergency doses during a crisis'],
+  ['Premedicate as ordered and place the IV catheter','Premed right before induction without a catheter'],
+  ['Set out ET tubes, eye lube, warming and monitoring equipment','Find the ET tubes after induction']]},
+ {t:'Induction through recovery',role:'tech',steps:[
+  ['Pre-oxygenate, induce and intubate; inflate the cuff and lube the eyes','Intubate without pre-oxygenating'],
+  ['Connect monitors and start fluids','Start the procedure before monitors are on'],
+  ['Record vitals at least every 5 minutes','Record vitals once at the end'],
+  ['Keep the patient warm','Warm the patient only in recovery'],
+  ['Turn off the gas and keep monitoring as the patient wakes','Leave the room once the gas is off'],
+  ['Deflate the cuff and extubate when the patient swallows','Pull the tube with the cuff inflated'],
+  ['Monitor until sternal, warm and vitals are normal','Stop monitoring at extubation']]},
+ {t:'Throat pack safety (dentals)',role:'tech',steps:[
+  ['Use one pack with a tie or tail that stays outside the mouth','Use loose gauze with no tie'],
+  ['Say out loud: “Throat pack in”','Place it quietly'],
+  ['Mark it on the anesthesia record and the ET tube','Remember it in your head'],
+  ['Before extubating, remove it and check that it came out whole','Extubate first, then look for the pack'],
+  ['Say “Throat pack out” and have a second person confirm','Confirm it yourself, silently']]},
+ {t:'Endotracheal intubation',role:'tech',steps:[
+  ['Choose the tube before induction, plus a size smaller and larger; check the cuff','Grab a tube after induction'],
+  ['Lube the tip and position the patient sternal','Intubate with the patient on its back'],
+  ['See the larynx and pass the tube into the trachea','Push the tube in without seeing the larynx'],
+  ['Confirm placement: chest movement, CO₂ reading and breath sounds','Assume it’s in because it went in easily'],
+  ['Tie the tube in and connect to the machine','Connect without tying it in'],
+  ['Inflate the cuff just enough to seal — don’t overinflate','Inflate the cuff as much as it will take'],
+  ['Disconnect the circuit any time you roll or move the patient','Roll the patient while still connected']]},
+ {t:'Prepping a surgical patient',role:'tech',steps:[
+  ['Let the patient urinate before anesthesia','Prep without a potty break'],
+  ['Start prep once the patient is stable under anesthesia','Clip before induction'],
+  ['Clip a wide margin around the site and vacuum the hair','Clip just the incision line'],
+  ['Scrub from the center outward, never going back over a scrubbed area','Scrub back and forth'],
+  ['Move the patient to surgery without touching the prepped site','Carry the patient by the prepped area'],
+  ['Do the final sterile prep in the surgery suite','Skip the final prep if the first scrub looked clean']]},
+ {t:'Sterilizing surgical packs',role:'tech',steps:[
+  ['Clean and inspect each instrument','Pack instruments without looking'],
+  ['Wrap with a sterilization indicator inside','Wrap without an indicator'],
+  ['Label with indicator tape, contents, date and your initials','Skip the date'],
+  ['Run the autoclave cycle and check the indicators','Skip checking the indicator'],
+  ['Let packs dry completely, then store in a closed, clean space','Store packs while still damp']]},
+ {t:'Controlled substance rules',role:'tech',rules:true,steps:[
+  ['Store controlled drugs securely locked','Keep them in an unlocked drawer during the day'],
+  ['Log every use right away — drug, amount, patient, client, date and initials','Log uses at the end of the week'],
+  ['Have wasted amounts witnessed and recorded','Throw out extra without recording it'],
+  ['Keep controlled-drug records at least 2 years','Shred records after 6 months'],
+  ['Do a full inventory at least every 2 years (DEA)','Inventory only when something seems off'],
+  ['Schedule II prescriptions can’t be refilled','Schedule II can be refilled twice'],
+  ['Report theft or significant loss to the DEA in writing within 1 business day','Report a theft at the next inventory']]},
+ {t:'Workplace safety rules',role:'assistant',rules:true,steps:[
+  ['Get help lifting heavy or large patients','Lift big dogs by yourself to save time'],
+  ['Use a real step stool or ladder','Stand on a rolling chair to reach'],
+  ['Clean spills right away and put out a wet-floor sign','Let spills air-dry'],
+  ['Report every injury or bite to a manager right away','Report injuries only if you see a doctor'],
+  ['Wear protection (lead gown, thyroid shield, badge) for x-rays','Hold patients for x-rays without protection'],
+  ['Know where the safety data sheets are for every chemical','Guess how to handle a chemical spill']]}
+);
+const STARTER_TRACK={
+ front:{t:'Critter Liaison — CSR Training',wks:[[0,'Week 1 — Front desk basics'],[6,'Week 2 — Check-in, checkout & discharge'],[12,'Week 3 — Money, records & tough clients'],[16,'Week 4 — Emergencies & medical basics']],mods:[
+  ['Abbreviations',gTermsCat('abbr'),8],['Answering the phone',gSopOne('Answering the phone'),5],['Phones & messages',gBank('Phones',G_PHONES),6],['Booking appointments',gBank('Scheduling',G_SCHED),6],['Checking in an appointment',gSopOne('Checking in an appointment'),5],['Spelling bee',gTermsCat('spell'),8],
+  ['Checking in a drop-off',gSopOne('Checking in a drop-off'),5],['Late arrivals',gSopOne('Handling a late arrival'),5],['Discharging a patient',gMix(gSopOne('Discharging a patient'),gBank('Discharge',G_DISCH)),6],['Checking a client out',gSopOne('Checking a client out'),5],['CSR Math Camp',gMathRole('front',null,['farm']),5],['Vaccine basics',gBank('Vaccines',G_VAX),6],
+  ['Payments & estimates',gBank('Payments',G_PAY),6],['Records & privacy',gBank('Records',G_RECORDS),5],['Upset & abusive clients',gSopOne(['An upset client in the lobby','An abusive phone caller']),5],['Emergency evacuation',gSopOne('Emergency evacuation'),5],
+  ['Phone calls about sick pets',gMix(gSopOne('Answering a phone call about a sick pet'),gSopOne('Taking an emergency phone call')),6],['When an emergency arrives',gSopOne('When an emergency arrives'),5],['Emergency call questions',gBank('Emergency calls',EMQ),6],['Small animal emergency calls',gCalls('sa'),8],['Toxins every caller asks about',r=>gToxins(r,['Dog','Cat']),8],['Equine emergency calls',gCalls('eq'),6],['Cattle emergency calls',gCalls('cat'),6],['Farm-call intake',gBank('Farm calls',FARM_INTAKE),6],['Horse & cattle terms',gTermsCat('la'),8]]},
+ assistant:{t:'Kennel Crew — Assistant Training',wks:[[0,'Week 1 — Rooms, cleaning & infection control'],[6,'Week 2 — Patients, vitals & drugs'],[12,'Week 3 — Surgery, lab & safety']],mods:[
+  ['Directions & positions',gTermsCat('dir'),8],['Cleaning an exam room',gSopOne('Cleaning an exam room between patients'),5],['Infection control',gBank('Infection control',G_INFECT),6],['Isolation patients',gSopOne('Handling an isolation (parvo-suspect) patient'),5],['Admitting a boarder',gSopOne('Admitting a boarder'),5],['Microchip scanning',gSopOne('Scanning for a microchip'),5],
+  ['Normal vitals',gVitals,8],['Taking a TPR',gSopOne('Taking a TPR'),5],['Common drugs',gBank('Drugs',ASST_DRUGS.filter(x=>!/here\b/.test(x.a))),8],['Proofing a prescription label',gSopOne('Proofing a prescription label'),5],['Toxins',gToxins,6],['Conversions & scripts',gMathRole('assistant'),5],
+  ['Surgery prep & recovery',gBank('Surgery prep',ASST_SURG),8],['Prepping a surgical patient',gSopOne('Prepping a surgical patient'),5],['Lab basics',gBank('Lab',G_LAB.slice(0,6)),6],['Workplace safety',gSopOne('Workplace safety rules'),5],['Equine emergency calls',gCalls('eq'),6]]},
+ tech:{t:'Scrubbed In: The Tech Track',wks:[[0,'Patient care & lab'],[6,'Drugs & controlled substances'],[9,'Anesthesia, surgery & vaccines']],mods:[
+  ['Medical terms',gTermsCat('med'),8],['Taking a TPR',gSopOne('Taking a TPR'),5],['Normal vitals',gVitals,8],['Lab guide',gBank('Lab guide',G_LAB),8],['Running a fecal flotation',gSopOne('Running a fecal flotation'),5],['Infection control',gBank('Infection control',G_INFECT),5],
+  ['Controlled drug log',gSopOne('Logging a controlled drug'),5],['Controlled substance rules',gMix(gSopOne('Controlled substance rules'),gBank('Controlled drugs',G_CS)),6],['Tech Math Camp',gMathRole('tech'),6],['Admitting a surgery patient',gSopOne('Admitting a surgery patient'),5],
+  ['Anesthesia guidelines',gBank('Anesthesia',G_ANES),8],['Before anesthesia',gSopOne('Before anesthesia'),5],['Induction through recovery',gSopOne('Induction through recovery'),5],['Intubation & throat packs',gSopOne(['Endotracheal intubation','Throat pack safety (dentals)']),5],['Sterilizing surgical packs',gSopOne('Sterilizing surgical packs'),5],['Giving a vaccine',gSopOne('Giving a vaccine'),5],['Vaccine guidelines',gBank('Vaccines',G_VAX),8]]}};
+
+// CVH extras (Dec 2026): appended at the end so nobody's saved module progress shifts
+[['front','Week 5 — Emergencies, phones & checkout',[['When an emergency arrives',gSopOne('When an emergency arrives'),5],['Taking an emergency phone call',gSopOne('Taking an emergency phone call'),5],['Answering the phone',gSopOne('Answering the phone'),5],['Checking a client out',gSopOne('Checking a client out'),5],['Emergency evacuation',gSopOne('Emergency evacuation'),5]]],
+ ['assistant','Week 3 — Infection control, medical boarders & safety',[['Infection control',gBank('Infection control',G_INFECT),6],['Admitting a medical boarder',gSopOne('Admitting a medical boarder'),5],['Microchip scanning',gSopOne('Scanning for a microchip'),5],['Proofing a prescription label',gSopOne('Proofing a prescription label'),5],['Workplace safety',gSopOne('Workplace safety rules'),5]]],
+ ['tech','Anesthesia guidelines, surgical prep & lab',[['Anesthesia guidelines',gBank('Anesthesia',G_ANES),8],['Endotracheal intubation',gSopOne('Endotracheal intubation'),5],['Prepping a surgical patient',gSopOne('Prepping a surgical patient'),5],['Sterilizing surgical packs',gSopOne('Sterilizing surgical packs'),5],['Federal controlled-drug rules',gBank('Controlled drugs',G_CS),6],['Running a fecal flotation',gSopOne('Running a fecal flotation'),5]]]
+].forEach(([id,wk,ms])=>{const T=CODY_TRACK[id];T.wks.push([T.mods.length,wk]);T.mods.push(...ms)});
 const LA_MOD=/Equine|Cattle|Horse|Farm-call|Coggins/;
 PATHS.forEach(p=>{const base={mods:p.mods,t:p.t,wks:p.wks},memo={};
-  const raw=k=>soPack==='cody'&&CODY_TRACK[p.id]?CODY_TRACK[p.id][k]:base[k];
+  const raw=k=>{const T=soPack==='cody'?CODY_TRACK:STARTER_TRACK;return T[p.id]?T[p.id][k]:base[k]};
   const view=k=>{if(!SMALL()||k==='t')return raw(k);const key=soPack+':'+k;if(memo[key])return memo[key];
     const ms=raw('mods'),keep=ms.map((m,i)=>LA_MOD.test(m[0])?-1:i).filter(i=>i>=0);
     if(k==='mods')return memo[key]=keep.map(i=>ms[i]);
@@ -2284,7 +2541,13 @@ function paStop(){clearInterval(paT);paT=null}
 function paClock(){paStop();const Z=PA&&PA.z;if(!Z||Z.i>=Z.qs.length||Z.res)return;const q=Z.qs[Z.i];Z.end=Date.now()+(q.type?PA_SECS_TYPE:PA_SECS)*(q.math?2:1)*1000;
   if(typeof window==='undefined'||!document.getElementById)return;paT=setInterval(()=>{const Z2=PA&&PA.z;if(mode!=='path'||!Z2||Z2!==Z||Z.res||PA.view!=='quiz'){paStop();return}const l=Math.max(0,Math.ceil((Z.end-Date.now())/1000)),e=document.getElementById?document.getElementById('paclock'):null;if(e){e.textContent='⏱ '+l+'s';e.classList.toggle('low',l<=5)}if(l<=0){paStop();Z.res='no';Z.pick=-1;Z.timeout=1;paDraw()}},200)}
 const pKey=()=>SMALL()?'cdx-paths-sa':'cdx-paths';
-function paStore(){try{return JSON.parse(localStorage.getItem(pKey())||'{}')}catch(e){return {}}}
+// Module scores are saved by module NAME ("m:<name>"), so adding or reordering modules never shifts anyone's progress.
+// Older phones saved by position; paMig converts those once, using the module list they were saved against.
+const mkey=m=>'m:'+m[0];
+function paMig(st){if(!st||typeof st!=='object')return {};for(const p of PATHS){const o=st[p.id];if(!o||typeof o!=='object'||o._v===2)continue;const ms=p.mods;
+  for(const k of Object.keys(o)){if(/^\d+$/.test(k)){const m=ms[+k];if(m){const kk=mkey(m);o[kk]=Math.max(o[kk]||0,+o[k]||0)}delete o[k]}}o._v=2}return st}
+function paStore(){try{return paMig(JSON.parse(localStorage.getItem(pKey())||'{}'))}catch(e){return {}}}
+const modSc=(st,p,i)=>{const m=p.mods[i];return m?(st&&st[p.id]||{})[mkey(m)]:undefined};
 function paSave(){try{localStorage.setItem(pKey(),JSON.stringify(PA.st))}catch(e){}}
 function progName(){const st=paStore(),a=(typeof avLoad==='function'&&avLoad())||{};return st._name||a.nick||'(no name set)'}
 function progText(){
@@ -2296,14 +2559,14 @@ function progText(){
   try{const k=tStore(),n=TERMS.filter(t=>k[t.t]).length;L.push('Terms known (quiz): '+n+' of '+TERMS.length)}catch(e){}
   for(const p of PATHS){if(p.lv>lv)continue;const s=st[p.id]||{},d=paDone(p);
     L.push('');L.push(p.t+' — '+d+' of '+p.mods.length+' modules'+(d===p.mods.length?' · CERTIFIED ✓':''));
-    p.mods.forEach((m,i)=>{(p.wks||[]).filter(w=>w[0]===i).forEach(w=>L.push('  '+w[1]));const sc=s[i];L.push('  '+(sc>=80?'✓':sc!=null?'•':'–')+' '+(i+1)+'. '+m[0]+(sc>=80?' — '+sc+'%':sc!=null?' — best '+sc+'%, not passed yet':' — not started'))});
+    p.mods.forEach((m,i)=>{(p.wks||[]).filter(w=>w[0]===i).forEach(w=>L.push('  '+w[1]));const sc=s[mkey(m)];L.push('  '+(sc>=80?'✓':sc!=null?'•':'–')+' '+(i+1)+'. '+m[0]+(sc>=80?' — '+sc+'%':sc!=null?' — best '+sc+'%, not passed yet':' — not started'))});
     if(SIGNOFF[p.id]){const so=soStore()[p.id]||{},[n,t]=soCount(p.id);L.push('  Trainer sign-off: '+n+' of '+t);SIGNOFF[p.id].forEach((sec,si)=>{const k=sec[1].filter((x,ii)=>so[si+'.'+ii]&&laOK(x)).length;L.push('    '+sec[0]+': '+k+'/'+sec[1].filter(laOK).length)})}
   }
   L.push('');L.push('✓ passed   • tried   – not started');
   return L.join('\n');
 }
 function pathsStart(r){const st=paStore();PA={r,st,view:'list',name:st._name||'',clinic:st._clinic||''};paDraw()}
-const paDone=(p)=>{let st=PA&&PA.st;if(!st)try{st=JSON.parse(localStorage.getItem(pKey())||'{}')}catch(e){st={}}return p.mods.filter((m,i)=>(st[p.id]||{})[i]>=80).length};
+const paDone=(p)=>{const st=(PA&&PA.st)||paStore();return p.mods.filter((m,i)=>modSc(st,p,i)>=80).length};
 function paDraw(){
   let h='';const _pz=PA&&PA.view==='quiz'&&PA.z;if(_pz&&_pz.i<_pz.qs.length&&!_pz.res&&!_pz.end)paClock();
   if(PA.view==='list'){
@@ -2317,7 +2580,7 @@ function paDraw(){
   }else if(PA.view==='path'){
     const p=PA.p,st=PA.st[p.id]||{},d=paDone(p);
     h+=`<div class="row" style="justify-content:flex-start;margin:0 0 10px"><button class="btn" data-a="paback">← All paths</button></div><div class="mq"><span class="tag">${d} of ${p.mods.length} done</span><p>${p.t}</p></div><ol class="mods">`;
-    h+=p.mods.map((m,i)=>{const sc=st[i],pass=sc>=80,open=isMgr()||i===0||(st[i-1]>=80);return `${(p.wks||[]).filter(w=>w[0]===i).map(w=>'<li class="wkh">'+w[1]+'</li>').join('')}<li><button data-pm="${i}" ${open?'':'disabled'} class="${pass?'pass':''}"><b>${i+1}. ${m[0]}</b><span>${pass?'Passed · '+sc+'%':sc!=null?'Best '+sc+'% — need 80%':open?m[2]+' questions':'Locked'}</span></button></li>`}).join('')+'</ol>';
+    h+=p.mods.map((m,i)=>{const sc=st[mkey(m)],pass=sc>=80,open=isMgr()||i===0||(st[mkey(p.mods[i-1])]>=80);return `${(p.wks||[]).filter(w=>w[0]===i).map(w=>'<li class="wkh">'+w[1]+'</li>').join('')}<li><button data-pm="${i}" ${open?'':'disabled'} class="${pass?'pass':''}"><b>${i+1}. ${m[0]}</b><span>${pass?'Passed · '+sc+'%':sc!=null?'Best '+sc+'% — need 80%':open?m[2]+' questions':'Locked'}</span></button></li>`}).join('')+'</ol>';
     if(d===p.mods.length)h+='<div class="row"><button class="btn solid" data-a="pacert">View certificate</button></div>';
     if(SIGNOFF[p.id]){const [n,t]=soCount(p.id);h+=`<div class="row"><button class="btn" data-a="pasign">✍️ Trainer sign-off — ${n} of ${t}</button></div>`}
   }else if(PA.view==='sign'){
@@ -2366,7 +2629,7 @@ function pathsAct(d){
   if(d.pq!=null&&!Z.res){paStop();const i=+d.pq;Z.pick=i;if(Z.qs[Z.i].ch[i]===Z.qs[Z.i].a){Z.right++;Z.res='ok';kib(1)}else Z.res='no';return paDraw()}
   if(d.a==='patype'&&!Z.res){const el=document.getElementById('patype'),v=((el&&el.value)||'').trim();if(!v){if(el)el.focus();return}paStop();const Q=Z.qs[Z.i];Z.typed=v;if((Q.acc||[abbrNorm(Q.a)]).includes(abbrNorm(v))){Z.right++;Z.res='ok';kib(1)}else Z.res='no';return paDraw()}
   if(d.a==='panext'&&Z.res){Z.i++;Z.res=null;Z.pick=null;Z.timeout=0;Z.typed='';Z.end=0;
-    if(Z.i>=Z.qs.length){const sc=Math.round(Z.right/Z.qs.length*100),st=PA.st[PA.p.id]=PA.st[PA.p.id]||{};st[Z.m]=Math.max(st[Z.m]||0,sc);paSave();
+    if(Z.i>=Z.qs.length){const sc=Math.round(Z.right/Z.qs.length*100),st=PA.st[PA.p.id]=PA.st[PA.p.id]||{};{const mk=mkey(PA.p.mods[Z.m]);st[mk]=Math.max(st[mk]||0,sc);st._v=2}paSave();
       const mg=sc>=80?kibOnce('mod:'+PA.p.id+':'+PA.p.mods[Z.m][0],25,'Passed: '+PA.p.mods[Z.m][0]):0;Z.gain=mg;
       if(paDone(PA.p)===PA.p.mods.length&&sc>=80&&!KIB.once['cert:'+PA.p.id]){const nx=PA.p.lv+1;PA.gain=kibOnce('cert:'+PA.p.id,100,'Certified: '+PA.p.t);PA.gold=goldCheck();avHeader();say(nx<=2?'Level up! You’re now '+TRACK[nx]+' 🎉':'Scrubbed In complete!',1);roleChip();document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('locked',(TAB_LV[b.dataset.m]||0)>myLevel()));PA.view='lvl';return paDraw()}else say(sc>=80?'Module passed!':'')}
     return paDraw()}
@@ -2379,17 +2642,20 @@ const TRACK=['Critter Liaison','Kennel Crew','Scrubbed In: The Tech Track'];
 const TAB_LV={paint:1,dx:2,lab:1};
 let rolePick=false;
 function myRole(){try{return localStorage.getItem('cdx-role')}catch(e){return null}}
-function certified(id){try{if(typeof KIB!=='undefined'&&KIB.once&&KIB.once['cert:'+id])return true;const st=JSON.parse(localStorage.getItem(pKey())||'{}')[id]||{},p=PATHS.find(x=>x.id===id);return p.mods.every((m,i)=>(st[i]||0)>=80)}catch(e){return false}}
+function certified(id){try{if(typeof KIB!=='undefined'&&KIB.once&&KIB.once['cert:'+id])return true;const all=paStore(),p=PATHS.find(x=>x.id===id);return p.mods.every((m,i)=>(modSc(all,p,i)||0)>=80)}catch(e){return false}}
 /* Manager mode: PIN-protected preview that unlocks every tab, module and level (honor-system until real logins) */
 /* Clinic setup: names a manager can change without editing the app. Swapped into every screen as it's drawn. */
 const CFG_DEF={name:'Cody Veterinary Hospital',software:'Pulse',pharmacy:'Covetrus',payplan:'Cherry',pin:'4321'};
-let CFG=(()=>{try{return Object.assign({},CFG_DEF,JSON.parse(localStorage.getItem('cdx-cfg')||'{}'))}catch(e){return Object.assign({},CFG_DEF)}})();
+// a brand-new clinic starts blank; blanks read as neutral wording until the manager fills them in
+const CFG_NEW={name:'',software:'',pharmacy:'',payplan:''},CFG_BLANK={software:'the practice software',pharmacy:'our online pharmacy',payplan:'a payment plan'};
+let CFG=(()=>{try{const raw=localStorage.getItem('cdx-cfg'),legacy=raw||localStorage.getItem('cdx-role')||localStorage.getItem('cdx-kib');return Object.assign({},CFG_DEF,legacy?{}:CFG_NEW,JSON.parse(raw||'{}'))}catch(e){return Object.assign({},CFG_DEF,CFG_NEW)}})();
 function cfgSave(){try{localStorage.setItem('cdx-cfg',JSON.stringify(CFG))}catch(e){}}
 const MGR_PIN_DEF='4321';const mgrPin=()=>String(CFG.pin||MGR_PIN_DEF);
 function cfgPairs(){const P=[];if(CFG.name&&CFG.name!==CFG_DEF.name){P.push([/Cody Veterinary Hospital/g,CFG.name]);P.push([/Cody Vet\b/g,CFG.name])}
-  if(CFG.software&&CFG.software!==CFG_DEF.software)P.push([/\bPulse\b/g,CFG.software]);
-  if(CFG.pharmacy&&CFG.pharmacy!==CFG_DEF.pharmacy)P.push([/\bCovetrus\b/g,CFG.pharmacy]);
-  if(CFG.payplan&&CFG.payplan!==CFG_DEF.payplan)P.push([/\bCherry\b/g,CFG.payplan]);return P}
+  const v=k=>CFG[k]||CFG_BLANK[k];
+  if(v('software')!==CFG_DEF.software)P.push([/\bPulse\b/g,v('software')]);
+  if(v('pharmacy')!==CFG_DEF.pharmacy)P.push([/\bCovetrus\b/g,v('pharmacy')]);
+  if(v('payplan')!==CFG_DEF.payplan)P.push([/\bCherry\b/g,v('payplan')]);return P}
 // swap clinic names into text exactly once per piece of text (never re-swap our own output — that used to grow forever)
 const CFG_DONE=typeof WeakMap!=='undefined'?new WeakMap():null;
 function cfgSwap(root){const P=cfgPairs();if(!P.length||!root)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;
@@ -2405,20 +2671,20 @@ function vetCat(size){const S=STK.cat,c='#ff2e7e',AQc='#00d1c1',st=d=>`<path d="
 let CFGMSG='';
 function cfgDraw(){
   const f=(id,label,val,help,type)=>`<label class="cfgf"><span>${label}</span><input id="${id}" type="${type||'text'}" value="${soEsc(String(val||''))}" ${type==='tel'?'inputmode="numeric" maxlength="8"':''}><small>${help}</small></label>`;
-  let h=`<div class="cfgbox"><h2>⚙️ Clinic setup</h2>${CFGMSG?`<p class="acmsg">${soEsc(CFGMSG)}</p>`:''}<p class="fine">These change the wording your team sees everywhere in VetPawzzle on this phone. Leave a box as it is to keep the Cody wording.</p>`;
-  h+=f('cfg-name','Clinic name',CFG.name,'Replaces “Cody Veterinary Hospital” in scripts and SOPs.');
-  h+=f('cfg-sw','Practice software',CFG.software,'Replaces “Pulse”.');
-  h+=f('cfg-ph','Online pharmacy',CFG.pharmacy,'Replaces “Covetrus”.');
-  h+=f('cfg-pp','Payment plan',CFG.payplan,'Replaces “Cherry”.');
+  let h=`<div class="cfgbox"><h2>⚙️ Clinic setup</h2>${CFGMSG?`<p class="acmsg">${soEsc(CFGMSG)}</p>`:''}<p class="fine">These change the wording your team sees everywhere in VetPawzzle on this phone. Fill these in once and your clinic’s names show up in every script and SOP.</p>`;
+  h+=f('cfg-name','Clinic name',CFG.name,'Shows up in phone scripts and SOPs.');
+  h+=f('cfg-sw','Practice software',CFG.software,'Like Pulse, AVImark, Cornerstone or ezyVet.');
+  h+=f('cfg-ph','Online pharmacy',CFG.pharmacy,'Like Covetrus or Vetsource. Leave blank if you don’t have one.');
+  h+=f('cfg-pp','Payment plan',CFG.payplan,'Like Cherry, CareCredit or Scratchpay.');
   h+=`<div class="cfgf"><span>Clinic type</span><div class="roles">${[['small','🐶🐱 Small animal'],['mixed','🐶🐱🐴🐄 Mixed animal']].map(([k,l])=>`<button data-clinic="${k}" class="${CLINIC===k?'on':''}">${l}</button>`).join('')}</div><small>Small animal hides horse and cattle content. Each type keeps its own progress.</small></div>`;
-  h+=`<div class="cfgf"><span>SOP content</span><div class="roles">${[['cody','Our clinic’s SOPs (Cody)'],['starter','Starter SOPs (any clinic)']].map(([k,l])=>`<button data-sp="${k}" class="${soPack===k?'on':''}">${l}</button>`).join('')}</div><small>Starter SOPs avoid Cody-only details like doctor names and booking rules.</small></div>`;
+  if(isCVH())h+=`<div class="cfgf"><span>SOP content</span><div class="roles">${[['cody','Our clinic’s SOPs (Cody)'],['starter','Starter SOPs (any clinic)']].map(([k,l])=>`<button data-sp="${k}" class="${soPack===k?'on':''}">${l}</button>`).join('')}</div><small>Starter is what other clinics get: no Cody-only details like doctor names or booking rules. Switching here only changes this phone (SOPs and training tracks) — your team stays on Cody’s.</small></div>`;
   h+=`<div class="cfgf"><span>Your clinic’s SOPs</span><small>Paste your own SOPs. Your team gets them as “put it in order” and “what’s next?” puzzles, mixed with the SOPs above.</small>${CSOPS.length?'<ul class="csl">'+CSOPS.map(x=>`<li><div><b>${soEsc(x.t)}</b><small>${soEsc(RLAB[x.role]||x.role)} · ${x.steps.length} steps</small></div><button class="btn" data-csed="${soEsc(x.id)}">Edit</button></li>`).join('')+'</ul>':'<p class="fine" style="margin:8px 0">None yet.</p>'}<div class="row" style="justify-content:flex-start"><button class="btn solid" data-csed="new">＋ Add an SOP</button></div></div>`;
   {const B=basePack(),nh=B.filter(x=>HSOPS.includes(x.t)).length;
    h+=`<details class="cfgf bsl" ${BSL_OPEN?'open':''}><summary><span>Built-in SOPs</span> <small>${B.length-nh} on${nh?` · ${nh} hidden`:''} · tap to change</small></summary><small>Hide any that don’t fit your clinic, or tap <b>Customize</b> to copy one into your own SOPs and change the steps. The original is hidden when you save your version.</small><ul class="csl">${B.map((x,i)=>{const off=HSOPS.includes(x.t);return `<li class="${off?'off':''}"><div><b>${soEsc(x.t)}</b><small>${soEsc(RLAB[x.role]||x.role)}${x.rules?' · rules':''}${off?' · hidden':''}</small></div><span class="bsb">${x.rules?'':`<button class="btn" data-bcust="${i}">Customize</button>`}<button class="btn ${off?'solid':''}" data-bhide="${i}">${off?'Show':'Hide'}</button></span></li>`}).join('')}</ul></details>`}
   if(HQ.size)h+=`<div class="cfgf"><span>Hidden questions</span><small>${HQ.size} question${HQ.size===1?'':'s'} hidden for your clinic with 🚩 Flag this.</small><div class="row" style="justify-content:flex-start"><button class="btn" data-a="hqclear">Show them all again</button></div></div>`;
   if(typeof ME!=='undefined'&&ME&&ME.is_manager&&MYCLINIC){const on=((MYCLINIC.settings||{}).alerts||'on')!=='off';h+=`<div class="cfgf"><span>Training emails</span><div class="roles"><button data-alerts="on" class="${on?'on':''}">📧 Email me</button><button data-alerts="off" class="${on?'':'on'}">Off</button></div><small>Managers get an email when someone finishes a training week. Everything also shows under Recent activity in the Team dashboard.</small></div>`}
   h+=f('cfg-pin','Manager PIN',CFG.pin,'4–8 digits. Needed to turn on Manager mode on this phone.','tel');
-  h+=`<div class="row"><button class="btn solid" data-a="cfgsave">Save setup</button><button class="btn" data-a="cfgreset">Back to Cody defaults</button></div><div class="row"><button class="btn" data-a="cfgdone">← Done</button></div></div>`;
+  h+=`<div class="row"><button class="btn solid" data-a="cfgsave">Save setup</button><button class="btn" data-a="cfgreset">Back to defaults</button></div><div class="row"><button class="btn" data-a="cfgdone">← Done</button></div></div>`;
   stage.innerHTML=h;
 }
 let CSED=null,BSL_OPEN=false;
@@ -2444,6 +2710,7 @@ function roleDraw(){
   else h+=`<div class="clinicpick"><h3>Manager or trainer?</h3><div class="roles"><button data-mgr="1" class="${isMgr()?'on':''}">${isMgr()?'🔑 Manager mode is ON — tap to turn off':'🔑 Manager mode'}</button>${isMgr()?'<button data-cfg="1">⚙️ Clinic setup</button>':''}</div><p class="fine">${isMgr()?'Every tab, module and level is unlocked on this phone. Turn it off to see exactly what your role sees.':'Unlocks everything to preview and test. Needs the manager PIN.'}</p></div>`;
   h+=isMgr()?`<div class="clinicpick"><h3>What kind of clinic?</h3><div class="roles">${[['small','🐶🐱 Small animal'],['mixed','🐶🐱🐴🐄 Mixed animal']].map(([k,l])=>`<button data-clinic="${k}" class="${CLINIC===k?'on':''}">${l}</button>`).join('')}</div><p class="fine">${SMALL()?'Dogs, cats & pocket pets only — horse and cattle questions are hidden.':'Dogs, cats, horses & cattle.'} Each setting keeps its own training progress.</p></div>`:`<p class="fine" style="text-align:center;margin-top:16px">Clinic: <b>${SMALL()?'🐶🐱 Small animal':'🐶🐱🐴🐄 Mixed animal'}</b> · set by your manager</p>`;
   if(!(typeof ME!=='undefined'&&ME&&ME.clinic_id))h+='<p class="fine">Sign in and join your clinic so your manager can confirm your role.</p>';
+  if(!(typeof ME!=='undefined'&&ME&&ME.clinic_id))h+=`<p class="fine" style="text-align:center;margin-top:14px"><button class="linkbtn" data-ac="demo">👀 See a demo clinic’s team dashboard</button></p>`;
   h+=`<div class="legal"><p>⚕️ <b>Training only — not veterinary medical advice.</b> Always follow your clinic’s veterinarians and protocols.</p><p><a href="${LEGAL_URL}" target="_blank" rel="noopener">Privacy &amp; terms</a> · <button class="linkbtn" data-a="erasephone">Erase data on this phone</button></p></div>`;
   stage.innerHTML=h;
 }
@@ -2807,13 +3074,13 @@ function escExit(){if(!ES||ES.state!=='play'||ES.busy||ES.q)return;
 const RUSH_EV={
 front:[
  {e:'📞',t:'Dog ate a bag of grapes 20 min ago',p:3,s:14,q:'The owner is on the phone. What do you do?',a:'Get weight, amount and time, have them come in now, alert the doctor',w:['Tell them grapes are only a problem in large amounts, so watch at home tonight','Have them give hydrogen peroxide at home first, then call back with an update','Book the first appointment tomorrow and have them bring the empty bag along'],why:'Grapes and raisins can cause kidney failure. How much and the dog’s size matter, and the doctor decides — get the details and get them in fast.',f:'The owner hung up and drove to the ER across town.'},
- {e:'🚪',t:'Walk-in: male cat straining, no urine',p:3,s:12,q:'He’s crying in the carrier. What do you do?',a:'Take him straight back and alert the doctor — he may be blocked',w:['Check him in quickly, then seat them for the next open exam room','Ask for a fresh urine sample before the doctor sees him','Book a same-day appointment this afternoon — likely a UTI'],why:'A blocked male cat can die within hours. Paperwork can wait.',f:'The cat was still in the lobby when he collapsed.'},
+ {e:'🚪',t:'Walk-in: male cat straining, no urine',p:3,s:12,q:'He’s crying in the carrier. What do you do?',a:'Take him straight back and alert the doctor — he may be blocked',w:['Check him in quickly, then seat them for the next open exam room','Ask for a fresh urine sample before the doctor sees him','Book a same-day appointment this afternoon — likely a UTI'],why:'A blocked male cat can die within hours. Paperwork can wait — then get the history: has this happened before, crystals or a UTI, how long, and what food he’s on.',f:'The cat was still in the lobby when he collapsed.'},
  {e:'🚑',t:'Dog hit by a car — owner carrying it in',p:3,s:10,q:'They’re coming through the door. What do you do?',a:'Call the doctor and a tech and take the dog straight back',w:['Get a quick history and weight at the desk, then call for a tech','Put them in the first open exam room and let the doctor know','Give them the nearest ER’s address since we’re fully booked'],why:'Trauma goes straight back. Triage the sickest patient first.',f:'The dog waited in the lobby — the doctor is not happy.'},
  {e:'💳',t:'Checkout: $850 bill, client can’t pay today',p:1,s:34,q:'What do you offer?',a:'Go over card, check, CareCredit or Cherry; ask the manager about a hold',w:['Explain payment is due at time of service and ask them to call family','Set up a payment plan yourself for half today, half next month','Let them go home and add it to their account balance'],why:'Know every payment option, and let the manager decide on held checks or cards.',f:'The client left without paying and nobody set up a plan.'},
- {e:'💊',t:'Refill request: carprofen for an old Lab',p:1,s:36,q:'What do you do?',a:'Send the request to the doctor and tell them when to expect it',w:['Check the record — if it was filled before, refill the same amount','Fill it now and have the doctor sign off at the end of the day','Tell them to bring the dog in, since refills always need an exam'],why:'Refills need a doctor’s okay — NSAIDs especially, since they need current bloodwork in many cases.',f:'The client called back angry — nobody got back to them.'},
+ {e:'💊',t:'Refill request: carprofen for an old Lab',p:1,s:36,q:'What do you do?',a:'Send the request to the doctor and tell them when to expect it',w:['Check the record — if it was filled before, refill the same amount','Fill it now and have the doctor sign off at the end of the day','Tell them to bring the dog in, since refills always need an exam'],why:'Refills need a doctor’s okay — NSAIDs especially, since they need current bloodwork in many cases.',f:'The client called back angry — nobody got back to them.',cvh:{a:'If it’s been given before and we’ve seen the dog this year, refill it until the next yearly exam — otherwise send it to the doctor',w:['Send every NSAID refill to the doctor, even with a recent exam','Fill it now and have the doctor sign off at the end of the day','Tell them to bring the dog in, since refills always need an exam'],why:'With a history of the drug and an exam within the year, no doctor is needed — refill until the next yearly is due.'}},
  {e:'😠',t:'Client yelling about a 40-minute wait',p:2,s:22,q:'The lobby is full. What do you do?',a:'Apologize, give an honest update and offer to reschedule',w:['Explain the doctor had an emergency and ask them to please be patient','Offer a discount on today’s visit so they’ll stay calm','Move them ahead of the next appointment so they’re seen sooner'],why:'Stay calm, acknowledge, give real information, and get them out of the lobby if needed.',f:'They left a 1-star review from the parking lot.'},
  {e:'📞',t:'Non-client wants to drop off a limping dog',p:1,s:32,q:'What do you tell them?',a:'Explain drop-offs are for clients and offer the soonest appointment',w:['Take the drop-off and tell them you’ll call when the doctor’s free','Accept it if they leave a card on file and fill out the drop-off form','Tell them to come in at the end of the day for a quick look'],why:'Drop-offs are for clients we know. And we never promise a time.',f:'They were left on hold and hung up.'},
- {e:'📞',t:'Client asks for a Benadryl dose for their dog',p:1,s:30,q:'What do you do?',a:'Don’t give a dose — take a message for the doctor or book an appointment',w:['Give the standard 1 mg per pound dose and tell them to call if it’s worse','Pull up the dog’s last weight and calculate a dose from that','Tell them it’s safe over the counter and to follow the box'],why:'Only the doctor gives medical advice or doses.',f:'The client gave a guess-dose at home.'},
+ {e:'📞',t:'Client asks for a Benadryl dose for their dog',p:1,s:30,q:'What do you do?',a:'Don’t give a dose — take a message for the doctor or book an appointment',w:['Give the standard 1 mg per pound dose and tell them to call if it’s worse','Pull up the dog’s last weight and calculate a dose from that','Tell them it’s safe over the counter and to follow the box'],why:'Only the doctor gives medical advice or doses.',f:'The client gave a guess-dose at home.',cvh:{a:'If they’re a current, active client, you can give the 1 mg per pound dose',w:['Don’t give any dose — always take a message','Give the 1 mg per pound dose to anyone who calls','Tell them it’s safe over the counter and to follow the box'],why:'For current, active clients, the doctors allow the 1 mg/lb Benadryl dose. Anyone else needs a doctor.'}},
  {e:'📋',t:'Drop-off: dog vomiting since morning, owner has to work',p:2,s:22,q:'What do you do?',a:'Have them fill out the drop-off form — and don’t promise a time',w:['Have them fill out the drop-off form and tell them it’ll be done by noon','Take a quick history verbally and call them for permission later','Ask them to come back after work since the doctor is booked'],why:'The drop-off form gets the history and permission up front. We’ll get to them by triage, not by clock.',f:'The owner left without signing anything — no history, no permission.'},
  {e:'🤧',t:'New kitten sneezing with goopy eyes',p:2,s:20,q:'The lobby is full of other pets. What do you do?',a:'Move them straight into an exam room — it may be contagious',w:['Check them in and ask them to keep the carrier closed in the lobby','Wipe down the lobby chair after they leave','Ask them to wait in the car until the doctor is ready'],why:'Possibly contagious patients skip the lobby.',f:'The kitten sat in the lobby next to a puppy.'},
  {e:'🦷',t:'Owner says their dog bit the groomer yesterday',p:2,s:24,q:'They’re here for a rabies vaccine. What do you do?',a:'Hold the vaccine and tell the doctor about the bite first',w:['Give the rabies vaccine now since it’s due — that covers the bite','Note it in the record and let the doctor read it at the visit','Tell them to report it to the groomer’s insurance'],why:'Bites trigger rabies rules. The doctor decides what happens next.',f:'The vaccine was given before the doctor heard about the bite.'},
@@ -2851,7 +3118,7 @@ tech:[
 const RUSH_SECS=90,RUSH_LIVES=3,RUSH_EXTRA=6,RUSH_SLOW=1.6; // extra seconds on every card
 let RU=null,rushT=null;
 function rushStop(){clearInterval(rushT);rushT=null}
-function rushPool(){const lv=myLevel(),src=lv>=2?[...RUSH_EV.tech,...RUSH_EV.assistant.filter(e=>e.p>=2)]:lv>=1?[...RUSH_EV.assistant,...RUSH_EV.front.filter(e=>e.p===3)]:[...RUSH_EV.front];return src.filter(e=>!(e.la&&SMALL()))}
+function rushPool(){const lv=myLevel(),src=lv>=2?[...RUSH_EV.tech,...RUSH_EV.assistant.filter(e=>e.p>=2)]:lv>=1?[...RUSH_EV.assistant,...RUSH_EV.front.filter(e=>e.p===3)]:[...RUSH_EV.front];return src.filter(e=>!(e.la&&SMALL())).map(e=>soPack==='cody'&&e.cvh?Object.assign({},e,e.cvh):e)}
 function rushStart(r){
   rushStop();RU={r,deck:shuffle(r,rushPool()),cards:[],open:null,score:0,lives:RUSH_LIVES,done:false,started:false,t0:0,left:RUSH_SECS,next:0,log:[],handled:0,best:(()=>{try{return +localStorage.getItem('cdx-rushbest-'+myLevel())||0}catch(_){return 0}})()};
   rushDraw();
@@ -2950,10 +3217,10 @@ const CFCASES=[
 ]},
 {id:'whiskers',role:'front',pet:'🐱',name:'Whiskers',sub:'new kitten from the shelter',steps:[
  {n:'A new client calls to book their shelter kitten’s first visit.',q:'What do you ask them to bring?',o:[
-  ['Shelter vaccine records and a stool sample',1,0,0,'The doctor won’t repeat shots unnecessarily, and the fecal can run at the visit.'],
+  ['Shelter vaccine and medical records',1,0,0,'The doctor won’t repeat shots unnecessarily.'],
   ['Nothing — we’ll just start the vaccines over',0,5,15,'The owner paid for shots the kitten had already had.'],
   ['Just the adoption paperwork',0,0,10,'No vaccine history — the doctor had to call the shelter.'],
-  ['A list of the food they’re feeding',0,0,10,'Useful, but you missed the records and the fecal.']]},
+  ['A list of the food they’re feeding',0,0,10,'Useful, but you missed the records.']]},
  {n:'Whiskers arrives sneezing, with goopy eyes. The lobby has a new puppy waiting.',q:'Where do they go?',o:[
   ['Straight into an exam room',1,0,0,'Contagious patients skip the lobby.'],
   ['The far corner of the lobby',0,15,0,'Upper respiratory infections spread through the air.','spread'],
@@ -3016,12 +3283,12 @@ const CFCASES=[
 ]},
 {id:'duke',role:'assistant',pet:'🐕',name:'Duke',sub:'7-year-old lab · dental day',steps:[
  {n:'Duke is dropped off at 7:30 for a dental under anesthesia.',q:'What do you confirm with the owner?',o:[
-  ['Last meal, today’s meds and a phone number',1,0,0,'Fasted since 8 pm, no meds this morning. You’re set.'],
+  ['Last meal, today’s meds and a phone number — then a tech goes over the rest of the paperwork',1,0,0,'Fasted since 8 pm, no meds this morning. A tech covers the rest. You’re set.'],
   ['Just that they signed the estimate',0,10,0,'You didn’t know he ate breakfast.','ate'],
   ['What time they want to pick him up',0,5,5,'Don’t promise times before surgery.'],
   ['Whether he likes treats',0,5,0,'Not what matters before anesthesia.']]},
  {if:'ate',n:'In treatment, Duke’s owner calls: “I gave him a little breakfast, is that okay?”',q:'What do you do?',o:[
-  ['Tell the doctor before anything else happens',1,0,0,'The doctor pushed Duke to later in the day.'],['Nothing — it was small',0,15,0,'Food in the stomach raises the risk under anesthesia.'],['Cancel the dental yourself',0,0,10,'That’s the doctor’s call.'],['Give him water to wash it down',0,10,0,'No.']]},
+  ['Ask how much and what time, then tell the doctor before anything else happens',1,0,0,'Two bites of kibble at 6:30. The doctor pushed Duke to later in the day.'],['Nothing — it was small',0,15,0,'Food in the stomach raises the risk under anesthesia.'],['Cancel the dental yourself',0,0,10,'That’s the doctor’s call.'],['Give him water to wash it down',0,10,0,'No.']]},
  {n:'The doctor orders pre-anesthetic bloodwork.',q:'When is it run?',o:[
   ['Now, before any drugs',1,0,0,'Results are back before premeds.'],
   ['After he’s under, to save time',0,15,0,'The point is to find problems before anesthesia.'],
@@ -3408,7 +3675,7 @@ function sdGens(lv){const role=['front','assistant','tech'][lv],p=PATHS.find(x=>
   for(const m of (p?p.mods:[]))g.push(m[1]);
   const evs=RUSH_EV[role].filter(e=>!(e.la&&SMALL())),rq=r=>sdRushQ(pick(r,evs))(r);g.push(rq,rq,rq);
   g.push(sdCaseQ(lv),sdCaseQ(lv));
-  if(!SMALL()){const bru=TRAVEL_DOCS.filter(q=>/brucell|trich/i.test(q.q+q.a+q.why)),bg=gBank('Brucellosis',bru);g.push(bg,bg)}
+  if(!SMALL()&&soPack==='cody'){const bru=TRAVEL_DOCS.filter(q=>/brucell|trich/i.test(q.q+q.a+q.why)),bg=gBank('Brucellosis',bru);g.push(bg,bg)}
   return g}
 // difficulty climbs: your level first, then the next level up, then everything incl. the lab
 function sdTier(n){return n<5?0:n<12?1:2}
@@ -3664,6 +3931,7 @@ function applyClinic(){
     const st=MYCLINIC.settings||{};let ch=false;['software','pharmacy','payplan'].forEach(k=>{if(st[k]&&st[k]!==CFG[k]){CFG[k]=st[k];ch=true}});
     if(MYCLINIC.name&&MYCLINIC.name!==CFG.name){CFG.name=MYCLINIC.name;ch=true}
     if(ch)cfgSave();
+    {const pk=st.pack||(/cody vet/i.test(MYCLINIC.name||'')?'cody':'starter');let pin=null;try{pin=localStorage.getItem('cdx-packpin')}catch(_){}if(!pin&&pk!==soPack){soPack=pk;lsSet('cdx-pack',pk)}}
     if(Array.isArray(st.sops)&&JSON.stringify(st.sops)!==JSON.stringify(CSOPS))csopsSet(st.sops);
     if(Array.isArray(st.hidden_sops)&&JSON.stringify(st.hidden_sops)!==JSON.stringify(HSOPS))hsopsSet(st.hidden_sops);
     if(Array.isArray(st.hidden_q)&&JSON.stringify(st.hidden_q)!==JSON.stringify([...HQ]))hqSet(st.hidden_q);
@@ -3673,7 +3941,7 @@ function syncSnap(){const o={};SYNC_KEYS.forEach(k=>{const v=lsGet(k);if(v!=null
 function syncSummary(){
   const lv=myLevel(),out={name:ME&&ME.display_name,role:lsGet('cdx-role'),level:lv,kib:KIB.n,golden:KIB.g||0,paths:[],at:new Date().toISOString()};
   try{for(const p of PATHS){if(p.lv>lv)continue;const so=SIGNOFF[p.id]?soCount(p.id):null;out.paths.push({id:p.id,t:p.t,done:paDone(p),total:p.mods.length,cert:certified(p.id),so})}}catch(e){}
-  try{const st=paStore(),stuck=[];for(const p of PATHS){if(p.lv>lv)continue;p.mods.forEach((m,i)=>{const sc=(st[p.id]||{})[i];if(sc!=null&&sc<80)stuck.push({t:m[0],best:sc})})}out.stuck=stuck.slice(0,5)}catch(e){}
+  try{const st=paStore(),stuck=[];for(const p of PATHS){if(p.lv>lv)continue;p.mods.forEach((m,i)=>{const sc=modSc(st,p,i);if(sc!=null&&sc<80)stuck.push({t:m[0],best:sc})})}out.stuck=stuck.slice(0,5)}catch(e){}
   try{out.text=progText()}catch(e){}
   return out;
 }
@@ -3752,24 +4020,36 @@ async function dashLoad(quiet){
   DASH.rows=(ps||[]).map(p=>({p,g:by[p.id]||null})).sort((a,b)=>(b.p.is_manager-a.p.is_manager)||a.p.display_name.localeCompare(b.p.display_name));
   dashDraw();
 }
-function ago(t){if(!t)return 'never';const m=Math.round((Date.now()-new Date(t))/60000);return m<2?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' hr ago':Math.round(m/1440)+' days ago'}
+function ago(t){if(!t)return 'never';const m=Math.round((Date.now()-new Date(t))/60000);return m<2?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' hr ago':(d=>d===1?'1 day ago':d+' days ago')(Math.round(m/1440))}
+/* Demo clinic for sales calls: sample staff and progress, no account or server needed */
+function demoDash(){const P=PATHS.map(p=>({t:p.t,total:p.mods.length})),M=(i,done,cert,so)=>({t:P[i].t,total:P[i].total,done:Math.min(done,P[i].total),cert:!!cert,so}),hr=3600e3,now=Date.now(),at=h=>new Date(now-h*hr).toISOString();
+  const mk=(id,name,role,mgr,kib,golden,paths,stuck,h)=>({p:{id,display_name:name,role,is_manager:mgr},g:{updated_at:at(h),summary:{kib,golden,paths,stuck}}});
+  DASH={demo:1,busy:false,err:'',open:{},rows:[
+    mk('d1','Jordan M.','front',true,4820,2,[M(0,99,1,[15,15]),M(1,99,1,[50,50]),M(2,99,1,[37,37])],[],1),
+    mk('d2','Kayla R.','front',false,1240,0,[M(0,11)],[{t:'Payments & estimates',best:70},{t:'Booking appointments',best:75}],0.3),
+    mk('d3','Marcus T.','assistant',false,2675,0,[M(0,99,1,[15,15]),M(1,9,0,[22,50])],[{t:'Surgery prep & recovery',best:60}],5),
+    mk('d4','Priya S.','tech',false,3910,1,[M(0,99,1,[15,15]),M(1,99,1,[50,50]),M(2,12,0,[24,37])],[{t:'Anesthesia guidelines',best:75}],26),
+    mk('d5','Alex W.','front',false,310,0,[M(0,3)],[],50),
+    mk('d6','Sam D.','assistant',false,0,0,null,[],120)],
+   act:[{kind:'path',text:'Kayla R. finished a training week: Week 2 — Check-in, checkout & discharge',created_at:at(0.4)},{kind:'flag',text:'Priya S. flagged a question: “Is this our clinic’s fluid rate?”',created_at:at(3)},{kind:'path',text:'Marcus T. certified: Critter Liaison — CSR Training',created_at:at(30)},{kind:'mod',text:'Alex W. passed Phones & messages',created_at:at(50)}]};
+  dashDraw()}
 function dashDraw(){
-  acctOpen=true;const E=soEsc;let h=`<div class="cfgbox acct dash"><h2>📊 Team dashboard</h2><p class="fine">${E(MYCLINIC?MYCLINIC.name:'')} · clinic code <b>${E(MYCLINIC?MYCLINIC.join_code:'')}</b> · <button class="linkbtn" data-ac="dash">↻ Refresh</button></p><p class="fine" style="margin-top:-6px">Updates every 20 seconds while this screen is open.</p>`;
+  acctOpen=true;const E=soEsc,C=DASH.demo?{name:'Willow Creek Animal Hospital',join_code:'DEMO42'}:MYCLINIC;let h=`<div class="cfgbox acct dash"><h2>📊 Team dashboard${DASH.demo?' <small class="demotag">DEMO</small>':''}</h2>${DASH.demo?'<p class="acmsg">👀 Sample clinic with made-up staff, so you can see what a manager sees. Nothing here is real.</p>':''}<p class="fine">${E(C?C.name:'')} · clinic code <b>${E(C?C.join_code:'')}</b>${DASH.demo?'':' · <button class="linkbtn" data-ac="dash">↻ Refresh</button>'}</p>${DASH.demo?'':'<p class="fine" style="margin-top:-6px">Updates every 20 seconds while this screen is open.</p>'}`;
   if(DASH.busy)h+='<p class="fine">Loading your team…</p>';
   if(DASH.err)h+=`<p class="acerr">${E(DASH.err)}</p>`;
   if(DASH.act&&DASH.act.length)h+=`<div class="dact"><b>Recent activity</b><ul>${DASH.act.map(a=>`<li><span>${a.kind==='path'?'🎓':a.kind==='flag'?'🚩':'✅'}</span><div>${E(a.text)}<small>${ago(a.created_at)}</small></div></li>`).join('')}</ul></div>`;
   if(!DASH.busy&&DASH.rows.length<2)h+='<p class="fine">No team members yet. Share your clinic code — each person signs in, taps “Join my clinic” and enters it.</p>';
-  DASH.rows.forEach(({p,g})=>{const s=g&&g.summary||{},me=p.id===ME.id;
+  DASH.rows.forEach(({p,g})=>{const s=g&&g.summary||{},me=!!(ME&&p.id===ME.id);
     h+=`<div class="dcard"><div class="dtop"><b>${E(p.display_name)}${me?' (you)':''}</b><span>${p.is_manager?'Manager':E(RLAB[p.role]||p.role)}</span></div>`;
     h+=`<div class="dmeta">🦴 ${(s.kib||0).toLocaleString()} kibbles${s.golden?' · ✨ '+s.golden+' golden':''} · active ${ago(g&&g.updated_at)}</div>`;
     (s.paths||[]).forEach(t=>{const pct=t.total?Math.round(t.done/t.total*100):0;h+=`<div class="dpath"><span>${E(t.t)}</span><div class="dbar"><i style="width:${pct}%"></i></div><small>${t.done}/${t.total} modules${t.cert?' · CERTIFIED ✓':''}${t.so?' · sign-off '+t.so[0]+'/'+t.so[1]:''}</small></div>`});
     if(!s.paths)h+='<div class="dmeta">Hasn’t opened their training yet.</div>';
     if(s.stuck&&s.stuck.length)h+=`<div class="dstuck"><b>📚 Still working on:</b> ${s.stuck.map(x=>`${E(x.t)} <small>(best ${x.best}%)</small>`).join(' · ')}</div>`;
-    if(!me){h+=`<div class="roles dctl">${Object.entries(RLAB).map(([k,l])=>`<button data-dset="${p.id}" data-drole="${k}" class="${p.role===k?'on':''}">${l.split(' · ')[0]}</button>`).join('')}<button data-dset="${p.id}" data-dmgr="${p.is_manager?0:1}" class="${p.is_manager?'on':''}">🔑 Manager</button></div>`}
-    h+=`<div class="row">${s.text?`<button class="btn" data-dopen="${p.id}">${DASH.open[p.id]?'Hide details':'Details'}</button>`:''}${me?'':`<button class="btn" data-drm="${p.id}">Remove</button>`}</div>`;
+    if(!me&&!DASH.demo){h+=`<div class="roles dctl">${Object.entries(RLAB).map(([k,l])=>`<button data-dset="${p.id}" data-drole="${k}" class="${p.role===k?'on':''}">${l.split(' · ')[0]}</button>`).join('')}<button data-dset="${p.id}" data-dmgr="${p.is_manager?0:1}" class="${p.is_manager?'on':''}">🔑 Manager</button></div>`}
+    h+=`<div class="row">${s.text?`<button class="btn" data-dopen="${p.id}">${DASH.open[p.id]?'Hide details':'Details'}</button>`:''}${me||DASH.demo?'':`<button class="btn" data-drm="${p.id}">Remove</button>`}</div>`;
     if(DASH.open[p.id]&&s.text)h+=`<pre class="dtext">${E(s.text)}</pre>`;
     h+='</div>'});
-  h+=`<div class="row"><button class="btn" data-ac="dashrefresh">↻ Refresh</button><button class="btn" data-ac="open">← Back</button></div></div>`;
+  h+=DASH.demo?`<div class="row"><button class="btn solid" data-ac="close">← Leave the demo</button></div></div>`:`<div class="row"><button class="btn" data-ac="dashrefresh">↻ Refresh</button><button class="btn" data-ac="demo">👀 Demo clinic</button><button class="btn" data-ac="open">← Back</button></div></div>`;
   stage.innerHTML=h;
 }
 async function acctAct(e){
@@ -3805,7 +4085,7 @@ async function acctAct(e){
       if(!cn||!nm){AC.err='Enter the clinic name and your name.';acctDraw();return true}
       AC.busy=true;acctDraw();const {error}=await SB.rpc('create_clinic',{p_clinic_name:cn,p_my_name:nm,p_type:ty});AC.busy=false;
       if(error){AC.err=sbErr(error);acctDraw();return true}
-      await sbLoadMe();if(MYCLINIC)await SB.from('clinics').update({settings:{software:CFG.software,pharmacy:CFG.pharmacy,payplan:CFG.payplan,sops:CSOPS,hidden_sops:HSOPS,hidden_q:[...HQ],alerts:(MYCLINIC&&MYCLINIC.settings&&MYCLINIC.settings.alerts)||'on'}}).eq('id',MYCLINIC.id);
+      await sbLoadMe();if(MYCLINIC)await SB.from('clinics').update({settings:{pack:isCVH()?'cody':'starter',software:CFG.software,pharmacy:CFG.pharmacy,payplan:CFG.payplan,sops:CSOPS,hidden_sops:HSOPS,hidden_q:[...HQ],alerts:(MYCLINIC&&MYCLINIC.settings&&MYCLINIC.settings.alerts)||'on'}}).eq('id',MYCLINIC.id);
       say('Clinic created!',1);acctDraw();return true}
     case 'delacct':{
       if(!window.confirm('Delete your VetPawzzle account?\n\nThis permanently erases your name, email, training progress and kibbles from our servers and from this phone. It can’t be undone.'))return true;
@@ -3815,6 +4095,7 @@ async function acctAct(e){
       try{await SB.auth.signOut({scope:'local'})}catch(_){}
       SESSION=null;ME=null;MYCLINIC=null;eraseLocal();window.alert('Your account has been deleted.');location.reload();return true}
     case 'signout':{if(!window.confirm('Sign out? Your progress stays saved to your account.'))return true;await syncPush(true);await SB.auth.signOut();SESSION=null;ME=null;MYCLINIC=null;lsSet('cdx-mgr',null);roleChip();AC={view:'home',email:'',sent:false};acctDraw();return true}
+    case 'demo':demoDash();return true;
     case 'dash':dashLoad();return true;
     case 'dashrefresh':dashLoad();return true;
   }
@@ -3823,8 +4104,8 @@ async function acctAct(e){
 /* Managers' clinic setup is shared with the whole clinic */
 async function sbSaveClinic(){
   if(!SB||!ME||!ME.is_manager||!MYCLINIC)return false;
-  const {error}=await SB.from('clinics').update({name:CFG.name,clinic_type:CLINIC,settings:{software:CFG.software,pharmacy:CFG.pharmacy,payplan:CFG.payplan,sops:CSOPS,hidden_sops:HSOPS,hidden_q:[...HQ],alerts:(MYCLINIC&&MYCLINIC.settings&&MYCLINIC.settings.alerts)||'on'}}).eq('id',MYCLINIC.id);
-  if(error)return false;MYCLINIC.settings=Object.assign({},MYCLINIC.settings,{software:CFG.software,pharmacy:CFG.pharmacy,payplan:CFG.payplan,sops:CSOPS,hidden_sops:HSOPS,hidden_q:[...HQ]});MYCLINIC.name=CFG.name;MYCLINIC.clinic_type=CLINIC;return true
+  const {error}=await SB.from('clinics').update({name:CFG.name||MYCLINIC.name,clinic_type:CLINIC,settings:{pack:isCVH()?'cody':'starter',software:CFG.software,pharmacy:CFG.pharmacy,payplan:CFG.payplan,sops:CSOPS,hidden_sops:HSOPS,hidden_q:[...HQ],alerts:(MYCLINIC&&MYCLINIC.settings&&MYCLINIC.settings.alerts)||'on'}}).eq('id',MYCLINIC.id);
+  if(error)return false;MYCLINIC.settings=Object.assign({},MYCLINIC.settings,{software:CFG.software,pharmacy:CFG.pharmacy,payplan:CFG.payplan,sops:CSOPS,hidden_sops:HSOPS,hidden_q:[...HQ]});MYCLINIC.name=CFG.name||MYCLINIC.name;MYCLINIC.clinic_type=CLINIC;return true
 }
 
 // flags made before signing in wait on the phone, then send once you've joined your clinic
@@ -3864,7 +4145,7 @@ stage.addEventListener('click',e=>{
   const cf=e.target.closest('[data-cfg]');if(cf&&isMgr()){CFGMSG='';return cfgDraw()}
   if(e.target.closest('[data-a="cfgsave"]')&&isMgr()){const v=id=>(document.getElementById(id)||{}).value;const pin=(v('cfg-pin')||'').trim();
     if(!/^\d{4,8}$/.test(pin)){CFGMSG='⚠️ The manager PIN must be 4–8 numbers.';cfgDraw();try{window.scrollTo(0,0)}catch(_){}return}
-    CFG={name:(v('cfg-name')||'').trim()||CFG_DEF.name,software:(v('cfg-sw')||'').trim()||CFG_DEF.software,pharmacy:(v('cfg-ph')||'').trim()||CFG_DEF.pharmacy,payplan:(v('cfg-pp')||'').trim()||CFG_DEF.payplan,pin};
+    CFG={name:(v('cfg-name')||'').trim(),software:(v('cfg-sw')||'').trim(),pharmacy:(v('cfg-ph')||'').trim(),payplan:(v('cfg-pp')||'').trim(),pin};
     cfgSave();CFGMSG='✅ Saved on this phone.';cfgDraw();try{window.scrollTo(0,0)}catch(_){}
     if(typeof ME!=='undefined'&&ME&&ME.is_manager&&MYCLINIC){sbSaveClinic().then(ok=>{CFGMSG=ok?'✅ Saved — every team member’s phone in your clinic will get these settings.':'⚠️ Saved on this phone, but not shared to the clinic. Check your internet and tap Save again.';if(document.querySelector('.cfgbox'))cfgDraw()})}
     return}
@@ -3896,8 +4177,8 @@ stage.addEventListener('click',e=>{
   if(e.target.closest('[data-a="hqclear"]')&&isMgr()){if(!window.confirm('Show all hidden questions again?'))return;hqSet([]);CFGMSG='👀 All questions are showing again.';cfgDraw();try{window.scrollTo(0,0)}catch(_){}csopsShare();return}
   if(e.target.closest('[data-a="cfgdone"]')){CFGMSG='';return roleDraw()}
   if(e.target.closest('[data-a="cfgsave"],[data-a="cfgreset"]')&&!isMgr()){say('Sign in as manager or turn on Manager mode first');return}
-  if(e.target.closest('[data-a="cfgreset"]')&&isMgr()){if(!window.confirm('Put every setup box back to the Cody wording? Your PIN stays the same.'))return;CFG=Object.assign({},CFG_DEF,{pin:CFG.pin});cfgSave();say('Back to Cody defaults');return cfgDraw()}
-  if(e.target.closest('.cfgbox')&&e.target.closest('[data-sp]')&&isMgr()){soPack=e.target.closest('[data-sp]').dataset.sp;try{localStorage.setItem('cdx-pack',soPack)}catch(_){}for(const k in SEEN)delete SEEN[k];return cfgDraw()}
+  if(e.target.closest('[data-a="cfgreset"]')&&isMgr()){if(!window.confirm('Put every setup box back to the defaults? Your PIN stays the same.'))return;CFG=Object.assign({},CFG_DEF,isCVH()?{}:CFG_NEW,{pin:CFG.pin});cfgSave();say('Back to the defaults');return cfgDraw()}
+  if(e.target.closest('.cfgbox')&&e.target.closest('[data-sp]')&&isMgr()){soPack=e.target.closest('[data-sp]').dataset.sp;try{localStorage.setItem('cdx-pack',soPack);soPack==='cody'?localStorage.removeItem('cdx-packpin'):localStorage.setItem('cdx-packpin','1')}catch(_){}for(const k in SEEN)delete SEEN[k];return cfgDraw()}
   const mg=e.target.closest('[data-mgr]');if(mg){if(isMgr()){try{localStorage.removeItem('cdx-mgr')}catch(_){}say('Manager mode off')}else{const pin=(window.prompt('Manager PIN')||'').trim();if(pin!==mgrPin()){say(pin?'That PIN didn’t match':'');return}try{localStorage.setItem('cdx-mgr','1')}catch(_){}say('Manager mode on — everything unlocked',1)}
     document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('locked',(TAB_LV[b.dataset.m]||0)>myLevel()));roleChip();if(typeof PA!=='undefined'&&PA)PA.view='list';return roleDraw()}
   const cl=e.target.closest('[data-clinic]');if(cl&&isMgr()){CLINIC=cl.dataset.clinic;try{localStorage.setItem('cdx-clinic',CLINIC)}catch(_){}if(typeof PA!=='undefined'&&PA)PA.st=paStore();for(const k in SEEN)delete SEEN[k];roleChip();say(SMALL()?'Small animal clinic — horse & cattle content hidden':'Mixed animal clinic — horses & cattle included');if(e.target.closest('.cfgbox'))sbSaveClinic();return e.target.closest('.cfgbox')?cfgDraw():roleDraw()}
