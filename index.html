@@ -223,7 +223,7 @@ main{max-width:560px;margin:0 auto;padding:18px 16px 40px}
 .mq{background:color-mix(in srgb,var(--acc) 10%,var(--card));border:2px solid color-mix(in srgb,var(--acc) 45%,var(--line));border-radius:16px;padding:16px}
 .mq .tag{display:inline-block;margin-bottom:8px}
 .mq,.card{position:relative;overflow:hidden}
-.mq::after,.card::after{content:'';position:absolute;right:-14px;bottom:-16px;width:76px;height:70px;background:var(--acc);opacity:.28;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%2240 34 144 132%22%3E%3Cpath d=%22M64 72 H84 A20 20 0 1 1 116 72 H136 Q144 72 144 80 V100 A20 20 0 1 1 144 132 V152 Q144 160 136 160 H64 Q56 160 56 152 V132 A20 20 0 1 0 56 100 V80 Q56 72 64 72 Z%22 fill=%22%23000%22/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%2240 34 144 132%22%3E%3Cpath d=%22M64 72 H84 A20 20 0 1 1 116 72 H136 Q144 72 144 80 V100 A20 20 0 1 1 144 132 V152 Q144 160 136 160 H64 Q56 160 56 152 V132 A20 20 0 1 0 56 100 V80 Q56 72 64 72 Z%22 fill=%22%23000%22/%3E%3C/svg%3E") center/contain no-repeat;pointer-events:none;transform:rotate(-12deg)}
+.mq::after,.card::after{content:'';position:absolute;right:-14px;bottom:-16px;width:76px;height:70px;background:var(--acc);opacity:.28;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='17' viewBox='0 1.5 22 17' preserveAspectRatio='none'%3E%3Cpath d='M0 6.5 Q4 7.6 6.4 6 A8.1 8.1 0 1 1 6.4 14 Q4 12.4 0 13.5 Z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='17' viewBox='0 1.5 22 17' preserveAspectRatio='none'%3E%3Cpath d='M0 6.5 Q4 7.6 6.4 6 A8.1 8.1 0 1 1 6.4 14 Q4 12.4 0 13.5 Z'/%3E%3C/svg%3E") center/contain no-repeat;pointer-events:none;transform:rotate(-12deg)}
 .card.fl::after{background:var(--bg);opacity:.22}
 .mq p{margin:0;font-size:18px;font-weight:700;line-height:1.4}
 .abox{margin:12px auto 0;max-width:320px;min-height:56px;border:3px solid var(--ink);border-radius:14px;display:flex;align-items:center;justify-content:center;gap:8px;font:400 30px "Lilita One";background:var(--tile)}
@@ -335,9 +335,15 @@ main{max-width:560px;margin:0 auto;padding:18px 16px 40px}
 .pz-tip .bub{position:relative;background:var(--card);border:2px solid var(--acc);border-radius:16px;padding:10px 12px;font-weight:800;font-size:15px;color:var(--ink)}
 .pz-tip .bub::before{content:'';position:absolute;left:-10px;bottom:18px;border:8px solid transparent;border-right-color:var(--acc)}
 /* top choices: plain buttons; the chosen one fills in and grows one puzzle knob */
-:is(.roles,.tool){gap:10px 14px}
+:is(.roles,.tool){gap:10px 20px}
 :is(.roles,.tool) button.on{position:relative;overflow:visible;animation:pzsnap .35s cubic-bezier(.3,1.6,.5,1)}
-:is(.roles,.tool) button.on::after{content:'';position:absolute;right:-8px;top:50%;width:15px;height:15px;margin-top:-7.5px;border-radius:50%;background:var(--acc);pointer-events:none}
+:is(.roles,.tool) button.on{border-radius:12px!important}
+.roles button.on{padding-left:22px;padding-right:10px}
+.tool button.on{padding-left:26px;padding-right:14px}
+:is(.roles,.tool) button.on::after,:is(.roles,.tool) button.on::before{content:'';position:absolute;top:50%;pointer-events:none;background-repeat:no-repeat}
+/* jigsaw knob (narrow neck, round head) out the right side; a matching blank cut into the left side */
+:is(.roles,.tool) button.on::after{right:-17px;width:19px;height:16px;margin-top:-8px;background:radial-gradient(circle 7.5px at 11px 8px,var(--acc) 7.4px,transparent 8px),linear-gradient(var(--acc),var(--acc)) 0 4px/6px 8px no-repeat}
+:is(.roles,.tool) button.on::before{left:-2px;width:16px;height:13px;margin-top:-6.5px;background:radial-gradient(circle 6px at 9.5px 6.5px,var(--bg) 5.9px,transparent 6.5px),linear-gradient(var(--bg),var(--bg)) 0 3.5px/6px 6px no-repeat}
 @keyframes pzsnap{0%{transform:scale(.92)}100%{transform:none}}
 @media (prefers-reduced-motion:reduce){:is(.roles,.tool) button.on{animation:none}}
 </style>
