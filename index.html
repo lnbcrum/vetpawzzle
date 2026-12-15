@@ -1548,6 +1548,13 @@ const CALLS=[
  ['eq','His horse is squinting and tearing from one eye.',1,'Ask more: Is the eye swollen shut, cloudy or bleeding? Any injury? Is he painful? Horse eyes can get worse fast — page the doctor. Keep him out of bright sun and wind, and don’t put anything in the eye.'],
  ['eq','Her mare has been in hard labor for 30 minutes with no progress.',0,'Over 20 minutes of hard labor without progress = emergency.'],
  ['eq','He says a red sac is showing before the foal.',0,'“Red bag” delivery — page the doctor now.'],
+ ['eq','Her foal is 2 days old and has diarrhea.',0,'Diarrhea in the first few days of life = emergency. Newborn foals get sick and dehydrated fast — page the doctor.'],
+ ['eq','His foal was born 90 minutes ago and still can’t stand.',0,'The 1-2-3 rule: a foal should stand within 1 hour, nurse within 2 hours, and the mare should pass the placenta within 3 hours. Missing one = page the doctor.'],
+ ['eq','Her foal was born 3 hours ago and hasn’t nursed yet.',0,'A foal should nurse within 2 hours (1-2-3 rule) — newborns run out of energy fast and need colostrum. Page the doctor.'],
+ ['eq','His mare foaled 4 hours ago and hasn’t passed the whole placenta.',0,'The placenta should be out within 3 hours — a retained placenta is an emergency. Page the doctor. Tell them not to pull on it; tie it up so she can’t step on it, and save it for the vet to check.'],
+ ['eq','Her foal is 20 hours old, still hasn’t passed his first manure, and is acting puny.',2,'Foals should pass their meconium (first manure) within 12–24 hours. If he hasn’t and he’s acting puny, call the doctor and get him booked in today.'],
+ ['eq','Her 3-week-old foal has diarrhea, is dull and isn’t nursing much.',0,'Diarrhea plus a dull foal that isn’t nursing = emergency at any age. Page the doctor.'],
+ ['eq','His 10-day-old foal has loose manure but is bright, playing and nursing well.',3,'Sounds like foal heat diarrhea (common around 1–2 weeks old). Not an emergency — have them watch him closely and call right back if he gets dull, stops nursing, runs a fever or the diarrhea gets worse.'],
  ['eq','His horse’s temperature is 103.5 °F.',1,'Ask more: Is he eating? How is he acting? Any cough, nasal discharge, diarrhea or colic signs? Then page the doctor. Keep him away from other horses.'],
  ['eq','Her horse’s resting heart rate is 64.',0,'Heart rate over 50 at rest = emergency.'],
  ['eq','His horse is stumbling and has a head tilt.',1,'Neuro signs — ask more (how long, is it getting worse, can he eat and drink, any fever?) and page the doctor. Keep people safe around a wobbly horse and keep him in a small, safe space.'],
@@ -1582,6 +1589,9 @@ function gCalls(only){return r=>{
   if(only!=='sa'&&only!=='cat'&&r()<.12){const x=pick(r,[
     {q:'An equine emergency call is coming in. Before you hang up, what do you get?',a:'Owner name, 2 phone numbers, where the horse is, whether they can haul in, and what they see',w:['Owner name and one phone number','The horse’s name, age and what they see','Owner name, phone number and payment method']},
     {q:'A colic caller asks if they should give Banamine while they wait.',a:'Not unless the doctor says to — it can hide signs the vet needs to see',w:['Yes, a full dose right away','Yes, half a dose to take the edge off','Give Bute instead — it’s gentler']},
+    {q:'What’s the 1-2-3 rule for a newborn foal?',a:'Stands within 1 hour, nurses within 2 hours, and the mare passes the placenta within 3 hours',w:['Nurses within 1 hour, stands within 2 hours, placenta out within 3 days','Stands within 1 hour, nurses within 2 days, placenta out within 3 days','Stands within 3 hours, nurses within 2 hours, placenta out within 1 hour']},
+    {q:'A caller’s 10-day-old foal has diarrhea but is bright and nursing well. What do you tell them?',a:'It’s likely foal heat diarrhea, common around 1–2 weeks old — watch him closely and call back right away if he gets dull, stops nursing, runs a fever or gets worse',w:['Bring him in now — all foal diarrhea is an emergency','Stop letting him nurse until the diarrhea clears','Give him a dose of Pepto and call back in a week']},
+    {q:'Which foal with diarrhea is an emergency?',a:'A foal only a few days old with diarrhea',w:['A bright 10-day-old foal that’s nursing well','A 12-day-old foal with loose manure that’s playing normally','A 9-day-old foal whose mare is in her foal heat and is nursing well']},
     {q:'A caller’s horse is choking. What do you tell them?',a:'Take away all feed and water and bring the horse in — and ask what it was eating and when the signs started',w:['Offer a soaked mash to help it go down','Let the horse drink to wash it down','Walk the horse and call back if it doesn’t clear']}]);
     return{cat:'Equine emergency calls',q:x.q,a:x.a,ch:shuffle(r,[x.a,...x.w]),why:''}}
   const grp=only||(x=>x<.4?'sa':x<.7?'eq':'cat')(r()),pool=CALLS.filter(c=>c.s===grp),c=pick(r,pool),opts=c.s==='sa'?CALL_SA:c.s==='cat'?CALL_CAT:CALL_EQ;
@@ -2665,7 +2675,10 @@ function paDraw(){
   }
   stage.innerHTML=h;
 }
-function paQuiz(m){const g=PA.p.mods[m][1],n=PA.p.mods[m][2],key='mod:'+PA.p.id+':'+m,S=SEEN[key]||(SEEN[key]=new Set()),qs=[],seen=new Set();for(let pass=0;pass<2&&qs.length<n;pass++){for(let t=0;qs.length<n&&t<n*25;t++){const q=g(PA.r),k=q.q+'|'+q.a;if(seen.has(k)||S.has(k)||!laOK(q))continue;seen.add(k);qs.push(q)}if(qs.length<n)S.clear()}qs.forEach(q=>S.add(q.q+'|'+q.a));PA.z={m,qs,i:0,right:0,res:null,pick:null};PA.view='quiz';paDraw()}
+/* keep the right answer from landing in the same spot more than twice in a row */
+function paSpread(qs){let p1=-1,p2=-2;qs.forEach(q=>{if(q.type||!q.ch||q.ch.length<2)return;let i=q.ch.indexOf(q.a);if(i<0)return;
+  if(i===p1&&i===p2){const j=(i+1+Math.floor(Math.random()*(q.ch.length-1)))%q.ch.length;q.ch=q.ch.slice();[q.ch[i],q.ch[j]]=[q.ch[j],q.ch[i]];i=j}p2=p1;p1=i})}
+function paQuiz(m){const g=PA.p.mods[m][1],n=PA.p.mods[m][2],key='mod:'+PA.p.id+':'+m,S=SEEN[key]||(SEEN[key]=new Set()),qs=[],seen=new Set();for(let pass=0;pass<2&&qs.length<n;pass++){for(let t=0;qs.length<n&&t<n*25;t++){const q=g(PA.r),k=q.q+'|'+q.a;if(seen.has(k)||S.has(k)||!laOK(q))continue;seen.add(k);qs.push(q)}if(qs.length<n)S.clear()}qs.forEach(q=>S.add(q.q+'|'+q.a));paSpread(qs);PA.z={m,qs,i:0,right:0,res:null,pick:null};PA.view='quiz';paDraw()}
 function pathsAct(d){
   if(d.pp){PA.p=PATHS.find(p=>p.id===d.pp);PA.view='path';return paDraw()}
   if(d.a==='paback'){PA.view='list';return paDraw()}
