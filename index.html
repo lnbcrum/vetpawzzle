@@ -327,6 +327,7 @@ main{max-width:560px;margin:0 auto;padding:18px 16px 40px}
 /* Pawzzi poses */
 .cgtbar{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;justify-content:space-between;margin-bottom:10px}.cgtbar span{flex:1 1 100%;font-size:.9em;opacity:.85}.cgtbar .btn{padding:6px 12px;font-size:.85em}
 .lbpic{display:flex;justify-content:center;margin:6px 0 10px}.lbpic>svg{max-width:100%;height:auto}
+.tmtrack{height:8px;border-radius:6px;background:var(--line);overflow:hidden;margin:-4px 0 10px}.tmtrack i{display:block;height:100%;background:var(--acc);transition:width 1s linear}.tmtrack i.low{background:#e74c3c}
 .cert{position:relative}.newmods{margin:0 0 10px;text-align:left}.newtag{color:var(--warn,#e67e22)}.pawstamp{position:absolute;right:14px;top:14px;width:74px;height:74px;color:var(--acc);opacity:.85;transform:rotate(-14deg);display:grid;place-items:center}.pawstamp svg{position:absolute;inset:0}.pawstamp span{position:absolute;bottom:-4px;font:900 10px/1 var(--fd,inherit);letter-spacing:.12em;background:#fff;padding:2px 4px;border-radius:4px}
 .pz-anchor{position:relative;z-index:4;pointer-events:none;line-height:0}
 .pz-anchor.sit{height:52px}.pz-anchor.lie{height:56px}.pz-anchor.peek{height:44px;z-index:0}
@@ -1522,7 +1523,7 @@ const CODY_SCEN=[
 ];
 /* Emergency-call triage from the Small Animal and Equine Emergency Flowcharts */
 const CALL_SA=['Emergency — come in now','Could be an emergency — ask more questions','Sick visit — today or tomorrow','Routine — next available visit'];
-const CALL_EQ=['Emergency — page the on-call doctor now','Could be an emergency — ask more, then page the doctor','Call the doctor today','Book in the next 1–2 days','Book the next available visit'];
+const CALL_EQ=['Emergency — page the on-call doctor now','Could be an emergency — ask more, then page the doctor','Call the doctor today','Book in the next 1–2 days','Book the next available visit','Watch closely at home — call back right away if he gets worse'];
 const CALL_CAT=['Emergency — page the on-call doctor now','Could be an emergency — ask more, then page the doctor','Call the doctor today','Book in the next 1–2 days','Book the next available visit'];
 const CALLS=[
  ['sa','Her 12-year-old cat isn’t responding to her at all.',0,'Sudden onset + not responding to the owner = emergency.'],
@@ -1555,7 +1556,7 @@ const CALLS=[
  ['eq','His mare foaled 4 hours ago and hasn’t passed the whole placenta.',0,'The placenta should be out within 3 hours — a retained placenta is an emergency. Page the doctor. Tell them not to pull on it; tie it up so she can’t step on it, and save it for the vet to check.'],
  ['eq','Her foal is 20 hours old, still hasn’t passed his first manure, and is acting puny.',2,'Foals should pass their meconium (first manure) within 12–24 hours. If he hasn’t and he’s acting puny, call the doctor and get him booked in today.'],
  ['eq','Her 3-week-old foal has diarrhea, is dull and isn’t nursing much.',0,'Diarrhea plus a dull foal that isn’t nursing = emergency at any age. Page the doctor.'],
- ['eq','His 10-day-old foal has loose manure but is bright, playing and nursing well.',3,'Sounds like foal heat diarrhea (common around 1–2 weeks old). Not an emergency — have them watch him closely and call right back if he gets dull, stops nursing, runs a fever or the diarrhea gets worse.'],
+ ['eq','His 10-day-old foal has loose manure but is bright, playing and nursing well.',5,'Sounds like foal heat diarrhea (common around 1–2 weeks old). Not an emergency — have them watch him closely and call right back if he gets dull, stops nursing, runs a fever or the diarrhea gets worse.'],
  ['eq','His horse’s temperature is 103.5 °F.',1,'Ask more: Is he eating? How is he acting? Any cough, nasal discharge, diarrhea or colic signs? Then page the doctor. Keep him away from other horses.'],
  ['eq','Her horse’s resting heart rate is 64.',0,'Heart rate over 50 at rest = emergency.'],
  ['eq','His horse is stumbling and has a head tilt.',1,'Neuro signs — ask more (how long, is it getting worse, can he eat and drink, any fever?) and page the doctor. Keep people safe around a wobbly horse and keep him in a small, safe space.'],
@@ -2867,23 +2868,54 @@ const STK={
 };
 const STKSP=Object.keys(STK);
 const stkEyesB=(y=46,dx=9,col)=>`<g fill="${col}"><ellipse cx="${60-dx}" cy="${y}" rx="3.9" ry="5"/><ellipse cx="${60+dx}" cy="${y}" rx="3.9" ry="5"/></g><circle cx="${61.4-dx}" cy="${y-1.8}" r="1.5" fill="#000"/><circle cx="${61.4+dx}" cy="${y-1.8}" r="1.5" fill="#000"/>`;
-const BABY={cat:'Kitten',dog:'Puppy',horse:'Foal',zebra:'Foal',cow:'Calf',bunny:'Kit',pig:'Piglet',lamb:'Lamb',goat:'Kid',giraffe:'Calf',elephant:'Calf',lion:'Cub',bear:'Cub',fox:'Kit',owl:'Owlet',frog:'Froglet'};
-const GROWN={lamb:'Sheep',pig:'Pig'};
+const BABY={cat:'Kitten',dog:'Puppy',horse:'Foal',zebra:'Foal',cow:'Calf',bunny:'Kit',pig:'Piglet',lamb:'Cria (baby llama)',goat:'Kid',giraffe:'Calf',elephant:'Calf',lion:'Cub',bear:'Cub',fox:'Kit',owl:'Owlet',frog:'Froglet'};
+const GROWN={lamb:'Llama',pig:'Pig'};
 const stkName=(sp,baby)=>baby?(BABY[sp]||'Baby'):(GROWN[sp]||(STK[sp]||STK.cat).n);
-function stickSVG(sp,col,ring,size,baby){
-  const S=STK[sp]||STK.cat,c=col||STK_COL[0],[ey,dx]=S.e||[46,9],st=d=>`<path d="${d}"/>`;
-  const line=(ps,w=3.4)=>`<g fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${ps.map(st).join('')}</g>`;
-  const fill=`<g fill="${c}">${(S.f||[]).map(st).join('')}</g>`,x=S.x?S.x(c):'',xb=S.xb?S.xb(c):'';
-  let art;
-  if(!baby)art=line(S.s.concat(S.body===''?[]:[STK_BODY]))+fill+x+xb+stkEyes(ey,dx,c);
-  else if(S.body==='')art=`<g transform="translate(60 64) scale(.84) translate(-60 -60)">${line(S.s,4)+fill+x+stkEyesB(ey,dx,c)}</g>`;
-  else{const isB=d=>+((d.match(/^M\s*[\d.]+\s+([\d.]+)/)||[])[1])>=74,hs=S.s.filter(d=>!isB(d)),bs=S.s.filter(isB);
-    art=`<g transform="translate(60 74) scale(.64) translate(-60 -68)">${line(bs.concat([STK_BODY]),5.1)+xb}</g><g transform="translate(60 49) scale(1.1) translate(-60 -44)">${line(hs,3)+fill+x+stkEyesB(ey,dx,c)}</g>`}
-  return `<svg viewBox="0 0 120 120" width="${size}" height="${size}" aria-hidden="true"><circle cx="60" cy="60" r="${ring?57:60}" fill="#000" ${ring?`stroke="${ring}" stroke-width="6"`:''}/>${art}</svg>`;
+let STK2EYE=null,STK2BG='#000';
+/* Stick critters v2 (Dec 2026): big heads, shiny eyes, blush cheeks — one line color on black */
+const STK2=(()=>{
+ const L=(c,ps,w=3.4)=>`<g fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${ps.map(p=>`<path d="${p}"/>`).join('')}</g>`;
+ const F=(c,ps,op=1)=>`<g fill="${c}" opacity="${op}">${ps.map(p=>`<path d="${p}"/>`).join('')}</g>`;
+ const E=(c,y=56,dx=11,r=5.2,b=1)=>{r*=b;const pc=STK2EYE||c;return `<g fill="${pc}"><ellipse cx="${60-dx}" cy="${y}" rx="${(r*.85).toFixed(1)}" ry="${r.toFixed(1)}"/><ellipse cx="${60+dx}" cy="${y}" rx="${(r*.85).toFixed(1)}" ry="${r.toFixed(1)}"/></g><g fill="#fff"><circle cx="${60-dx+1.6*b}" cy="${y-2*b}" r="${(1.7*b).toFixed(1)}"/><circle cx="${60+dx+1.6*b}" cy="${y-2*b}" r="${(1.7*b).toFixed(1)}"/></g>`};
+ const B=(c,y=65,dx=19)=>`<g fill="${c}" opacity=".32"><ellipse cx="${60-dx}" cy="${y}" rx="5.5" ry="3.2"/><ellipse cx="${60+dx}" cy="${y}" rx="5.5" ry="3.2"/></g>`;
+ const body='M47 106 C44 95 49 86 60 86 C71 86 76 95 73 106',paws='M54 98 L54 106 M66 98 L66 106';
+ const dogFace=(c,y)=>F(c,[`M53 ${y} C53 ${y-4.5} 67 ${y-4.5} 67 ${y} C67 ${y+3} 63 ${y+5} 60 ${y+5} C57 ${y+5} 53 ${y+3} 53 ${y}Z`])+L(c,[`M60 ${y+5} L60 ${y+8}`,`M50 ${y+7} C52 ${y+12} 58 ${y+12} 60 ${y+8} C62 ${y+12} 68 ${y+12} 70 ${y+7}`])+F(c,[`M56.5 ${y+10.5} C56.5 ${y+17} 63.5 ${y+17} 63.5 ${y+10.5} Z`]);
+ const scal=(cx,cy,R,n,bump,a0=0,a1=360)=>{let d='';for(let i=0;i<n;i++){const t0=(a0+(a1-a0)*i/n)*Math.PI/180,t1=(a0+(a1-a0)*(i+1)/n)*Math.PI/180,p0=[cx+Math.cos(t0)*R,cy+Math.sin(t0)*R],p1=[cx+Math.cos(t1)*R,cy+Math.sin(t1)*R];d+=(i?'':`M${p0[0].toFixed(1)} ${p0[1].toFixed(1)}`)+` A${bump} ${bump} 0 0 1 ${p1[0].toFixed(1)} ${p1[1].toFixed(1)}`}return d};
+ const nostr=(c,y,dx=6.5,rx=2.6,ry=3.6)=>F(c,[`M${60-dx-rx} ${y} a${rx} ${ry} 0 1 0 ${2*rx} 0 a${rx} ${ry} 0 1 0 ${-2*rx} 0Z`,`M${60+dx-rx} ${y} a${rx} ${ry} 0 1 0 ${2*rx} 0 a${rx} ${ry} 0 1 0 ${-2*rx} 0Z`]);
+ const horseHead='M39 42 C39 24 81 24 81 42 C81 58 76 66 74 74 C73 82 74 92 60 92 C46 92 47 82 46 74 C44 66 39 58 39 42 Z';
+ const D={
+ lamb:{n:'Llama',cap:24,d:(c,b)=>L(c,['M44 48 C44 36 76 36 76 48 C76 60 73 70 70 76 C67 84 53 84 50 76 C47 70 44 60 44 48Z','M48 40 C42 30 42 16 49 13 C54 17 54 30 52 37','M72 40 C78 30 78 16 71 13 C66 17 66 30 68 37','M50 82 C49 94 48 104 46 114 M70 82 C71 94 72 104 74 114','M55 76 Q60 79 65 76'])+L(c,[scal(60,37,13,6,5,195,345),scal(47,98,6,4,3.5,90,270),scal(73,98,6,4,3.5,-90,90)],2.8)+F(c,['M56.5 70 C56.5 67.5 63.5 67.5 63.5 70 C63.5 72.5 61 73.5 60 73.5 C59 73.5 56.5 72.5 56.5 70Z'])+E(c,55,10,4.8,b)+B(c,65,16)},
+ cat:{cap:34,n:'Cat',d:(c,b)=>L(c,['M31 60 C31 42 43 33 60 33 C77 33 89 42 89 60 C89 75 77 85 60 85 C43 85 31 75 31 60Z','M37 44 L35 21 L53 34','M83 44 L85 21 L67 34','M40 39 L39 28 L47 35','M80 39 L81 28 L73 35','M55 69 Q57.5 72 60 69 Q62.5 72 65 69','M30 63 L18 61 M31 68 L19 70','M90 63 L102 61 M89 68 L101 70',body,paws,'M73 102 C88 104 96 92 88 84'])+F(c,['M57 64 L63 64 L60 67.5Z'])+E(c,56,11,5.2,b)+B(c)},
+ dog:{cap:38,n:'Dog',d:(c,b)=>L(c,['M38 58 C38 44 48 37 60 37 C72 37 82 44 82 58 C82 71 73 80 60 80 C47 80 38 71 38 58Z','M46 40 C34 36 26 52 28 72 C29 82 38 84 41 74 C42 68 42 60 42 52','M74 40 C86 36 94 52 92 72 C91 82 82 84 79 74 C78 68 78 60 78 52',body,paws,'M74 100 C84 98 88 92 92 88'])+dogFace(c,63)+F(c,['M63 45 C65 40 74 40 76 46 C78 52 75 56 70 57 C65 57 62 52 63 45Z'],.38)+E(c,52,9,4.8,b)+B(c,62,17)},
+ horse:{cap:25,n:'Horse',d:(c,b)=>L(c,[horseHead,'M44 30 L40 9 L54 24','M76 30 L80 9 L66 24','M47 72 C48 68 72 68 73 72','M54 88 Q60 90 66 88'])+L(c,['M60 21 C57 30 64 36 75 37 C85 38 89 48 87 60 C86 64 88 67 90 68','M57 23 C53 33 62 39 71 40 C79 41 84 47 83 55','M63 22 C64 28 71 31 79 32'],3)+nostr(c,79)+E(c,49,12,5.4,b)+B(c,59,21)},
+ zebra:{n:'Zebra',cap:22,d:(c,b)=>L(c,[horseHead,'M44 30 L40 9 L54 24','M76 30 L80 9 L66 24','M47 72 C48 68 72 68 73 72','M54 88 Q60 90 66 88'])+F(c,['M51 31 L53 12 L57 29Z','M57 28 L60 9 L63 28Z','M63 29 L67 12 L69 31Z'])+L(c,['M39.5 40 C44 40 48 41 51 43','M40 50 C42 51 43 53 43.5 55','M41.5 61 C46 61 50 60 53 58','M44 70 C47 69 49 68 51 66','M80.5 40 C76 40 72 41 69 43','M80 50 C78 51 77 53 76.5 55','M78.5 61 C74 61 70 60 67 58','M76 70 C73 69 71 68 69 66','M52 34 Q60 39 68 34'],4.2)+F(c,['M47 72 C48 68 72 68 73 72 C74 82 73 92 60 92 C47 92 46 82 47 72Z'],.45)+nostr(c,79)+E(c,49,12,5.4,b)+B(c,62,21)},
+ cow:{cap:30,n:'Cow',d:(c,b)=>L(c,['M34 54 C34 38 46 31 60 31 C74 31 86 38 86 54 C86 62 82 66 80 68','M40 68 C38 66 34 62 34 54','M38 66 C38 60 82 60 82 66 C86 80 76 88 60 88 C44 88 34 80 38 66Z','M40 36 C32 34 30 24 34 18','M80 36 C88 34 90 24 86 18','M34 46 L20 44 C20 52 28 54 34 52','M86 46 L100 44 C100 52 92 54 86 52'])+nostr(c,75,6.2,2.8)+F(c,['M66 34 C76 34 82 40 80 48 C74 48 68 44 66 34Z'],.35)+E(c,49,12,5,b)+B(c,58,20)},
+ bunny:{cap:39,n:'Bunny',d:(c,b)=>L(c,['M33 62 C33 46 45 38 60 38 C75 38 87 46 87 62 C87 77 76 86 60 86 C44 86 33 77 33 62Z','M49 40 C42 26 42 8 49 8 C56 8 56 26 53 39','M71 40 C78 26 78 8 71 8 C64 8 64 26 67 39','M49 32 C47 24 47 16 49 14','M71 32 C73 24 73 16 71 14','M60 70 L60 73','M54 73 Q57 76 60 73 Q63 76 66 73','M57 75 L57 80 L63 80 L63 75',body,paws,'M77 95 a5 5 0 1 0 0.1 0'])+F(c,['M56.5 67 L63.5 67 L60 70.5Z'])+E(c,59,11,5.2,b)+B(c,68,19)},
+ pig:{cap:35,n:'Pig',d:(c,b)=>L(c,['M32 60 C32 43 44 34 60 34 C76 34 88 43 88 60 C88 76 76 86 60 86 C44 86 32 76 32 60Z','M40 42 C32 38 30 26 35 23 C43 25 50 32 51 37','M80 42 C88 38 90 26 85 23 C77 25 70 32 69 37','M48 68 C48 61 72 61 72 68 C72 76 48 76 48 68Z','M54 80 Q60 83 66 80',body,paws,'M73 100 c6 0 6 -6 2 -6 c-4 0 -3 6 3 6'])+nostr(c,68.5,4,2.4,3.2)+E(c,52,13,4.8,b)+B(c,62,22)},
+ goat:{cap:31,n:'Goat',d:(c,b)=>L(c,['M40 44 C40 30 80 30 80 44 C80 60 74 70 70 78 C66 86 54 86 50 78 C46 70 40 60 40 44Z','M46 34 C40 24 42 12 50 10','M74 34 C80 24 78 12 70 10','M40 46 L24 42 C24 50 32 54 40 52','M80 46 L96 42 C96 50 88 54 80 52','M55 84 C55 92 60 98 60 98 C60 98 65 92 65 84','M55 75 Q60 78 65 75'])+nostr(c,70,4,2,2.8)+E(c,52,10,5,b)+B(c,62,17)},
+ giraffe:{cap:37,n:'Giraffe',d:(c,b)=>L(c,['M44 50 C44 36 76 36 76 50 C78 62 74 70 72 76 C70 84 50 84 48 76 C46 70 42 62 44 50Z','M50 38 L48 22 M70 38 L72 22','M44 46 L30 42 C30 48 36 52 44 52','M76 46 L90 42 C90 48 84 52 76 52','M52 82 L52 112 M68 82 L68 112','M54 78 Q60 80 66 78'])+F(c,['M48 22 a3.5 3.5 0 1 0 0.1 0','M72 22 a3.5 3.5 0 1 0 0.1 0'])+F(c,['M55 92 h6 v6 h-6z','M60 102 h6 v5 h-6z','M54 106 h4 v4 h-4z'],.45)+nostr(c,71,5,1.8,2.4)+E(c,56,9,4.6,b)+B(c,65,15)},
+ elephant:{cap:30,n:'Elephant',d:(c,b)=>L(c,['M38 52 C38 36 48 30 60 30 C72 30 82 36 82 52 C82 62 76 68 70 70','M50 70 C44 68 38 62 38 52','M70 70 C68 80 66 94 74 100 C78 102 80 98 78 96','M50 70 C52 80 58 84 62 80','M40 44 C26 34 14 46 18 62 C22 74 34 74 40 64','M80 44 C94 34 106 46 102 62 C98 74 86 74 80 64','M44 100 L44 108 M56 100 L56 108'])+E(c,52,10,4.8,b)+B(c,62,16)},
+ lion:{n:'Lion',cap:10,d:(c,b)=>L(c,[scal(60,56,40,16,8.5),'M40 58 C40 44 48 38 60 38 C72 38 80 44 80 58 C80 72 72 80 60 80 C48 80 40 72 40 58Z','M44 44 a5 5 0 1 1 8 -4 M76 44 a5 5 0 1 0 -8 -4','M60 66 L60 70','M54 70 Q57 73 60 70 Q63 73 66 70'])+F(c,['M56 63 L64 63 L60 67Z'])+E(c,55,9,4.6,b)+B(c,64,16)},
+ bear:{n:'Bear',cap:32,d:(c,b)=>L(c,['M32 60 C32 44 44 34 60 34 C76 34 88 44 88 60 C88 76 76 86 60 86 C44 86 32 76 32 60Z','M35 44 a10 10 0 1 1 13 -8','M85 44 a10 10 0 1 0 -13 -8','M60 70 L60 74','M54 75 Q57 78 60 74 Q63 78 66 75',body,paws])+F(c,['M38 36 a5 5 0 1 1 8 -3 Z','M82 36 a5 5 0 1 0 -8 -3 Z'],.45)+F(c,['M46 72 C46 62 74 62 74 72 C74 82 46 82 46 72Z'],.3)+F(c,['M54 66 C54 62.5 66 62.5 66 66 C66 69 62.5 71 60 71 C57.5 71 54 69 54 66Z'])+E(c,54,12,4.8,b)+B(c,66,22)},
+ fox:{cap:45,n:'Fox',d:(c,b)=>L(c,['M30 46 C34 58 44 74 60 82 C76 74 86 58 90 46 C80 42 70 44 60 48 C50 44 40 42 30 46Z','M34 48 L32 18 L52 42','M86 48 L88 18 L68 42','M38 42 L37 28 L46 39','M82 42 L83 28 L74 39','M42 64 C48 68 52 68 55 72','M78 64 C72 68 68 68 65 72',body,paws,'M73 100 C90 108 106 92 96 78 C94 92 86 96 76 92'])+F(c,['M56 74 L64 74 L60 79Z'])+E(c,57,10,4.8,b)+B(c,65,17)},
+ owl:{cap:27,n:'Owl',d:(c,b)=>L(c,['M32 56 C32 36 44 26 60 26 C76 26 88 36 88 56 L88 78 C88 96 76 106 60 106 C44 106 32 96 32 78Z','M34 36 L30 20 L46 28','M86 36 L90 20 L74 28','M32 70 C24 76 24 90 34 94','M88 70 C96 76 96 90 86 94','M52 82 l3 4 l3 -4 M62 82 l3 4 l3 -4 M57 92 l3 4 l3 -4','M48 106 L48 110 M72 106 L72 110'])+`<g fill="none" stroke="${c}" stroke-width="3"><circle cx="47" cy="54" r="11"/><circle cx="73" cy="54" r="11"/></g>`+F(c,['M56 64 L64 64 L60 72Z'])+E(c,54,13,5.4,b)},
+ frog:{cap:35,n:'Frog',d:(c,b)=>L(c,['M26 66 C26 52 40 46 60 46 C80 46 94 52 94 66 C94 80 80 88 60 88 C40 88 26 80 26 66Z','M44 72 Q60 84 76 72','M40 88 C36 96 30 100 26 102 M80 88 C84 96 90 100 94 102','M52 88 L50 104 M68 88 L70 104'])+`<g fill="${STK2BG}" stroke="${c}" stroke-width="3.4"><circle cx="44" cy="44" r="11"/><circle cx="76" cy="44" r="11"/></g>`+E(c,44,16,5,b)+B(c,70,26)},
+ };
+ const cap=(c,y,bg)=>`<g transform="rotate(-10 60 ${y})" stroke="${bg==='#000'?'#fff':'#000'}" stroke-width="1.4" stroke-linejoin="round"><path d="M50 ${y+1} L50 ${y+7} C55 ${y+10} 65 ${y+10} 70 ${y+7} L70 ${y+1}" fill="#111"/><path d="M38 ${y} L60 ${y-8} L82 ${y} L60 ${y+8}Z" fill="#111"/></g><g transform="rotate(-10 60 ${y})"><path d="M60 ${y} L76 ${y+3} L76 ${y+13}" fill="none" stroke="#ffd23f" stroke-width="2.2" stroke-linecap="round"/><circle cx="76" cy="${y+14}" r="2.8" fill="#ffd23f"/></g>`;
+ /* everyone is a baby; finishing the track earns a graduation cap */
+ return {D,svg:(sp,c,grad,bg)=>{const k=D[sp]||D.cat;STK2EYE=bg&&bg!=='#000'&&c==='#ffffff'?'#2a0f18':null;STK2BG=bg||'#000';return `<g transform="translate(60 64) scale(.86) translate(-60 -60)">${k.d(c,1.28)}${grad?cap(c,k.cap||30,bg||'#000'):''}</g>`}};
+})();
+
+function stickSVG(sp,col,ring,size,baby,sbg){
+  /* baby critters only; finishing the whole track adds a black graduation cap. sbg: 'black' (default) or 'bright' */
+  const c=col||STK_COL[0],bright=sbg==='bright',lum=(h=>{const n=parseInt(h.slice(1),16);return((n>>16)*299+((n>>8)&255)*587+(n&255)*114)/1000})(c),
+    line=bright?(lum>170?'#1a1a1a':'#ffffff'):c,bg=bright?c:'#000';
+  const art=STK2.svg(STK2.D[sp]?sp:'cat',line,!baby,bg);
+  return `<svg viewBox="0 0 120 120" width="${size}" height="${size}" aria-hidden="true"><circle cx="60" cy="60" r="${ring?57:60}" fill="${bg}" ${ring?`stroke="${ring}" stroke-width="6"`:''}/>${art}</svg>`;
 }
 const isGrown=()=>avRing()===3;
 function avatarSVG(a,size){
-  a=a||{};if(a.style==='stick')return stickSVG(a.sp,a.col,RINGS[avRing()][0],size,!isGrown());const bg=AVBG.includes(a.bg)?a.bg:AVBG[0],ring=RINGS[avRing()][0],ini=avIni(a),light=['#00d1c1','#ffd23f','#3ccf91'].includes(bg),tc=light?'#111':'#fff';
+  a=a||{};if(a.style==='stick')return stickSVG(a.sp,a.col,RINGS[avRing()][0],size,!isGrown(),a.sbg);const bg=AVBG.includes(a.bg)?a.bg:AVBG[0],ring=RINGS[avRing()][0],ini=avIni(a),light=['#00d1c1','#ffd23f','#3ccf91'].includes(bg),tc=light?'#111':'#fff';
   const paw=`<g fill="${tc}" opacity=".9"><ellipse cx="60" cy="68" rx="14" ry="11.5"/><circle cx="44" cy="52" r="6"/><circle cx="54" cy="44" r="6"/><circle cx="66" cy="44" r="6"/><circle cx="76" cy="52" r="6"/></g>`;
   const txt=ini?`<text x="60" y="${ini.length>2?74:77}" text-anchor="middle" font-family="'Lilita One',Nunito,system-ui,sans-serif" font-size="${ini.length>2?36:46}" fill="${tc}" letter-spacing="1">${ini}</text>`:paw;
   return `<svg viewBox="0 0 120 120" width="${size}" height="${size}" aria-hidden="true"><circle cx="60" cy="60" r="57" fill="${bg}" stroke="${ring}" stroke-width="6"/><circle cx="60" cy="60" r="51" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.5"/>${txt}</svg>`;
@@ -2891,9 +2923,10 @@ function avatarSVG(a,size){
 let avEdit=false,AV=null;
 function avDraw(){
   const a=AV,r=avRing();
-  let h=`<div class="mq"><span class="tag">Your badge</span><p>Pick a stick critter or your initials. It shows in the header and on your Paw of Approval, and the ring color shows your level.${a.style==='stick'?(isGrown()?' Your critter is all grown up!':' Your critter starts as a baby and grows up when you finish the whole track.'):''}</p></div><div class="avprev"><span id="avpic">${avatarSVG(a,150)}</span><b>${soEsc(a.nick||'Your name')}</b></div>`;
+  let h=`<div class="mq"><span class="tag">Your badge</span><p>Pick a stick critter or your initials. It shows in the header and on your Paw of Approval, and the ring color shows your level.${a.style==='stick'?(isGrown()?' Your critter has earned its graduation cap! 🎓':' Finish your whole track and your critter earns a graduation cap. 🎓'):''}</p></div><div class="avprev"><span id="avpic">${avatarSVG(a,150)}</span><b>${soEsc(a.nick||'Your name')}</b></div>`;
   h+='<div class="avsec"><b>Style</b><div class="roles" style="justify-content:flex-start">'+[['stick','Stick critter'],['badge','Initials badge']].map(([k,l])=>`<button data-avst="${k}" class="${(a.style||'badge')===k?'on':''}">${l}</button>`).join('')+'</div></div>';
-  if(a.style==='stick'){h+='<div class="avsec"><b>Critter</b><div class="avrow">'+STKSP.map(s=>`<button class="avopt ${a.sp===s?'on':''}" data-avsp="${s}" aria-label="${stkName(s,!isGrown())}">${stickSVG(s,a.col,null,48,!isGrown())}<span>${stkName(s,!isGrown())}</span></button>`).join('')+'</div></div>';
+  if(a.style==='stick'){h+='<div class="avsec"><b>Critter</b><div class="avrow">'+STKSP.map(s=>`<button class="avopt ${a.sp===s?'on':''}" data-avsp="${s}" aria-label="${stkName(s,true)}">${stickSVG(s,a.col,null,48,!isGrown(),a.sbg)}<span>${stkName(s,true)}</span></button>`).join('')+'</div></div>';
+   h+='<div class="avsec"><b>Background</b><div class="roles" style="justify-content:flex-start">'+[['black','Black'],['bright','Bright']].map(([k,l])=>`<button data-avsb="${k}" class="${(a.sbg||'black')===k?'on':''}">${l}</button>`).join('')+'</div></div>';
    h+='<div class="avsec"><b>Line color</b><div class="avrow">'+STK_COL.map(c=>`<button class="sw2 ${a.col===c?'on':''}" data-avc="col" data-v="${c}" style="background:${c}" aria-label="Line color ${c}"></button>`).join('')+'</div></div>';}
   h+=`<div class="avsec"><b>Name</b><label class="tname"><input data-avn="1" value="${soEsc(a.nick||'')}" maxlength="20" placeholder="e.g. Jamie Rivera" aria-label="Name"></label></div><div class="avsec"><b>Initials</b><label class="tname"><input data-avi="1" value="${soEsc(a.ini||'')}" maxlength="3" placeholder="${soEsc(avIni({nick:a.nick})||'JR')}" aria-label="Initials"></label></div>`;
   if(a.style!=='stick')h+='<div class="avsec"><b>Badge color</b><div class="avrow">'+AVBG.map(c=>`<button class="sw2 ${a.bg===c?'on':''}" data-avc="bg" data-v="${c}" style="background:${c}" aria-label="Badge color ${c}"></button>`).join('')+'</div></div>';
@@ -2904,6 +2937,7 @@ function avDraw(){
 function avAct(d){
   if(d.avst){AV.style=d.avst;if(d.avst==='stick'){AV.sp=AV.sp&&STK[AV.sp]?AV.sp:'cat';AV.col=AV.col||STK_COL[0]}return avDraw()}
   if(d.avsp){AV.sp=d.avsp;return avDraw()}
+  if(d.avsb){AV.sbg=d.avsb;return avDraw()}
   if(d.avc){AV[d.avc]=d.v;return avDraw()}
   if(d.a==='avsave'){avSave(AV);avEdit=false;say('Saved'+(AV.nick?', '+AV.nick:'')+'!');avHeader();start()}
 }
@@ -2917,7 +2951,7 @@ function tmSavePrefs(){try{localStorage.setItem('cdx-team',JSON.stringify({n:TM.
 function tmStop(){clearInterval(tmT);tmT=null}
 function teamStart(r){
   tmStop();const p=tmPrefs()||{};
-  TM={r,phase:'setup',n:p.n||2,names:p.names||['Paws','Hooves','Claws','Feathers'],per:p.per||5,cats:(()=>{const c=(p.cats||['terms','sop','math','triage']).filter(k=>k!=='dx');return c.length?c:['terms','sop','math','triage']})(),timer:p.timer||0,score:[0,0,0,0],turn:0,qn:0};
+  TM={r,phase:'setup',n:p.n||2,names:p.names||['Paws','Hooves','Claws','Feathers'],per:p.per||5,cats:(()=>{const c=(p.cats||['terms','sop','math','triage']).filter(k=>k!=='dx');return c.length?c:['terms','sop','math','triage']})(),timer:[20,30,45].includes(p.timer)?p.timer:30,score:[0,0,0,0],turn:0,qn:0};
   teamDraw();
 }
 const tmEsc=soEsc;
@@ -2938,8 +2972,8 @@ function tqMath(r){const k=pick(r,Object.keys(MQ)),Q=MQ[k].g(r),q=Q.q.replace(/\
 function tqDx(r){const CASES=dxCases(),k=pick(r,CASES),o=shuffle(r,CASES.filter(c=>c.a!==k.a&&c.t===k.t)),pool=(o.length>=3?o:shuffle(r,CASES.filter(c=>c.a!==k.a))).slice(0,3);
   return{cat:'Diagnose it',q:`Name the ${k.t.toLowerCase()}:<ol class="sopl small">${k.c.slice(0,3).map(c=>`<li>${c}</li>`).join('')}</ol>`,a:k.a,ch:shuffle(r,[k.a,...pool.map(c=>c.a)])}}
 const TQ={terms:tqTerms,sop:tqSop,math:tqMath,dx:tqDx,triage:r=>(r()<.5?gVitals:gToxins)(r)};
-function tmNextQ(){TM.q=nr('team',()=>TQ[pick(TM.r,TM.cats)](TM.r));TM.res=null;TM.left=TM.timer*(TM.q&&TM.q.math?2:1);tmStop();
-  if(TM.timer)tmT=setInterval(()=>{if(mode!=='team'||!TM||TM.res){tmStop();return}TM.left--;const el=$('#tmclk');if(el)el.textContent=TM.left+'s';if(TM.left<=0){tmStop();tmAnswer(null)}},1000);
+function tmNextQ(){TM.q=nr('team',()=>TQ[pick(TM.r,TM.cats)](TM.r));TM.res=null;TM.left=TM.full=TM.timer*(TM.q&&TM.q.math?2:1);tmStop();
+  if(TM.timer)tmT=setInterval(()=>{if(mode!=='team'||!TM||TM.res){tmStop();return}TM.left--;const el=$('#tmclk');if(el)el.textContent=TM.left+'s';const bar=$('#tmbar');if(bar){bar.style.width=(100*TM.left/TM.full)+'%';bar.classList&&bar.classList.toggle('low',TM.left<=5)}if(TM.left<=0){tmStop();tmAnswer(null)}},1000);
   teamDraw()}
 function tmAnswer(i){if(TM.res)return;tmStop();const ok=i!=null&&TM.q.ch[i]===TM.q.a;TM.pick=i;TM.res=ok?'ok':'no';if(ok){TM.score[TM.turn]++;say(TM.names[TM.turn]+' +1!')}else say(i==null?'Time’s up!':'');teamDraw()}
 function teamDraw(){
@@ -2950,7 +2984,7 @@ function teamDraw(){
     h+=TM.names.slice(0,TM.n).map((nm,i)=>`<label class="tname"><span class="dot d${i}"></span><input data-ti="${i}" value="${tmEsc(nm)}" maxlength="18" aria-label="Team ${i+1} name"></label>`).join('');
     h+=`<b>Questions per team</b><div class="roles">${[3,5,10].map(n=>`<button data-tp="${n}" class="${TM.per===n?'on':''}">${n}</button>`).join('')}</div>`;
     h+=`<b>Topics</b><div class="roles">${TCAT.map(([k,l])=>`<button data-tc2="${k}" class="${TM.cats.includes(k)?'on':''}">${l}</button>`).join('')}</div>`;
-    h+=`<b>Timer</b><div class="roles">${[[0,'Off'],[20,'20 sec'],[30,'30 sec']].map(([v,l])=>`<button data-tt="${v}" class="${TM.timer===v?'on':''}">${l}</button>`).join('')}</div></div>`;
+    h+=`<b>Timer</b><small style="display:block;opacity:.75;margin:-2px 0 6px">Every turn is timed. Math gets double time.</small><div class="roles">${[[20,'20 sec'],[30,'30 sec'],[45,'45 sec']].map(([v,l])=>`<button data-tt="${v}" class="${TM.timer===v?'on':''}">${l}</button>`).join('')}</div></div>`;
     h+=`<div class="row"><button class="btn solid" data-a="tmgo" ${TM.cats.length?'':'disabled'}>Start game</button></div>`;
   }else{
     h+='<div class="board">'+TM.names.slice(0,TM.n).map((nm,i)=>`<div class="tsc ${TM.phase==='play'&&i===TM.turn?'on':''}"><span class="dot d${i}"></span>${tmEsc(nm)}<b>${TM.score[i]}</b></div>`).join('')+'</div>';
@@ -2958,6 +2992,7 @@ function teamDraw(){
       h+=`<div class="ans"><small>${w.length>1?'It’s a tie!':'Winner'}</small><strong>${w.map(tmEsc).join(' & ')}</strong><small>${mx} point${mx===1?'':'s'}</small></div><div class="row"><button class="btn solid" data-a="tmagain">Play again</button><button class="btn" data-a="tmsetup">Change teams</button></div>`}
     else{const Q=TM.q,total=TM.per*TM.n;
       h+=`<div class="tturn"><span>Up now: ${tmEsc(TM.names[TM.turn])}</span><span>Q ${TM.qn+1} of ${total}${TM.timer&&!TM.res?` · <b id="tmclk">${TM.left}s</b>`:''}</span></div>`;
+      if(TM.timer&&!TM.res)h+=`<div class="tmtrack"><i id="tmbar" class="${TM.left<=5?'low':''}" style="width:${100*TM.left/(TM.full||1)}%"></i></div>`;
       h+=`<div class="mq"><span class="tag">${Q.cat}</span><p>${Q.q}</p></div><div class="mch">`+Q.ch.map((c,i)=>{const cls=TM.res?(c===Q.a?'right':(TM.pick===i?'wrongc':'')):'';return `<button data-tq="${i}" class="${cls}" ${TM.res?'disabled':''}>${tmEsc(c)}</button>`}).join('')+'</div>';
       if(TM.res)h+=`<div class="mfb ${TM.res==='ok'?'ok':'no'}">${TM.res==='ok'?'Correct! +1 for '+tmEsc(TM.names[TM.turn]):'The answer: '+tmEsc(Q.a)}</div><div class="row"><button class="btn solid" data-a="tmnext">${TM.qn+1>=total?'See the winner':'Next team →'}</button></div>`}
   }
@@ -4058,8 +4093,8 @@ function lvlDraw(p,gain){
   const nx=p.lv+1,unl=[];
   if(nx>2)unl.push('Gold ring on your badge');
   if(nx<=2){document.querySelectorAll('.tabs button').forEach(b=>{if((TAB_LV[b.dataset.m]||0)===nx)unl.push(b.textContent.trim()+' tab')});unl.push(RINGS[nx][1].split(' — ')[0]+' on your badge');const np=PATHS.find(x=>x.lv===nx);if(np)unl.push(np.t+' training')}
-  const a=avLoad()||{},grow=nx>2&&a.style==='stick';if(nx>2){unl.push(grow?'Grown-up '+stkName(a.sp,false).toLowerCase()+' avatar':'Grown-up critter avatars');unl.push('Golden kibbles')}
-  return `<div class="lvlup">${grow?`<div class="grow">${stickSVG(a.sp,a.col,RINGS[2][0],80,true)}<span>➜</span>${stickSVG(a.sp,a.col,RINGS[3][0],120,false)}</div><p style="font-weight:800;color:#ffd23f;margin:4px 0 0">Your ${stkName(a.sp,true).toLowerCase()} grew up into a ${stkName(a.sp,false).toLowerCase()}!</p>`:`<div class="cbadge" style="margin:0 auto">${avatarSVG(a,110)}</div>`}<h2>${nx<=2?'Level up!':'Track complete!'}</h2><p style="font-size:18px">${nx<=2?'You’re now <b>'+TRACK[nx]+'</b>':'You finished <b>Scrubbed In</b> — the whole track!'}</p>${gain?`<div class="kgain">${BONE}+${gain} kibbles</div>`:''}${nx>2&&KIB.g?`<div class="kgain" style="color:#ffd23f">${GBONE}${PA&&PA.gold?'+'+PA.gold:KIB.g} golden kibbles</div>`:''}${unl.length?'<p class="fine">Unlocked</p><ul>'+unl.map(u=>'<li>'+soEsc(u)+'</li>').join('')+'</ul>':''}</div><div class="row"><button class="btn solid" data-a="pacert">See your Paw of Approval</button><button class="btn" data-a="paback">All paths</button></div>`;
+  const a=avLoad()||{},grow=nx>2&&a.style==='stick';if(nx>2){unl.push(grow?'A graduation cap for your '+stkName(a.sp,true).toLowerCase():'Graduation caps for critter badges');unl.push('Golden kibbles')}
+  return `<div class="lvlup">${grow?`<div class="grow">${stickSVG(a.sp,a.col,RINGS[2][0],80,true,a.sbg)}<span>➜</span>${stickSVG(a.sp,a.col,RINGS[3][0],120,false,a.sbg)}</div><p style="font-weight:800;color:#ffd23f;margin:4px 0 0">Your ${stkName(a.sp,true).toLowerCase()} graduated! 🎓</p>`:`<div class="cbadge" style="margin:0 auto">${avatarSVG(a,110)}</div>`}<h2>${nx<=2?'Level up!':'Track complete!'}</h2><p style="font-size:18px">${nx<=2?'You’re now <b>'+TRACK[nx]+'</b>':'You finished <b>Scrubbed In</b> — the whole track!'}</p>${gain?`<div class="kgain">${BONE}+${gain} kibbles</div>`:''}${nx>2&&KIB.g?`<div class="kgain" style="color:#ffd23f">${GBONE}${PA&&PA.gold?'+'+PA.gold:KIB.g} golden kibbles</div>`:''}${unl.length?'<p class="fine">Unlocked</p><ul>'+unl.map(u=>'<li>'+soEsc(u)+'</li>').join('')+'</ul>':''}</div><div class="row"><button class="btn solid" data-a="pacert">See your Paw of Approval</button><button class="btn" data-a="paback">All paths</button></div>`;
 }
 function start(){
   if(typeof tmStop==='function')tmStop();rushStop();rxStop();lbStop();sdStop();paStop();
