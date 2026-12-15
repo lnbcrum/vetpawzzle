@@ -353,7 +353,7 @@ main{max-width:560px;margin:0 auto;padding:18px 16px 40px}
 :is(.roles,.tool) button.on::before{left:-2px;width:16px;height:13px;margin-top:-6.5px;background:radial-gradient(circle 6px at 9.5px 6.5px,var(--bg) 5.9px,transparent 6.5px),linear-gradient(var(--bg),var(--bg)) 0 3.5px/6px 6px no-repeat}
 @keyframes pzsnap{0%{transform:scale(.92)}100%{transform:none}}
 @media (prefers-reduced-motion:reduce){:is(.roles,.tool) button.on{animation:none}}
-</style>
+.mq .sl{display:block;margin-top:8px;font-size:.92em}.taskbar{margin:10px 0 0;padding:10px 12px;border-radius:14px;background:#fff6c9;color:#1a1a1a;border:2px solid #ffd23f}.taskbar>b{display:block;font-size:13px;margin-bottom:6px}.taskbar button{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;background:#fff;border:1px solid #e8d77a;border-radius:10px;padding:8px 10px;margin:4px 0;font:inherit;color:inherit;cursor:pointer}.taskbar button span{font-weight:700;font-size:14px}.taskbar button small{white-space:nowrap;font-size:12px;opacity:.8}.taskbar .late,.dtasks .late{color:#c0392b}.taskbar .more{font-size:12px;opacity:.7}.dtasks{margin:8px 0}.dtasks b{font-size:13px}.dtasks ul{list-style:none;padding:0;margin:4px 0}.dtasks li{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;padding:5px 0;border-top:1px solid rgba(0,0,0,.08)}.dtasks li span{flex:1 1 60%;font-size:14px}.dtasks li small{opacity:.75}.dtasks li.tdone span{opacity:.6}.tdel{border:0;background:none;font-size:14px;cursor:pointer;opacity:.6;padding:2px 6px}.dasg{margin:8px 0;padding:10px;border:2px dashed #ffd23f;border-radius:12px}.dasg select,.dasg input[type=date]{width:100%;font:inherit;padding:8px;border-radius:8px;border:1px solid #bbb;background:#fff;color:#111}.dplay b{font-weight:800}.taskhi{outline:3px solid #ffd23f;outline-offset:2px}</style>
 </head>
 <body>
 <header class="lid">
@@ -379,6 +379,7 @@ main{max-width:560px;margin:0 auto;padding:18px 16px 40px}
     <button role="tab" data-m="sd" class="pzR pzY2 pzH">Sudden Death</button>
     <button role="tab" data-m="escape" class="pzL pzY1 pzB pzK">Pawzzi’s Escape</button>
   </nav>
+  <div class="taskbar" id="taskbar" hidden></div>
   <button class="joinbar" id="joinbar" hidden><b>☁️ Join your clinic team</b><span>Tap here to sign in and enter your clinic code</span></button>
 </header>
 <main>
@@ -1091,7 +1092,7 @@ function paintAct(d,region){
   if(cur.t.includes(region)){
     if(P.col!==cur.c[0]){P.miss++;return say('Right spot — wrong color! This one’s '+cur.c[0]+'.')}
     P.fill[region]=col[1];
-    if(cur.t.every(x=>P.fill[x]===cur.c[1])){P.cur++;say(['Nice!','Spot on!','Good eye!','Nailed it!'][P.cur%4]);if(P.cur>=P.prompts.length){P.done=true;kib(P.miss?5:10,'Paint by Parts finished');say(P.miss?'Patient discharged!':'Perfect exam — no mistakes!',1)}}
+    if(cur.t.every(x=>P.fill[x]===cur.c[1])){P.cur++;say(['Nice!','Spot on!','Good eye!','Nailed it!'][P.cur%4]);if(P.cur>=P.prompts.length){P.done=true;playEnd('paint');kib(P.miss?5:10,'Paint by Parts finished');say(P.miss?'Patient discharged!':'Perfect exam — no mistakes!',1)}}
     else say('Keep going — '+cur.mark+' covers more than one part');
   }else{P.miss++;say('That’s the '+pbName(region)+' — try again')}
   paintDraw();
@@ -1175,7 +1176,7 @@ function mathAct(d){
   if(d.mc!=null)ok=d.mc===M.q.ans;
   else if(d.a==='mcheck'){if(!M.inp||M.inp==='.')return say('Type an answer first');ok=Math.abs(parseFloat(M.inp)-M.q.ans)<=M.q.tol+1e-9}
   if(ok===null)return;
-  M.total++;if(ok){M.right++;M.streak++;kib(1);say(M.streak>2?M.streak+' in a row!':'Nice!')}else{M.streak=0;say('')}
+  M.total++;playQ('numbers');if(ok){M.right++;M.streak++;kib(1);say(M.streak>2?M.streak+' in a row!':'Nice!')}else{M.streak=0;say('')}
   M.res=ok?'ok':'no';mathDraw();
 }
 
@@ -1696,14 +1697,14 @@ function sopAct(d){
   if(d.a==='snext')return sopNew();
   const I=SO.it;
   if(d.so!=null&&soFmt==='order'){const i=+d.so;
-    if(i===I.placed.length){I.placed.push(i);I.bad=-1;if(I.placed.length===I.sop.steps.length){SO.total++;if(!SO.miss)SO.right++;kib(SO.miss?2:5,SO.miss?null:'Perfect order: '+I.sop.t);say(SO.miss?'SOP complete!':'Perfect order!')}}
+    if(i===I.placed.length){I.placed.push(i);I.bad=-1;if(I.placed.length===I.sop.steps.length){SO.total++,playQ('sop');if(!SO.miss)SO.right++;kib(SO.miss?2:5,SO.miss?null:'Perfect order: '+I.sop.t);say(SO.miss?'SOP complete!':'Perfect order!')}}
     else{SO.miss++;I.bad=i;say('Not yet — what has to happen before that?')}
     return sopDraw()}
   if(d.sm!=null&&!SO.res){const i=+d.sm;
-    if(i===I.w){SO.res=SO.miss?'late':'ok';kib(SO.miss?1:3);SO.total++;if(!SO.miss)SO.right++;say(SO.miss?'Got it':'Sharp eye!')}
-    else{SO.miss++;I.tapped.push(i);say('That step is fine — keep looking');if(SO.miss>=3){SO.res='no';SO.total++}}
+    if(i===I.w){SO.res=SO.miss?'late':'ok';kib(SO.miss?1:3);SO.total++,playQ('sop');if(!SO.miss)SO.right++;say(SO.miss?'Got it':'Sharp eye!')}
+    else{SO.miss++;I.tapped.push(i);say('That step is fine — keep looking');if(SO.miss>=3){SO.res='no';SO.total++,playQ('sop')}}
     return sopDraw()}
-  if(d.sx!=null&&!SO.res){const i=+d.sx;SO.pickd=i;SO.total++;if(I.ch[i]===I.a){SO.right++;SO.res='ok';kib(1);say('Nice!')}else{SO.res='no';say('')}return sopDraw()}
+  if(d.sx!=null&&!SO.res){const i=+d.sx;SO.pickd=i;SO.total++,playQ('sop');if(I.ch[i]===I.a){SO.right++;SO.res='ok';kib(1);say('Nice!')}else{SO.res='no';say('')}return sopDraw()}
 }
 
 /* ---------- TERMS FLASHCARDS ---------- */
@@ -1772,12 +1773,12 @@ function termsAct(d){
   if(d.a==='trev'){if(TC.pk==null){tRev=!tRev}return termsDraw()}
   if(d.a==='ttype'&&c._type&&TC.tok==null&&!tStudy){const el=document.getElementById('ttype'),v=((el&&el.value)||'').trim();if(!v){if(el)el.focus();return}
     TC.typed=v;const ok=abbrAccept(c.t).includes(abbrNorm(v));TC.tok=ok;
-    if(ok){if(!c.miss){TC.got++;kib(1)}TC.known[c.t]=(TC.known[c.t]||0)+1;say('Nice!')}else{c.miss=true;if(TC.known[c.t])delete TC.known[c.t];say('')}
+    playQ('terms');if(ok){if(!c.miss){TC.got++;kib(1)}TC.known[c.t]=(TC.known[c.t]||0)+1;say('Nice!')}else{c.miss=true;if(TC.known[c.t])delete TC.known[c.t];say('')}
     tSave(TC.known);return termsDraw()}
   if(d.a==='tflip'){TC.flip=!TC.flip;return termsDraw()}
   if(d.to!=null&&TC.pk==null&&!tStudy){
     TC.pk=+d.to;const ok=tOpts(c)[TC.pk].t===c.t;
-    if(ok){if(!c.miss){TC.got++;kib(1)}TC.known[c.t]=(TC.known[c.t]||0)+1;say('Nice!')}
+    playQ('terms');if(ok){if(!c.miss){TC.got++;kib(1)}TC.known[c.t]=(TC.known[c.t]||0)+1;say('Nice!')}
     else{c.miss=true;if(TC.known[c.t])delete TC.known[c.t];say('')}
     tSave(TC.known);return termsDraw()}
   if(d.a==='tnext'){
@@ -1880,7 +1881,7 @@ function triageAct(d){
   if(d.tk2){trKind=d.tk2;return trNew()}
   if(d.a==='trchart'){TR.chart=!TR.chart;return trDraw()}
   if(d.a==='trnext')return trNew();
-  if(d.tr!=null&&!TR.res){const i=+d.tr;TR.pick=i;TR.total++;if(TR.q.ch[i]===TR.q.a){TR.right++;TR.res='ok';kib(1);say('Nice!')}else{TR.res='no';say('')}trDraw()}
+  if(d.tr!=null&&!TR.res){const i=+d.tr;TR.pick=i;TR.total++;playQ('triage');if(TR.q.ch[i]===TR.q.a){TR.right++;TR.res='ok';kib(1);say('Nice!')}else{TR.res='no';say('')}trDraw()}
 }
 
 /* ---------- ONBOARDING PATHS ---------- */
@@ -2637,7 +2638,7 @@ let PA=null,paT=null;
 const PA_SECS=20,PA_SECS_TYPE=30;
 function paStop(){clearInterval(paT);paT=null}
 function paClock(){paStop();const Z=PA&&PA.z;if(!Z||Z.i>=Z.qs.length||Z.res)return;const q=Z.qs[Z.i];Z.end=Date.now()+(q.type?PA_SECS_TYPE:PA_SECS)*(q.math?2:1)*1000;
-  if(typeof window==='undefined'||!document.getElementById)return;paT=setInterval(()=>{const Z2=PA&&PA.z;if(mode!=='path'||!Z2||Z2!==Z||Z.res||PA.view!=='quiz'){paStop();return}const l=Math.max(0,Math.ceil((Z.end-Date.now())/1000)),e=document.getElementById?document.getElementById('paclock'):null;if(e){e.textContent='⏱ '+l+'s';e.classList.toggle('low',l<=5)}if(l<=0){paStop();Z.res='no';Z.pick=-1;Z.timeout=1;paDraw()}},200)}
+  if(typeof window==='undefined'||!document.getElementById)return;paT=setInterval(()=>{const Z2=PA&&PA.z;if(mode!=='path'||!Z2||Z2!==Z||Z.res||PA.view!=='quiz'){paStop();return}const l=Math.max(0,Math.ceil((Z.end-Date.now())/1000)),e=document.getElementById?document.getElementById('paclock'):null;if(e){e.textContent='⏱ '+l+'s';e.classList.toggle('low',l<=5)}if(l<=0){paStop();Z.res='no';Z.pick=-1;Z.timeout=1;paMissAdd(Z,null);paDraw()}},200)}
 const pKey=()=>SMALL()?'cdx-paths-sa':'cdx-paths';
 // Module scores are saved by module NAME ("m:<name>"), so adding or reordering modules never shifts anyone's progress.
 // Older phones saved by position; paMig converts those once, using the module list they were saved against.
@@ -2687,8 +2688,10 @@ function paDraw(){
     SIGNOFF[p.id].forEach((sec,si)=>{h+=`<h3 class="vxh">${sec[0]}</h3><ul class="solist">`+sec[1].map((x,ii)=>{if(!laOK(x))return '';const v=so[si+'.'+ii];return `<li><button data-so="${si}.${ii}" class="${v?'on':''}"><span class="sobox">${v?'✓':''}</span><span>${soEsc(x)}${v?`<em>Signed ${soEsc(v.i)} · ${v.d}</em>`:''}</span></button></li>`}).join('')+'</ul>'});
   }else if(PA.view==='quiz'){
     const Z=PA.z;
-    if(Z.i>=Z.qs.length){const sc=Math.round(Z.right/Z.qs.length*100),pass=sc>=80;
-      h+=`<div class="ans ${pass?'':'miss'}"><small>${PA.p.mods[Z.m][0]}</small><strong>${sc}%</strong><small>${pass?'Passed! Next module unlocked.':'Need 80% to pass — try again.'}</small>${Z.gain?`<div class="kibchip" style="margin:10px auto 0">${BONE}+${Z.gain} kibbles</div>`:''}</div><div class="row"><button class="btn solid" data-a="paback2">Back to path</button>${pass?'':'<button class="btn" data-a="paretry">Try again</button>'}</div>`}
+    if(Z.i>=Z.qs.length&&Z.rv){const all=Z.right===Z.qs.length;
+      h+=`<div class="ans ${all?'':'miss'}"><small>Second look · ${PA.p.mods[Z.m][0]}</small><strong>${Z.right} of ${Z.qs.length}</strong><small>${all?'You fixed every miss!':'Getting there — the module itself is the best practice.'}</small></div><div class="row"><button class="btn solid" data-a="paback2">Back to path</button>${Z.miss&&Z.miss.length?`<button class="btn" data-a="pamiss">🔁 Practice these again (${Z.miss.length})</button>`:''}${Z.pass?'':'<button class="btn" data-a="paretry">Retake the module</button>'}</div>`}
+    else if(Z.i>=Z.qs.length){const sc=Math.round(Z.right/Z.qs.length*100),pass=sc>=80;
+      h+=`<div class="ans ${pass?'':'miss'}"><small>${PA.p.mods[Z.m][0]}</small><strong>${sc}%</strong><small>${pass?'Passed! Next module unlocked.':'Need 80% to pass — try again.'}</small>${Z.gain?`<div class="kibchip" style="margin:10px auto 0">${BONE}+${Z.gain} kibbles</div>`:''}</div><div class="row">${Z.miss&&Z.miss.length?`<div class="row"><button class="btn solid" data-a="pamiss">🔁 Practice my misses (${Z.miss.length})</button></div><p class="fine" style="text-align:center;margin-top:-4px">Same ideas, asked a new way.</p>`:''}<div class="row"><button class="btn ${Z.miss&&Z.miss.length?'':'solid'}" data-a="paback2">Back to path</button>${pass?'':'<button class="btn" data-a="paretry">Try again</button>'}</div>`}
     else{const Q=Z.qs[Z.i],secs=(Q.type?PA_SECS_TYPE:PA_SECS)*(Q.math?2:1),l=Z.res?0:Math.max(0,Math.ceil(((Z.end||Date.now()+secs*1000)-Date.now())/1000));
       h+=`<div class="tturn"><span>${PA.p.mods[Z.m][0]}</span><span>${Z.res?'':`<b id="paclock" class="paclock${l<=5?' low':''}">⏱ ${l}s</b> · `}${Z.i+1} of ${Z.qs.length}</span></div>`;
       if(Z.timeout&&Z.res)h+=`<div class="mfb no" style="margin:0 0 8px">⏰ Time’s up!</div>`;
@@ -2709,6 +2712,24 @@ function paDraw(){
 function paSpread(qs){let p1=-1,p2=-2;qs.forEach(q=>{if(q.type||!q.ch||q.ch.length<2)return;let i=q.ch.indexOf(q.a);if(i<0)return;
   if(i===p1&&i===p2){const j=(i+1+Math.floor(Math.random()*(q.ch.length-1)))%q.ch.length;q.ch=q.ch.slice();[q.ch[i],q.ch[j]]=[q.ch[j],q.ch[i]];i=j}p2=p1;p1=i})}
 function paQuiz(m){const g=PA.p.mods[m][1],n=PA.p.mods[m][2],key='mod:'+PA.p.id+':'+m,S=SEEN[key]||(SEEN[key]=new Set()),qs=[],seen=new Set();for(let pass=0;pass<2&&qs.length<n;pass++){for(let t=0;qs.length<n&&t<n*25;t++){const q=g(PA.r),k=q.q+'|'+q.a+(q.svg?'|'+q.svg.length+q.svg.slice(-80):'');if(seen.has(k)||S.has(k)||!laOK(q))continue;seen.add(k);qs.push(q)}if(qs.length<n)S.clear()}qs.forEach(q=>S.add(q.q+'|'+q.a+(q.svg?'|'+q.svg.length+q.svg.slice(-80):'')));paSpread(qs);PA.z={m,qs,i:0,right:0,res:null,pick:null};PA.view='quiz';paDraw()}
+/* Practice my misses: each missed question comes back asked a different way */
+function paMissAdd(Z,pick){(Z.miss||(Z.miss=[])).push({q:Z.rv?Z.qs[Z.i].src:Z.qs[Z.i],pick})}
+function misspell(w,r){const s=String(w),out=new Set();for(let t=0;t<40&&out.size<3;t++){const k=Math.floor(r()*4),i=1+Math.floor(r()*Math.max(1,s.length-2));let x=s;
+  if(k===0&&i<s.length-1)x=s.slice(0,i)+s[i+1]+s[i]+s.slice(i+2);else if(k===1)x=s.slice(0,i)+s[i]+s.slice(i);else if(k===2&&s.length>4)x=s.slice(0,i)+s.slice(i+1);else{const v='AEIOU',j=[...s].findIndex((c,n)=>n>=i&&v.includes(c.toUpperCase()));if(j>0){const c=v[(v.indexOf(s[j].toUpperCase())+1+Math.floor(r()*4))%5];x=s.slice(0,j)+(s[j]===s[j].toLowerCase()?c.toLowerCase():c)+s.slice(j+1)}}
+  if(abbrNorm(x)!==abbrNorm(s))out.add(x)}return [...out]}
+function missQ(m,g,r,flipFirst){const Q=m.q,tag='🔁 Second look',why=Q.why||'';
+  if(Q.type&&Q.cat==='Abbreviations'){const t=TERMS.find(x=>x.t===Q.a);if(t){const pool=TERMS.filter(x=>x.c==='abbr');return {cat:tag,q:`What does <b>${soEsc(t.t)}</b> stand for?`,a:t.d,ch:shuffle(r,[t.d,...abbrWrong(r,t,termOthers(r,t,pool))]),why,src:Q}}}
+  if(Q.type){const bad=m.pick&&abbrNorm(m.pick)!==abbrNorm(Q.a)?[String(m.pick).toUpperCase()]:[];const ds=[...new Set([...bad,...misspell(String(Q.a).toUpperCase(),r)])].filter(x=>abbrNorm(x)!==abbrNorm(Q.a)).slice(0,3);
+    return {cat:tag,q:'Pick the right spelling. '+Q.q,a:String(Q.a).toUpperCase(),ch:shuffle(r,[String(Q.a).toUpperCase(),...ds]),why,src:Q}}
+  const tf=()=>({cat:tag,svg:Q.svg,q:`${Q.q}<br><span class="sl">Someone answered <b>“${soEsc(m.pick)}”</b>. Are they right?</span>`,a:'No — that’s not right',ch:['Yes — that’s right','No — that’s not right'],why:'The right answer is “'+stripT(Q.a)+'.” '+why,src:Q});
+  const canTF=m.pick&&m.pick!==Q.a&&Q.ch&&Q.ch.includes(m.pick);
+  if(!Q.svg&&Q.cat!=='Spelling bee'&&(flipFirst||!canTF)){const me=stripT(Q.q),others=[],seen=new Set([me]);
+    if(g)for(let t=0;t<60&&others.length<3;t++){let o;try{o=g(r)}catch(e){break}if(!o||o.type||o.svg)continue;const oq=stripT(o.q);if(seen.has(oq)||o.a===Q.a||(o.ch||[]).length&&o.ch.includes(Q.a)&&o.a===Q.a)continue;seen.add(oq);others.push(oq)}
+    if(others.length>=2)return {cat:tag,q:`<b>“${soEsc(stripT(Q.a))}”</b> is the right answer to which of these?`,a:me,ch:shuffle(r,[me,...others]),why,src:Q}}
+  if(canTF)return tf();
+  const ch=shuffle(r,Q.ch.slice());return {cat:tag,svg:Q.svg,q:'Take another look. '+Q.q,a:Q.a,ch,why,src:Q}}
+function paMiss(){const Z=PA.z;if(!Z||!Z.miss||!Z.miss.length)return;const g=PA.p.mods[Z.m][1],pass=Z.rv?Z.pass:Math.round(Z.right/Z.qs.length*100)>=80;
+  const qs=Z.miss.map((m,i)=>missQ(m,g,PA.r,(i+(Z.rv||0))%2===0));paSpread(qs);PA.z={m:Z.m,qs,i:0,right:0,res:null,pick:null,rv:(Z.rv||0)+1,pass};PA.view='quiz';paDraw()}
 function pathsAct(d){
   if(d.pp){PA.p=PATHS.find(p=>p.id===d.pp);PA.view='path';return paDraw()}
   if(d.a==='paback'){PA.view='list';return paDraw()}
@@ -2726,11 +2747,13 @@ function pathsAct(d){
   if(d.a==='pacert'){PA.view='cert';return paDraw()}
   if(d.pm!=null){if(PA.p.mods[+d.pm][3]==='cg')return cgtBegin(+d.pm);return paQuiz(+d.pm)}
   if(d.a==='paretry')return paQuiz(PA.z.m);
+  if(d.a==='pamiss')return paMiss();
   const Z=PA.z;if(!Z)return;
-  if(d.pq!=null&&!Z.res){paStop();const i=+d.pq;Z.pick=i;if(Z.qs[Z.i].ch[i]===Z.qs[Z.i].a){Z.right++;Z.res='ok';kib(1)}else Z.res='no';return paDraw()}
-  if(d.a==='patype'&&!Z.res){const el=document.getElementById('patype'),v=((el&&el.value)||'').trim();if(!v){if(el)el.focus();return}paStop();const Q=Z.qs[Z.i];Z.typed=v;if((Q.acc||[abbrNorm(Q.a)]).includes(abbrNorm(v))){Z.right++;Z.res='ok';kib(1)}else Z.res='no';return paDraw()}
+  if(d.pq!=null&&!Z.res){paStop();const i=+d.pq;Z.pick=i;if(Z.qs[Z.i].ch[i]===Z.qs[Z.i].a){Z.right++;Z.res='ok';kib(1)}else{Z.res='no';paMissAdd(Z,Z.qs[Z.i].ch[i])}return paDraw()}
+  if(d.a==='patype'&&!Z.res){const el=document.getElementById('patype'),v=((el&&el.value)||'').trim();if(!v){if(el)el.focus();return}paStop();const Q=Z.qs[Z.i];Z.typed=v;if((Q.acc||[abbrNorm(Q.a)]).includes(abbrNorm(v))){Z.right++;Z.res='ok';kib(1)}else{Z.res='no';paMissAdd(Z,v)}return paDraw()}
   if(d.a==='panext'&&Z.res){Z.i++;Z.res=null;Z.pick=null;Z.timeout=0;Z.typed='';Z.end=0;
-    if(Z.i>=Z.qs.length){const sc=Math.round(Z.right/Z.qs.length*100),st=PA.st[PA.p.id]=PA.st[PA.p.id]||{};{const mk=mkey(PA.p.mods[Z.m]);st[mk]=Math.max(st[mk]||0,sc);st._v=2}paSave();
+    if(Z.i>=Z.qs.length&&Z.rv){say(Z.right===Z.qs.length?'All fixed! 🎉':'');return paDraw()}
+    if(Z.i>=Z.qs.length){const sc=Math.round(Z.right/Z.qs.length*100),st=PA.st[PA.p.id]=PA.st[PA.p.id]||{};{const mk=mkey(PA.p.mods[Z.m]);st[mk]=Math.max(st[mk]||0,sc);st._v=2}paSave();if(sc>=80)playPass(PA.p.id,PA.p.mods[Z.m][0]);
       const mg=sc>=80?kibOnce('mod:'+PA.p.id+':'+PA.p.mods[Z.m][0],25,'Passed: '+PA.p.mods[Z.m][0]):0;Z.gain=mg;
       if(paDone(PA.p)===PA.p.mods.length&&sc>=80&&!KIB.once['cert:'+PA.p.id]){const nx=PA.p.lv+1;PA.gain=kibOnce('cert:'+PA.p.id,100,'Paw of Approval: '+PA.p.t);PA.gold=goldCheck();avHeader();say(nx<=2?'Level up! You’re now '+TRACK[nx]+' 🎉':'Scrubbed In complete!',1);roleChip();document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('locked',(TAB_LV[b.dataset.m]||0)>myLevel()));PA.view='lvl';return paDraw()}else say(sc>=80?'Module passed!':'')}
     return paDraw()}
@@ -3009,7 +3032,7 @@ function teamAct(d){
   if(d.a==='tmagain'){TM.phase='play';TM.score=[0,0,0,0];TM.turn=0;TM.qn=0;say('');return tmNextQ()}
   if(d.a==='tmsetup'){TM.phase='setup';say('');return teamDraw()}
   if(d.tq!=null)return tmAnswer(+d.tq);
-  if(d.a==='tmnext'&&TM.res){TM.qn++;if(TM.qn>=TM.per*TM.n){TM.phase='end';tmStop();say('Game over!',1);return teamDraw()}TM.turn=(TM.turn+1)%TM.n;return tmNextQ()}
+  if(d.a==='tmnext'&&TM.res){TM.qn++;if(TM.qn>=TM.per*TM.n){TM.phase='end';tmStop();playEnd('team');say('Game over!',1);return teamDraw()}TM.turn=(TM.turn+1)%TM.n;return tmNextQ()}
 }
 
 /* ---------- CLINIC HUNT (scavenger hunt) ---------- */
@@ -3196,12 +3219,12 @@ function escAnswer(j){const Q=ES.q;if(!Q||Q.res!=null)return;Q.res=j;const it=ES
 }
 function escAfter(){ES.q=null;
   const left=ES.its.filter(x=>!x.st).length;
-  if(ES.keys<ES.need&&ES.keys+left<ES.need)ES.state='lost';
+  if(ES.keys<ES.need&&ES.keys+left<ES.need){ES.state='lost';playEnd('escape')}
   escDraw();
 }
 function escExit(){if(!ES||ES.state!=='play'||ES.busy||ES.q)return;
   if(ES.keys<ES.need){const p=document.getElementById('escq');if(p)p.innerHTML=`<p class="huntmsg">🔒 Locked. You need ${ES.need-ES.keys} more key${ES.need-ES.keys===1?'':'s'}.</p>`;return}
-  escSetCat(380,196,()=>{escSetCat(420,196,()=>{ES.state='won';kib(3,'Pawzzi’s Escape');if(ERUN.idx>=ERUN.route.length-1){kib(10,'Pawzzi made it through the clinic');say('Made it through the whole clinic!',1)}else say('Escaped!',1);escDraw()})});
+  escSetCat(380,196,()=>{escSetCat(420,196,()=>{ES.state='won';playEnd('escape');kib(3,'Pawzzi’s Escape');if(ERUN.idx>=ERUN.route.length-1){kib(10,'Pawzzi made it through the clinic');say('Made it through the whole clinic!',1)}else say('Escaped!',1);escDraw()})});
 }
 
 /* ---------- shell ---------- */
@@ -3282,7 +3305,7 @@ function rushAnswer(id,j){const c=RU.cards.find(x=>x.id===id);if(!c||RU.done)ret
 function rushEnd(why){rushStop();RU.done=true;RU.cards=[];RU.open=null;RU.endWhy=why;
   const k=Math.min(12,Math.floor(RU.score/25));if(k)kib(k,'Shift Rush');
   RU.newBest=RU.score>RU.best;if(RU.newBest)try{localStorage.setItem('cdx-rushbest-'+myLevel(),RU.score)}catch(_){}
-  RU.kib=k;say(why==='lives'?'Shift over — too many misses':'Shift over!',1);rushDraw()}
+  RU.kib=k;playEnd('rush');say(why==='lives'?'Shift over — too many misses':'Shift over!',1);rushDraw()}
 function rushDraw(){const R=RU;let h='';
   h+=`<div class="ruhd"><span id="rutime" class="rutime">⏱ ${R.started?R.left:RUSH_SECS}s</span><span class="ruscore">${R.score} pts</span><span class="rulives">${'❤️'.repeat(Math.max(0,R.lives))}${'🖤'.repeat(RUSH_LIVES-Math.max(0,R.lives))}</span></div>`;
   if(!R.started){
@@ -3520,7 +3543,7 @@ function caseStart(r){const pool=casePool(),done=(()=>{try{return JSON.parse(loc
   CF={r,c,si:0,pat:100,cli:100,flags:{},pickd:null,log:[],done:false,ord:null};caseNextStep(0);caseDraw()}
 function caseNextStep(i){while(i<CF.c.steps.length&&CF.c.steps[i].if&&!CF.flags[CF.c.steps[i].if])i++;CF.si=i;CF.pickd=null;
   if(i>=CF.c.steps.length){CF.done=true;caseFinish();return}CF.ord=shuffle(CF.r,CF.c.steps[i].o.map((_,j)=>j))}
-function caseFinish(){const k=Math.round((CF.pat+CF.cli)/40);if(k)kib(k,'Case File: '+CF.c.name);try{const d=JSON.parse(localStorage.getItem('cdx-casedone'))||{};d[CF.c.id]=Math.max(d[CF.c.id]||0,CF.pat+CF.cli);localStorage.setItem('cdx-casedone',JSON.stringify(d))}catch(_){}say('Case closed',1)}
+function caseFinish(){playEnd('case');const k=Math.round((CF.pat+CF.cli)/40);if(k)kib(k,'Case File: '+CF.c.name);try{const d=JSON.parse(localStorage.getItem('cdx-casedone'))||{};d[CF.c.id]=Math.max(d[CF.c.id]||0,CF.pat+CF.cli);localStorage.setItem('cdx-casedone',JSON.stringify(d))}catch(_){}say('Case closed',1)}
 function caseMeter(lbl,v,col){return `<div class="cfm"><span>${lbl}</span><div class="cfbar"><i style="width:${Math.max(0,v)}%;background:${v>=70?col:v>=40?'#ffd23f':'#ff4f6d'}"></i></div><b>${Math.max(0,v)}</b></div>`}
 function caseDraw(){const C=CF.c,steps=C.steps.filter(s=>!s.if),n=steps.length,idx=Math.min(n,steps.indexOf(C.steps[CF.si])+1||n);
   let h=`<div class="cfhd"><div class="cfpet">${C.pet}</div><div><b>${soEsc(C.name)}</b><small>${soEsc(C.sub)}</small></div><span class="tag">${CF.done?'Closed':C.steps[CF.si].if?'Follow-up':'Step '+idx+' of '+n}</span></div>`;
@@ -3623,7 +3646,7 @@ function rxJudge(pickd){const S=RX.list[RX.i];let ok,msg;
   const left=Math.max(0,(RX.end-Date.now())/1000);
   if(ok){const pts=10+Math.round(left/2)+(S.err?5:0);RX.score+=pts;kib(1);msg+=` +${pts}`}else{RX.lives--;RX.log.push({S,msg})}
   RX.res={ok,msg,pickd};say(ok?'Nice catch':'Oops',1);rxDraw()}
-function rxNext(){RX.i++;RX.res=null;if(RX.i>=RX.list.length||RX.lives<=0){RX.done=true;rxStop();const k=Math.min(10,Math.floor(RX.score/20));if(k)kib(k,'Pharmacy Check');RX.kib=k;try{const b=+localStorage.getItem('cdx-rxbest-'+RX.lv)||0;RX.best=b;if(RX.score>b){localStorage.setItem('cdx-rxbest-'+RX.lv,RX.score);RX.newBest=true}}catch(_){} rxDraw();return}
+function rxNext(){RX.i++;RX.res=null;if(RX.i>=RX.list.length||RX.lives<=0){RX.done=true;playEnd('rx');rxStop();const k=Math.min(10,Math.floor(RX.score/20));if(k)kib(k,'Pharmacy Check');RX.kib=k;try{const b=+localStorage.getItem('cdx-rxbest-'+RX.lv)||0;RX.best=b;if(RX.score>b){localStorage.setItem('cdx-rxbest-'+RX.lv,RX.score);RX.newBest=true}}catch(_){} rxDraw();return}
   RX.end=Date.now()+rxSecs()*1000;rxDraw()}
 function rxDraw(){const R=RX;let h=`<div class="ruhd"><span id="rxclock" class="rutime">⏱ ${R.started&&!R.done?Math.max(0,Math.ceil((R.end-Date.now())/1000)):rxSecs()}s</span><span class="ruscore">${R.score} pts</span><span>Rx ${Math.min(R.i+1,RX_N)}/${RX_N}</span><span class="rulives">${'❤️'.repeat(Math.max(0,R.lives))}${'🖤'.repeat(RX_LIVES-Math.max(0,R.lives))}</span></div>`;
   if(!R.started){h+=`<div class="mq rintro"><span class="tag">${['CSR','Assistant','Tech'][Math.min(R.lv,2)]} level · ${RX_N} scripts</span><h3>💊 Pharmacy Check</h3><p>Compare the label to the doctor’s order. If everything matches, approve it. If something’s wrong, <b>tap the line that’s wrong</b>.</p><ul><li>The order uses abbreviations (BID, OU…) — the label is in plain English</li><li>Quantity isn’t on the order: do the math</li><li>${rxSecs()} seconds per script. 3 mistakes and you’re done.</li>${R.lv>=2?'<li>Watch for look-alike drug names, liquids and eye meds</li>':''}</ul><div class="row"><button class="btn solid" data-a="rxgo">Start checking</button></div></div>`;stage.innerHTML=h;return}
@@ -3816,7 +3839,7 @@ function lbBegin(){LB.started=true;LB.end=Date.now()+LB_SECS*1000;lbDraw();lbSto
 function lbJudge(j){const S=LB.list[LB.i],pk=j<0?null:S.ch[j],ok=pk===S.a,left=Math.max(0,(LB.end-Date.now())/1000);
   if(ok){const pts=10+Math.round(left);LB.score+=pts;kib(1);LB.res={ok,j,msg:`✓ ${S.a}. ${S.why} +${pts}`}}else{LB.lives--;LB.log.push(S);LB.res={ok,j,msg:`${j<0?'⏰ Time’s up.':'✗'} It’s ${S.a}. ${S.why}`}}
   say(ok?'Nice read':'Missed it',1);lbDraw()}
-function lbNext(){LB.i++;LB.res=null;if(LB.i>=LB.list.length||LB.lives<=0){LB.done=true;lbStop();const k=Math.min(10,Math.floor(LB.score/20));if(k)kib(k,'Lab Bench');LB.kib=k;try{const b=+localStorage.getItem('cdx-lbbest')||0;if(LB.score>b){localStorage.setItem('cdx-lbbest',LB.score);LB.newBest=true}}catch(_){}lbDraw();return}LB.end=Date.now()+LB_SECS*1000;lbDraw()}
+function lbNext(){LB.i++;LB.res=null;if(LB.i>=LB.list.length||LB.lives<=0){LB.done=true;playEnd('lab');lbStop();const k=Math.min(10,Math.floor(LB.score/20));if(k)kib(k,'Lab Bench');LB.kib=k;try{const b=+localStorage.getItem('cdx-lbbest')||0;if(LB.score>b){localStorage.setItem('cdx-lbbest',LB.score);LB.newBest=true}}catch(_){}lbDraw();return}LB.end=Date.now()+LB_SECS*1000;lbDraw()}
 function lbDraw(){const R=LB;let h=`<div class="ruhd"><span id="lbclock" class="rutime">⏱ ${R.started&&!R.done&&!R.res?Math.max(0,Math.ceil((R.end-Date.now())/1000)):LB_SECS}s</span><span class="ruscore">${R.score} pts</span><span>${Math.min(R.i+1,LB_N)}/${LB_N}</span><span class="rulives">${'❤️'.repeat(Math.max(0,R.lives))}${'🖤'.repeat(LB_LIVES-Math.max(0,R.lives))}</span></div>`;
   if(!R.started){h+=`<div class="mq rintro"><span class="tag">${myLevel()>=2?'Tech':'Assistant'} level · ${LB_N} specimens</span><h3>🔬 Lab Bench</h3><p>Read what’s on the slide, scope or tube — ${LB_SECS} seconds each.</p><ul><li>Fecal floats${myLevel()>=2?', blood smears, urine crystals':''} and ear cytology</li><li>Refractometer and PCV readings</li><li>Your in-house tests: chem printouts, coag tubes${SMALL()?'':', foal IgG'} and which test to run</li><li>3 misses and the lab closes</li></ul><div class="row"><button class="btn solid" data-a="lbgo">Start reading</button></div></div>`;stage.innerHTML=h;return}
   if(R.done){h+=`<div class="mfb ${R.lives>0?'ok':'no'}">${R.lives>0?'🔬 Bench cleared!':'😿 Too many misses — lab closed.'} ${R.score} points${R.kib?` · +${R.kib} kibbles`:''}${R.newBest?' · 🎉 New best!':''}</div>`;
@@ -3863,7 +3886,7 @@ function sdAsk(){SD.Q=sdQuestion(SD.r,SD.n);SD.Q.ord=SD.Q.ch;SD.res=null;SD.end=
 function sdAnswer(j){const Q=SD.Q,ok=j>=0&&Q.ch[j]===Q.a;SD.res={ok,j};
   if(ok){SD.n++;kib(1);say(SD.n%5===0?`🔥 ${SD.n} in a row!`:'Correct',1);sdDraw();setTimeout(()=>{if(SD&&SD.state==='play'&&SD.res&&SD.res.ok)sdAsk()},900)}
   else{sdStop();sdOver()}}
-function sdOver(){SD.state='over';const n=SD.n,best=+(sdLS('cdx-sdbest-'+myLevel())||0);SD.newBest=n>best;if(SD.newBest)sdLS('cdx-sdbest-'+myLevel(),n);
+function sdOver(){SD.state='over';playEnd('sd');const n=SD.n,best=+(sdLS('cdx-sdbest-'+myLevel())||0);SD.newBest=n>best;if(SD.newBest)sdLS('cdx-sdbest-'+myLevel(),n);
   const k=Math.min(15,Math.floor(n/2));if(k)kib(k,'Sudden Death');SD.kib=k;
   if(SD.daily)sdSubmit(n);say(n>=10?'What a run!':'Run over',1);sdDraw()}
 async function sdSubmit(n){if(!SB||!ME||!ME.clinic_id)return;try{const {error}=await SB.rpc('submit_score',{p_game:'sd',p_period:sdWeek(),p_score:n});if(error)SD.boardErr='';await sdBoard()}catch(_){}}
@@ -3973,7 +3996,7 @@ function cgName(id){if(id==='mane')return 'mane';if(id==='face:forelock')return 
   if(id.includes(':')){const [k,p]=id.split(':');return cgLegName(k)+' '+({halfp:'half pastern',coronet:'coronet',halfc:'lower cannon (sock)',cannon:'cannon (stocking)'}[p]||p)}return id}
 function cgCheck(){const E=cgExpect(),wrong=[];for(const [id,ok] of Object.entries(E)){const c=cgEff(id),n=c?CGNAME[c]:null;if(!ok.includes(n))wrong.push({id,got:n,want:ok})}
   CG.checked=true;CG.tries++;CG.wrong=wrong;if(CGT&&!wrong.length)CGT.tries=CG.tries;
-  if(!wrong.length){const k=CG.tries===1?12:6;kib(k,'Coggins: '+CG.desc);say(CG.tries===1?'Perfect Coggins!':'Coggins complete!',1)}else say(`${wrong.length} spot${wrong.length===1?'':'s'} to fix`,1);cgDraw()}
+  if(!wrong.length){if(!CGT)playEnd('paint');const k=CG.tries===1?12:6;kib(k,'Coggins: '+CG.desc);say(CG.tries===1?'Perfect Coggins!':'Coggins complete!',1)}else say(`${wrong.length} spot${wrong.length===1?'':'s'} to fix`,1);cgDraw()}
 function cgFix(){const show=CG.wrong.slice(0,6).map(w=>`<li><b>${soEsc(cgName(w.id))}</b>: ${w.got?soEsc(w.got.toLowerCase()):'not painted'} → should be ${soEsc(w.want.join(' or ').toLowerCase())}</li>`).join('');
       return `<div class="mfb no">${CG.wrong.length} spot${CG.wrong.length===1?'':'s'} don’t match — outlined in red (red means “fix this,” not “paint it red”).<ul class="cgfix">${show}${CG.wrong.length>6?`<li>…and ${CG.wrong.length-6} more</li>`:''}</ul><small>${soEsc(COATS[CG.coat].why)}</small></div>`;}
 function cgDraw(){const A=ART.horse,flashSet=new Set(CG.checked?CG.wrong.map(w=>w.id):[]),base='#d8d2c8';
@@ -4014,7 +4037,7 @@ var CGT=null;
 function cgtBegin(m){CGT={pid:PA.p.id,m,need:PA.p.mods[m][2],n:0,good:0};pbZoom=true;mode='paint';paintSub='coggins';kibView=false;avEdit=false;
   document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.m==='paint'));seed=100000+Math.floor(Math.random()*900000);start()}
 function cgtDone(){const T=CGT;CGT=null;pbZoom=false;const p=PATHS.find(x=>x.id===T.pid),sc=Math.round(T.good/T.need*100);
-  mode='path';seed=100000+Math.floor(Math.random()*900000);start();PA.p=p;const st=PA.st[p.id]=PA.st[p.id]||{},mk=mkey(p.mods[T.m]);st[mk]=Math.max(st[mk]||0,sc);st._v=2;paSave();
+  mode='path';seed=100000+Math.floor(Math.random()*900000);start();PA.p=p;const st=PA.st[p.id]=PA.st[p.id]||{},mk=mkey(p.mods[T.m]);st[mk]=Math.max(st[mk]||0,sc);st._v=2;paSave();if(sc>=80)playPass(p.id,p.mods[T.m][0]);
   if(sc>=80)kibOnce('mod:'+p.id+':'+p.mods[T.m][0],25,'Passed: '+p.mods[T.m][0]);
   if(paDone(p)===p.mods.length&&sc>=80&&!KIB.once['cert:'+p.id]){const nx=p.lv+1;PA.gain=kibOnce('cert:'+p.id,100,'Paw of Approval: '+p.t);PA.gold=goldCheck();avHeader();say(nx<=2?'Level up! You’re now '+TRACK[nx]+' 🎉':'Scrubbed In complete!',1);roleChip();PA.view='lvl';return paDraw()}
   PA.view='path';paDraw();say(sc>=80?`Coggins test passed — ${T.good} of ${T.need} horses!`:`${T.good} of ${T.need} horses right by the 2nd check — need all ${T.need}. Try again!`,1)}
@@ -4120,15 +4143,50 @@ try{const m=localStorage.getItem('pb-mode');if(START[m]&&document.querySelector(
 $('#new').addEventListener('click',fresh);
 try{const et=document.querySelector('.tabs [data-m=escape]');if(et)et.innerHTML=pawzziMini(38,'#d6125f')+'<span>Pawzzi’s Escape</span>'}catch(_){}
 $('#rolechip').addEventListener('click',()=>{rolePick=true;start()});
+$('#taskbar').addEventListener('click',e=>{const b=e.target.closest('[data-task]');if(b)taskGo(b.dataset.task)});
 $('#joinbar').addEventListener('click',()=>{AC.err='';AC.msg='';AC.view='home';acctDraw();try{stage.scrollIntoView({block:'start'})}catch(_){}});
 $('#avbtn').addEventListener('click',()=>{avEdit=true;kibView=false;start()});
 $('#kibchip').addEventListener('click',()=>{kibView=true;avEdit=false;start()});
 document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b&&myRole())rolePick=false;if(b&&typeof acctOpen!=='undefined'){acctOpen=false;DASH=null}if(b&&(kibView||avEdit||(!rolePick&&b.dataset.m===mode&&stage.querySelector('.rolepick')))&&b.dataset.m===mode){kibView=avEdit=false;return start()}if(b&&b.dataset.m!==mode){kibView=false;avEdit=false;mode=b.dataset.m;fresh()}});
 stage.addEventListener('input',e=>{if(avEdit&&AV&&(e.target.dataset.avn||e.target.dataset.avi)){if(e.target.dataset.avn){AV.nick=e.target.value;const p=document.querySelector('.avprev b');if(p)p.textContent=e.target.value||'Your name'}else AV.ini=e.target.value;const pic=$('#avpic');if(pic)pic.innerHTML=avatarSVG(AV,150);return}if(mode==='path'&&PA&&e.target.dataset.pn){PA[e.target.dataset.pn]=e.target.value;PA.st['_'+e.target.dataset.pn]=e.target.value;paSave();const c=e.target.dataset.pn==='name'?$('#cname'):null;if(c)c.textContent=e.target.value||'Your name';else{const m=document.querySelector('.cert .cmeta');if(m)m.textContent=(PA.clinic||'Your clinic')+' · '+new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})}}if(mode==='team'&&TM&&e.target.dataset.ti!=null)TM.names[+e.target.dataset.ti]=e.target.value;if(mode==='dx'&&e.target.id==='dxi')dxSug()});
 stage.addEventListener('keydown',e=>{if(mode==='dx'&&e.target.id==='dxi'&&e.key==='Enter'){e.preventDefault();dxGuess(e.target.value)}});
+/* ---------- PRACTICE LOG + ASSIGNED TASKS ----------
+   Rounds: games with an end count 1 per game; question-stream tabs count 1 round per 10 answers. */
+const TASKTABS={triage:'Triage',sop:'SOPs',terms:'Terms',team:'Team Play',paint:'Paint by Parts',numbers:'Math Camp',rush:'Shift Rush',case:'Case Files',rx:'Pharmacy Check',lab:'Lab Bench',sd:'Sudden Death',escape:'Pawzzi’s Escape'};
+const RQ={triage:10,sop:10,terms:10,numbers:10};
+function playLoad(){let p={};try{p=JSON.parse(localStorage.getItem('cdx-play'))||{}}catch(e){}p.t=p.t||{};p.pass=p.pass||{};p.base=p.base||{};return p}
+let PLAY=playLoad(),TASKS=[];
+function playSave(){try{localStorage.setItem('cdx-play',JSON.stringify(PLAY))}catch(e){}}
+function playT(tab){return PLAY.t[tab]||(PLAY.t[tab]={r:0,q:0})}
+function playQ(tab){const t=playT(tab);t.q++;t.at=new Date().toISOString();if(RQ[tab]&&t.q%RQ[tab]===0)t.r++;playSave();taskCheck()}
+function playEnd(tab){const t=playT(tab);t.r++;t.at=new Date().toISOString();playSave();taskCheck()}
+function playPass(pid,mod){PLAY.pass[pid+'|'+mod]=new Date().toISOString();playSave();taskCheck()}
+const taskGoal=t=>t.kind==='tab'?(t.rounds||1):1;
+function taskProg(t){if(t.kind==='tab'){const b=PLAY.base[t.id];return b==null?0:Math.max(0,((PLAY.t[t.ref]||{}).r||0)-b)}const at=PLAY.pass[t.ref];return at&&new Date(at)>=new Date(t.created_at)?1:0}
+function dueTxt(d,late){if(!d)return '';const t=new Date();t.setHours(0,0,0,0);const x=new Date(d+'T00:00:00'),n=Math.round((x-t)/864e5);
+  return n<0?(late||'<b class="late">overdue</b>'):n===0?'due today':n===1?'due tomorrow':'due '+x.toLocaleDateString('en-US',n<7?{weekday:'short'}:{month:'short',day:'numeric'})}
+async function taskLoad(){if(!SB||!ME||!ME.clinic_id)return;try{
+  const {data,error}=await SB.from('tasks').select('*').eq('user_id',ME.id).is('done_at',null).order('created_at');if(error)return;
+  TASKS=data||[];let seen=[];try{seen=JSON.parse(lsGet('cdx-taskseen')||'[]')}catch(e){}const nw=[];
+  TASKS.forEach(t=>{if(t.kind==='tab'&&PLAY.base[t.id]==null)PLAY.base[t.id]=(PLAY.t[t.ref]||{}).r||0;if(!seen.includes(t.id)){nw.push(t);seen.push(t.id)}});
+  const ids=new Set(TASKS.map(t=>t.id));Object.keys(PLAY.base).forEach(k=>{if(!ids.has(k))delete PLAY.base[k]});playSave();lsSet('cdx-taskseen',JSON.stringify(seen.slice(-300)));
+  taskBar();if(nw.length)say(nw.length>1?`📋 ${nw.length} new tasks from your manager`:'📋 New task from your manager: '+nw[0].label,1);taskCheck()}catch(e){}}
+let taskBusy=false;
+async function taskCheck(){taskBar();if(taskBusy||!TASKS.length)return;const done=TASKS.filter(t=>taskProg(t)>=taskGoal(t));if(!done.length)return;taskBusy=true;
+  for(const t of done){TASKS=TASKS.filter(x=>x!==t);delete PLAY.base[t.id];say('✅ Task done: '+t.label,1);try{if(SB)await SB.rpc('task_done',{p_id:t.id})}catch(e){}}playSave();taskBusy=false;taskBar()}
+function taskBar(){const b=typeof document!=='undefined'&&document.getElementById?document.getElementById('taskbar'):null;if(!b)return;
+  if(!TASKS.length){b.hidden=true;b.innerHTML='';return}b.hidden=false;
+  b.innerHTML=`<b>📋 From your manager</b>`+TASKS.slice(0,3).map(t=>{const g=taskGoal(t),p=Math.min(g,taskProg(t));return `<button data-task="${t.id}"><span>${soEsc(t.label)}</span><small>${t.kind==='tab'?`${p}/${g} round${g===1?'':'s'}`:'Pass it (80%)'}${t.due?' · '+dueTxt(t.due):''} ›</small></button>`}).join('')+(TASKS.length>3?`<small class="more">+${TASKS.length-3} more</small>`:'')}
+function taskGo(id){const t=TASKS.find(x=>x.id===id);if(!t)return;
+  if(t.kind==='tab'){const b=document.querySelector(`.tabs [data-m="${t.ref}"]`);if(b){b.click();try{b.scrollIntoView({inline:'center',block:'nearest'})}catch(_){}}return}
+  const [pid,mod]=t.ref.split('|');const pb=document.querySelector('.tabs [data-m="path"]');if(mode!=='path'&&pb)pb.click();
+  const p=PATHS.find(x=>x.id===pid);if(!p||!PA)return;PA.p=p;PA.view='path';paDraw();
+  setTimeout(()=>{const i=p.mods.findIndex(m=>m[0]===mod),el=i>=0&&document.querySelector(`[data-pm="${i}"]`);if(el){try{el.scrollIntoView({block:'center'})}catch(_){}el.classList.add('taskhi')}},60)}
+if(typeof document!=='undefined'&&document.addEventListener){document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')taskLoad()});
+  {const iv=setInterval(()=>{if(document.visibilityState!=='hidden')taskLoad()},120000);if(iv&&iv.unref)iv.unref()}}
 /* ---------- ACCOUNTS (Supabase): sign in with an emailed code, sync progress, manager dashboard ---------- */
 const SB_URL='https://zkmjuxzqxkbryzeqyjam.supabase.co',SB_KEY='sb_publishable_k97V8WO6EwqZkwuq56w1Pw_IihPITIp';
-const SYNC_KEYS=['cdx-role','cdx-paths','cdx-paths-sa','cdx-kib','cdx-terms','cdx-sign','cdx-avatar','cdx-pack'];
+const SYNC_KEYS=['cdx-role','cdx-paths','cdx-paths-sa','cdx-kib','cdx-terms','cdx-sign','cdx-avatar','cdx-pack','cdx-play'];
 let SB=null,SESSION=null,ME=null,MYCLINIC=null,AC={view:'home',email:'',sent:false,busy:false,err:'',msg:''},DASH=null,acctOpen=false,lastPushed='',SYNCERR='';
 const RLAB={front:'CSR · Critter Liaison',assistant:'Assistant · Kennel Crew',tech:'Tech · Scrubbed In'};
 function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
@@ -4146,7 +4204,7 @@ async function sbLoadMe(){
   const {data:p,error}=await SB.from('profiles').select('*').eq('id',SESSION.user.id).maybeSingle();
   if(error){AC.err=sbErr(error);acctRefresh();if(acctOpen)acctDraw();return}
   ME=p||null;MYCLINIC=null;
-  if(ME&&ME.clinic_id){const {data:c}=await SB.from('clinics').select('*').eq('id',ME.clinic_id).maybeSingle();MYCLINIC=c||null;applyClinic();await syncPull()}
+  if(ME&&ME.clinic_id){const {data:c}=await SB.from('clinics').select('*').eq('id',ME.clinic_id).maybeSingle();MYCLINIC=c||null;applyClinic();await syncPull();taskLoad()}
   roleChip();if(acctOpen)acctDraw();
   try{await flagFlush()}catch(_){}
 }
@@ -4170,6 +4228,7 @@ function syncSummary(){
   const lv=myLevel(),out={name:ME&&ME.display_name,role:lsGet('cdx-role'),level:lv,kib:KIB.n,golden:KIB.g||0,paths:[],at:new Date().toISOString()};
   try{for(const p of PATHS){if(p.lv>lv)continue;const so=SIGNOFF[p.id]?soCount(p.id):null;out.paths.push({id:p.id,t:p.t,done:paDone(p),total:p.mods.length,cert:certified(p.id),so})}}catch(e){}
   try{const st=paStore(),stuck=[];for(const p of PATHS){if(p.lv>lv)continue;p.mods.forEach((m,i)=>{const sc=modSc(st,p,i);if(sc!=null&&sc<80)stuck.push({t:m[0],best:sc})})}out.stuck=stuck.slice(0,5)}catch(e){}
+  try{out.play={};for(const [k,v] of Object.entries(PLAY.t))out.play[k]={r:v.r||0,q:v.q||0,at:v.at};out.tasks={};TASKS.forEach(t=>out.tasks[t.id]=Math.min(taskGoal(t),taskProg(t)))}catch(e){}
   try{out.text=progText()}catch(e){}
   return out;
 }
@@ -4241,11 +4300,11 @@ function acctDraw(){
 let dashIv=null;
 async function dashLoad(quiet){
   if(quiet&&DASH&&DASH.demo)return;
-  if(quiet&&DASH){DASH.busy=false}else{DASH={busy:true,rows:[],open:DASH&&DASH.open||{}};dashDraw()}
-  if(!dashIv){dashIv=setInterval(()=>{if(acctOpen&&DASH&&!DASH.demo&&document.querySelector('.dash')&&document.visibilityState!=='hidden')dashLoad(true);else{clearInterval(dashIv);dashIv=null}},20000);if(dashIv.unref)dashIv.unref()}
-  const [{data:ps,error:e1},{data:pg,error:e2},act]=await Promise.all([SB.from('profiles').select('*').eq('clinic_id',ME.clinic_id),SB.from('progress').select('user_id,summary,updated_at').eq('clinic_id',ME.clinic_id),(async()=>{try{return await SB.from('activity').select('kind,text,created_at').eq('clinic_id',ME.clinic_id).order('created_at',{ascending:false}).limit(15)}catch(_){return {data:null}}})()]);
+  if(quiet&&DASH){DASH.busy=false}else{DASH={busy:true,rows:[],open:DASH&&DASH.open||{},tasks:DASH&&DASH.tasks||[]};dashDraw()}
+  if(!dashIv){dashIv=setInterval(()=>{if(acctOpen&&DASH&&!DASH.demo&&document.querySelector('.dash')&&document.visibilityState!=='hidden'){if(!DASH.asg)dashLoad(true)}else{clearInterval(dashIv);dashIv=null}},20000);if(dashIv.unref)dashIv.unref()}
+  const [{data:ps,error:e1},{data:pg,error:e2},act,tk]=await Promise.all([SB.from('profiles').select('*').eq('clinic_id',ME.clinic_id),SB.from('progress').select('user_id,summary,updated_at').eq('clinic_id',ME.clinic_id),(async()=>{try{return await SB.from('activity').select('kind,text,created_at').eq('clinic_id',ME.clinic_id).order('created_at',{ascending:false}).limit(15)}catch(_){return {data:null}}})(),(async()=>{try{return await SB.from('tasks').select('*').eq('clinic_id',ME.clinic_id).order('created_at',{ascending:false}).limit(500)}catch(_){return {error:1}}})()]);
   if(DASH&&DASH.demo)return;
-  DASH.busy=false;DASH.err=e1||e2?sbErr(e1||e2):'';DASH.act=act&&!act.error&&act.data||null;
+  DASH.busy=false;DASH.err=e1||e2?sbErr(e1||e2):'';DASH.act=act&&!act.error&&act.data||null;DASH.tasks=tk&&!tk.error?tk.data||[]:null;
   const by={};(pg||[]).forEach(r=>by[r.user_id]=r);
   DASH.rows=(ps||[]).map(p=>({p,g:by[p.id]||null})).sort((a,b)=>(b.p.is_manager-a.p.is_manager)||a.p.display_name.localeCompare(b.p.display_name));
   dashDraw();
@@ -4261,19 +4320,41 @@ function demoDash(){if(dashIv){clearInterval(dashIv);dashIv=null}const P=PATHS.m
     mk('d4','Priya S.','tech',false,3910,1,[M(0,99,1,[15,15]),M(1,99,1,[50,50]),M(2,12,0,[24,37])],[{t:'Anesthesia guidelines',best:75}],26),
     mk('d5','Alex W.','front',false,310,0,[M(0,3)],[],50),
     mk('d6','Sam D.','assistant',false,0,0,null,[],120)],
-   act:[{kind:'path',text:'Kayla R. finished a training week: Week 2 — Check-in, checkout & discharge',created_at:at(0.4)},{kind:'flag',text:'Priya S. flagged a question: “Is this our clinic’s fluid rate?”',created_at:at(3)},{kind:'path',text:'Marcus T. earned the Paw of Approval: Critter Liaison — CSR Training',created_at:at(30)},{kind:'mod',text:'Alex W. passed Phones & messages',created_at:at(50)}]};
+   tasks:[{id:'t1',user_id:'d2',kind:'tab',ref:'triage',label:'Triage — play 3 rounds',rounds:3,due:new Date(now+2*864e5).toISOString().slice(0,10),created_at:at(20)},{id:'t2',user_id:'d2',kind:'mod',ref:'x',label:'Payments & estimates — Critter Liaison — CSR',rounds:1,due:new Date(now-864e5).toISOString().slice(0,10),created_at:at(40)},{id:'t3',user_id:'d4',kind:'tab',ref:'lab',label:'Lab Bench — play 5 rounds',rounds:5,created_at:at(30),done_at:at(4)},{id:'t4',user_id:'d3',kind:'tab',ref:'rx',label:'Pharmacy Check — play 2 rounds',rounds:2,created_at:at(10)}],
+   act:[{kind:'task',text:'Priya S. finished a task: Lab Bench — play 5 rounds',created_at:at(4)},{kind:'path',text:'Kayla R. finished a training week: Week 2 — Check-in, checkout & discharge',created_at:at(0.4)},{kind:'flag',text:'Priya S. flagged a question: “Is this our clinic’s fluid rate?”',created_at:at(3)},{kind:'path',text:'Marcus T. earned the Paw of Approval: Critter Liaison — CSR Training',created_at:at(30)},{kind:'mod',text:'Alex W. passed Phones & messages',created_at:at(50)}]};
+  const PL={d1:{triage:{r:12,at:at(2)},rush:{r:4,at:at(30)}},d2:{triage:{r:1,at:at(.5)},terms:{r:3,at:at(6)}},d3:{rx:{r:1,at:at(5)},sop:{r:6,at:at(28)},paint:{r:2,at:at(50)}},d4:{lab:{r:7,at:at(4)},sd:{r:3,at:at(26)},case:{r:2,at:at(70)}}},TP={d2:{t1:1},d3:{t4:1}};
+  DASH.rows.forEach(r=>{if(PL[r.p.id])r.g.summary.play=PL[r.p.id];if(TP[r.p.id])r.g.summary.tasks=TP[r.p.id]});
   dashDraw()}
+function dashPractice(s){const pl=Object.entries(s.play||{}).filter(([,v])=>v&&v.r>0).sort((a,b)=>String(b[1].at||'').localeCompare(String(a[1].at||'')));
+  if(!pl.length)return `<div class="dmeta">🎮 No practice games yet</div>`;
+  return `<div class="dmeta dplay">🎮 Practice rounds: ${pl.map(([k,v])=>`${soEsc(TASKTABS[k]||k)} <b>${v.r}</b>`).join(' · ')} · last played ${ago(pl[0][1].at)}</div>`}
+function asgPaths(p){const lv=p.is_manager?2:(RLV[p.role]||0);return PATHS.filter(x=>x.lv<=lv)}
+function dashTasks(p,s){const E=soEsc;if(DASH.tasks==null)return DASH.demo?'':`<div class="dmeta">📋 Tasks aren’t set up yet — run the tasks update in Supabase.</div>`;
+  const cut=Date.now()-14*864e5,mine=DASH.tasks.filter(t=>t.user_id===p.id&&(!t.done_at||new Date(t.done_at)>cut));let h='';
+  if(mine.length)h+=`<div class="dtasks"><b>📋 Tasks</b><ul>${mine.map(t=>{const g=t.kind==='tab'?(t.rounds||1):1,pr=t.done_at?g:Math.min(g,(s.tasks||{})[t.id]||0);
+    return `<li class="${t.done_at?'tdone':''}"><span>${t.done_at?'✅':'⬜'} ${E(t.label)}</span><small>${t.done_at?'done '+ago(t.done_at):(t.kind==='tab'?`${pr}/${g} rounds`:'not passed yet')+(t.due?' · '+dueTxt(t.due):'')}</small>${t.done_at||DASH.demo?'':`<button class="tdel" data-tdel="${t.id}" aria-label="Remove task">✕</button>`}</li>`}).join('')}</ul></div>`;
+  const A=DASH.asg;
+  if(A&&A.uid===p.id){const paths=asgPaths(p),tabs=Object.entries(TASKTABS).filter(([k])=>(TAB_LV[k]||0)<=(p.is_manager?2:(RLV[p.role]||0))&&document.querySelector(`.tabs [data-m="${k}"]`));
+    h+=`<div class="dasg"><b>Assign to ${E(p.display_name)}</b><div class="roles"><button data-dasg="kmod" class="${A.kind==='mod'?'on':''}">🎓 Training module</button><button data-dasg="ktab" class="${A.kind==='tab'?'on':''}">🎮 Practice tab</button></div>`;
+    if(A.kind==='mod')h+=`<label class="cfgf"><span>Module</span><select id="as-ref">${paths.map(x=>`<optgroup label="${E(x.t)}">${x.mods.map(m=>{const v=x.id+'|'+m[0];return `<option value="${E(v)}" ${A.ref===v?'selected':''}>${E(m[0])}</option>`}).join('')}</optgroup>`).join('')}</select><small>Done when they pass it with 80% or better.</small></label>`;
+    else h+=`<label class="cfgf"><span>Tab</span><select id="as-ref">${tabs.map(([k,l])=>`<option value="${k}" ${A.ref===k?'selected':''}>${E(l)}</option>`).join('')}</select></label><label class="cfgf"><span>Rounds</span><select id="as-n">${[1,2,3,5,10].map(n=>`<option ${+A.n===n?'selected':''}>${n}</option>`).join('')}</select><small>A round is one full game. In Triage, SOPs, Terms and Math Camp, a round is 10 questions.</small></label>`;
+    h+=`<label class="cfgf"><span>Due date (optional)</span><input type="date" id="as-due" value="${E(A.due||'')}"></label>${A.err?`<p class="acerr">${E(A.err)}</p>`:''}<div class="row"><button class="btn solid" data-dasg="save" ${A.busy?'disabled':''}>${A.busy?'Assigning…':'Assign'}</button><button class="btn" data-dasg="cancel">Cancel</button></div></div>`}
+  else if(!DASH.demo)h+=`<div class="row" style="justify-content:flex-start;margin:6px 0 0"><button class="btn" data-dtk="${p.id}">📋 Assign a task</button></div>`;
+  return h}
+function asgRead(){const A=DASH&&DASH.asg;if(!A)return;const g=id=>{const e=document.getElementById(id);return e?e.value:null};const r=g('as-ref'),n=g('as-n'),due=g('as-due');if(r!=null)A.ref=r;if(n!=null)A.n=+n;if(due!=null)A.due=due}
 function dashDraw(){
   acctOpen=true;const E=soEsc,C=DASH.demo?{name:'Willow Creek Animal Hospital',join_code:'DEMO42'}:MYCLINIC;let h=`<div class="cfgbox acct dash"><h2>📊 Team dashboard${DASH.demo?' <small class="demotag">DEMO</small>':''}</h2>${DASH.demo?'<p class="acmsg">👀 Sample clinic with made-up staff, so you can see what a manager sees. Nothing here is real.</p>':''}<p class="fine">${E(C?C.name:'')} · clinic code <b>${E(C?C.join_code:'')}</b>${DASH.demo?'':' · <button class="linkbtn" data-ac="dash">↻ Refresh</button>'}</p>${DASH.demo?'':'<p class="fine" style="margin-top:-6px">Updates every 20 seconds while this screen is open.</p>'}`;
   if(DASH.busy)h+='<p class="fine">Loading your team…</p>';
   if(DASH.err)h+=`<p class="acerr">${E(DASH.err)}</p>`;
-  if(DASH.act&&DASH.act.length)h+=`<div class="dact"><b>Recent activity</b><ul>${DASH.act.map(a=>`<li><span>${a.kind==='path'?'🎓':a.kind==='flag'?'🚩':'✅'}</span><div>${E(a.text)}<small>${ago(a.created_at)}</small></div></li>`).join('')}</ul></div>`;
+  if(DASH.act&&DASH.act.length)h+=`<div class="dact"><b>Recent activity</b><ul>${DASH.act.map(a=>`<li><span>${a.kind==='path'?'🎓':a.kind==='flag'?'🚩':a.kind==='task'?'📋':'✅'}</span><div>${E(a.text)}<small>${ago(a.created_at)}</small></div></li>`).join('')}</ul></div>`;
   if(!DASH.busy&&DASH.rows.length<2)h+='<p class="fine">No team members yet. Share your clinic code — each person signs in, taps “Join my clinic” and enters it.</p>';
   DASH.rows.forEach(({p,g})=>{const s=g&&g.summary||{},me=!!(ME&&p.id===ME.id);
     h+=`<div class="dcard"><div class="dtop"><b>${E(p.display_name)}${me?' (you)':''}</b><span>${p.is_manager?'Manager':E(RLAB[p.role]||p.role)}</span></div>`;
     h+=`<div class="dmeta">🦴 ${(s.kib||0).toLocaleString()} kibbles${s.golden?' · ✨ '+s.golden+' golden':''} · active ${ago(g&&g.updated_at)}</div>`;
     (s.paths||[]).forEach(t=>{const pct=t.total?Math.round(t.done/t.total*100):0;h+=`<div class="dpath"><span>${E(t.t)}</span><div class="dbar"><i style="width:${pct}%"></i></div><small>${t.done}/${t.total} modules${t.done>=t.total?' · 🐾 APPROVED':t.cert?' · <b class="newtag">🆕 new modules to finish</b>':''}${t.so?' · sign-off '+t.so[0]+'/'+t.so[1]:''}</small></div>`});
     if(!s.paths)h+='<div class="dmeta">Hasn’t opened their training yet.</div>';
+    h+=dashPractice(s);
+    if(!p.is_manager||!me)h+=dashTasks(p,s);
     if(s.stuck&&s.stuck.length)h+=`<div class="dstuck"><b>📚 Still working on:</b> ${s.stuck.map(x=>`${E(x.t)} <small>(best ${x.best}%)</small>`).join(' · ')}</div>`;
     if(!me&&!DASH.demo){h+=`<div class="roles dctl">${Object.entries(RLAB).map(([k,l])=>`<button data-dset="${p.id}" data-drole="${k}" class="${p.role===k?'on':''}">${l.split(' · ')[0]}</button>`).join('')}<button data-dset="${p.id}" data-dmgr="${p.is_manager?0:1}" class="${p.is_manager?'on':''}">🔑 Manager</button></div>`}
     h+=`<div class="row">${s.text?`<button class="btn" data-dopen="${p.id}">${DASH.open[p.id]?'Hide details':'Details'}</button>`:''}${me||DASH.demo?'':`<button class="btn" data-drm="${p.id}">Remove</button>`}</div>`;
@@ -4283,12 +4364,24 @@ function dashDraw(){
   stage.innerHTML=h;
 }
 async function acctAct(e){
-  const t=e.target.closest('[data-ac],[data-acrole],[data-actype],[data-dset],[data-dopen],[data-drm]');if(!t)return false;
+  const t=e.target.closest('[data-ac],[data-acrole],[data-actype],[data-dset],[data-dopen],[data-drm],[data-dasg],[data-dtk],[data-tdel]');if(!t)return false;
   const d=t.dataset,v=id=>((document.getElementById(id)||{}).value||'').trim();
   AC.err='';AC.msg='';
   if(d.acrole){AC.role=d.acrole;AC.name=v('ac-name');acctDraw();return true}
   if(d.actype){AC.ctype=d.actype;AC.name=v('ac-name');acctDraw();return true}
   if(d.dopen){DASH.open[d.dopen]=!DASH.open[d.dopen];dashDraw();return true}
+  if(d.dtk){DASH.asg={uid:d.dtk,kind:'mod',ref:'',n:3,due:''};dashDraw();const f=document.querySelector('.dasg');if(f)try{f.scrollIntoView({block:'center'})}catch(_){}return true}
+  if(d.dasg){const A=DASH.asg;if(!A)return true;asgRead();
+    if(d.dasg==='cancel'){DASH.asg=null;dashDraw();return true}
+    if(d.dasg==='kmod'||d.dasg==='ktab'){const k=d.dasg.slice(1);if(k!==A.kind){A.kind=k;A.ref=''}dashDraw();return true}
+    if(d.dasg==='save'){const row=DASH.rows.find(r=>r.p.id===A.uid);if(!row||!A.ref)return true;let label;
+      if(A.kind==='mod'){const [pid,mod]=A.ref.split('|'),pt=PATHS.find(x=>x.id===pid);label=mod+(pt?' ('+(['CSR','Assistant','Tech'][pt.lv]||'')+' training)':'')}else{const n=A.n||1;label=`${TASKTABS[A.ref]} — play ${n} round${n===1?'':'s'}`}
+      label=label.slice(0,190);A.busy=true;A.err='';dashDraw();
+      const {error}=await SB.from('tasks').insert({clinic_id:ME.clinic_id,user_id:A.uid,assigned_by:ME.id,kind:A.kind,ref:A.ref,label,rounds:A.kind==='tab'?(A.n||1):1,due:A.due||null});
+      A.busy=false;if(error){A.err=/relation|does not exist|schema cache/i.test(error.message||'')?'Tasks aren’t set up yet — run the tasks update in Supabase.':sbErr(error);dashDraw();return true}
+      DASH.asg=null;say('📋 Assigned to '+row.p.display_name,1);dashLoad(true);return true}
+    return true}
+  if(d.tdel){const t=(DASH.tasks||[]).find(x=>x.id===d.tdel);if(!t||!window.confirm('Remove this task?\n'+t.label))return true;const {error}=await SB.from('tasks').delete().eq('id',t.id);if(error){DASH.err=sbErr(error);dashDraw()}else{DASH.tasks=DASH.tasks.filter(x=>x!==t);dashDraw()}return true}
   if(d.dset){const row=DASH.rows.find(r=>r.p.id===d.dset);if(!row)return true;const role=d.drole||row.p.role,mgr=d.dmgr!=null?d.dmgr==='1':row.p.is_manager;
     if(d.dmgr==='1'&&!window.confirm('Give '+row.p.display_name+' manager access? They’ll see everyone’s progress and can change roles.'))return true;
     const {error}=await SB.rpc('set_staff',{p_user:row.p.id,p_role:role,p_is_manager:mgr});if(error){DASH.err=sbErr(error);dashDraw()}else{say('Saved',1);dashLoad()}return true}
@@ -4371,7 +4464,7 @@ stage.addEventListener('click',e=>{
   if(mode==='rx'&&rxClick(e))return;
   if(mode==='lab'&&lbClick(e))return;
   if(mode==='sd'&&sdClick(e))return;
-  if(e.target.closest('[data-ac],[data-acrole],[data-actype],[data-dset],[data-dopen],[data-drm]')){acctAct(e);return}
+  if(e.target.closest('[data-ac],[data-acrole],[data-actype],[data-dset],[data-dopen],[data-drm],[data-dasg],[data-dtk],[data-tdel]')){acctAct(e);return}
   const cf=e.target.closest('[data-cfg]');if(cf&&isMgr()){CFGMSG='';return cfgDraw()}
   if(e.target.closest('[data-a="cfgsave"]')&&isMgr()){const v=id=>(document.getElementById(id)||{}).value;const pin=(v('cfg-pin')||'').trim();
     if(!/^\d{4,8}$/.test(pin)){CFGMSG='⚠️ The manager PIN must be 4–8 numbers.';cfgDraw();try{window.scrollTo(0,0)}catch(_){}return}
