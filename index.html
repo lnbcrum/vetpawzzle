@@ -73,7 +73,7 @@ main{max-width:560px;margin:0 auto;padding:18px 16px 40px}
 .k.c{background:var(--red);color:#fff}.k.p{background:var(--yel);color:#2a1a00}.k.x{background:var(--x);color:#fff;opacity:.55}
 /* groups */
 .gg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
-.gt{min-height:68px;border-radius:10px;background:var(--card);border:2px solid var(--line);font-weight:800;font-size:min(15px,calc((min(100vw,560px) - 76px) / 4 / (var(--n) * .74)));line-height:1.15;padding:4px;overflow-wrap:anywhere;transition:transform .12s}
+.gt{min-height:68px;border-radius:10px;background:var(--card);border:2px solid var(--line);font-weight:800;font-size:min(15px,calc((min(100vw,560px) - 76px) / 4 / (var(--n) * .86)));line-height:1.15;padding:4px 2px;overflow-wrap:normal;word-break:normal;color:var(--ink);transition:transform .12s}
 .gt.on{background:var(--ink);color:var(--bg);border-color:var(--ink);transform:scale(.96)}
 .sv{border-radius:10px;padding:10px 12px;margin-bottom:6px;text-align:center;color:#fff}
 .sv b{display:block;font-size:16px}.sv span{font-size:14px}
@@ -353,7 +353,7 @@ main{max-width:560px;margin:0 auto;padding:18px 16px 40px}
 :is(.roles,.tool) button.on::before{left:-2px;width:16px;height:13px;margin-top:-6.5px;background:radial-gradient(circle 6px at 9.5px 6.5px,var(--bg) 5.9px,transparent 6.5px),linear-gradient(var(--bg),var(--bg)) 0 3.5px/6px 6px no-repeat}
 @keyframes pzsnap{0%{transform:scale(.92)}100%{transform:none}}
 @media (prefers-reduced-motion:reduce){:is(.roles,.tool) button.on{animation:none}}
-.mq .sl{display:block;margin-top:8px;font-size:.92em}.taskbar{margin:10px 0 0;padding:10px 12px;border-radius:14px;background:#fff6c9;color:#1a1a1a;border:2px solid #ffd23f}.taskbar>b{display:block;font-size:13px;margin-bottom:6px}.taskbar button{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;background:#fff;border:1px solid #e8d77a;border-radius:10px;padding:8px 10px;margin:4px 0;font:inherit;color:inherit;cursor:pointer}.taskbar button span{font-weight:700;font-size:14px}.taskbar button small{white-space:nowrap;font-size:12px;opacity:.8}.taskbar .late,.dtasks .late{color:#c0392b}.taskbar .more{font-size:12px;opacity:.7}.dtasks{margin:8px 0}.dtasks b{font-size:13px}.dtasks ul{list-style:none;padding:0;margin:4px 0}.dtasks li{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;padding:5px 0;border-top:1px solid rgba(0,0,0,.08)}.dtasks li span{flex:1 1 60%;font-size:14px}.dtasks li small{opacity:.75}.dtasks li.tdone span{opacity:.6}.tdel{border:0;background:none;font-size:14px;cursor:pointer;opacity:.6;padding:2px 6px}.dasg{margin:8px 0;padding:10px;border:2px dashed #ffd23f;border-radius:12px}.dasg select,.dasg input[type=date]{width:100%;font:inherit;padding:8px;border-radius:8px;border:1px solid #bbb;background:#fff;color:#111}.dplay b{font-weight:800}.taskhi{outline:3px solid #ffd23f;outline-offset:2px}</style>
+.mq .sl{display:block;margin-top:8px;font-size:.92em}.taskbar{margin:10px 0 0;padding:10px 12px;border-radius:14px;background:#fff6c9;color:#1a1a1a;border:2px solid #ffd23f}.taskbar>b{display:block;font-size:13px;margin-bottom:6px}.taskbar button{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;background:#fff;border:1px solid #e8d77a;border-radius:10px;padding:8px 10px;margin:4px 0;font:inherit;color:inherit;cursor:pointer}.taskbar button span{font-weight:700;font-size:14px}.taskbar button small{white-space:nowrap;font-size:12px;opacity:.8}.taskbar .late,.dtasks .late{color:#c0392b}.taskbar .more{font-size:12px;opacity:.7}.dtasks{margin:8px 0}.dtasks b{font-size:13px}.dtasks ul{list-style:none;padding:0;margin:4px 0}.dtasks li{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;padding:5px 0;border-top:1px solid rgba(0,0,0,.08)}.dtasks li span{flex:1 1 60%;font-size:14px}.dtasks li small{opacity:.75}.dtasks li.tdone span{opacity:.6}.tdel{border:0;background:none;font-size:14px;cursor:pointer;opacity:.6;padding:2px 6px}.dasg{margin:8px 0;padding:10px;border:2px dashed #ffd23f;border-radius:12px}.dasg select,.dasg input[type=date]{width:100%;font:inherit;padding:8px;border-radius:8px;border:1px solid #bbb;background:#fff;color:#111}.dplay b{font-weight:800}.taskhi{outline:3px solid #ffd23f;outline-offset:2px}.gname .gnch{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0 4px}.gname .gnch button{font:inherit;font-weight:700;font-size:14px;padding:8px 12px;border-radius:999px;border:2px solid rgba(0,0,0,.25);background:#fff;color:#111;cursor:pointer}.gname small{display:block;opacity:.8}.gt:disabled{opacity:.55}</style>
 </head>
 <body>
 <header class="lid">
@@ -377,6 +377,7 @@ main{max-width:560px;margin:0 auto;padding:18px 16px 40px}
     <button role="tab" data-m="rx" class="pzR pzY1 pzH">Pharmacy Check</button>
     <button role="tab" data-m="lab" class="pzL pzY3 pzS pzK">Lab Bench</button>
     <button role="tab" data-m="sd" class="pzR pzY2 pzH">Sudden Death</button>
+    <button role="tab" data-m="groups" class="pzL pzY3 pzK">Paw Links</button>
     <button role="tab" data-m="escape" class="pzL pzY1 pzB pzK">Pawzzi’s Escape</button>
   </nav>
   <div class="taskbar" id="taskbar" hidden></div>
@@ -415,6 +416,7 @@ const shuffle=(r,a)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.flo
 let msgT;const say=(t,keep)=>{const m=$('#msg');m.textContent=t;m.style.opacity=1;clearTimeout(msgT);if(!keep)msgT=setTimeout(()=>m.style.opacity=0,2200)};
 
 const RULES={
+ groups:'Find 4 groups of 4 that share something — words come from every part of the app. Some fit more than one group! Then name each group for bonus kibble. 4 mistakes allowed.',
  path:'Step-by-step training for new hires. Pick your role, pass each module, earn Pawzzi’s Paw of Approval.',
  triage:'Emergency or not? Triage calls from our small animal, equine and cattle flowcharts, normal vitals, and toxins that mean “call the vet now.”',
  sop:'Practice clinic SOPs: put the steps in order, pick what comes next, or find the step that’s wrong. Filter by role.',
@@ -523,7 +525,40 @@ const RAW=[
  ['___horse',3,'SEA SAW HOBBY DARK RACE WORK DRAFT ROCKING'],
  ['Things with scales',3,'PIANO MAP SNAKE IGUANA GECKO PYTHON FISH CLINIC']
 ];
-const CATS_ALL=RAW.map(([n,l,w])=>({n,l,w:w.split(' '),s:new Set(w.split(' '))}));
+const GRP_EXTRA=[
+ ['Toxic to dogs',0,'GRAPES,RAISINS,XYLITOL,CHOCOLATE,ONIONS,GARLIC,MACADAMIAS,IBUPROFEN,ANTIFREEZE,RAT BAIT,SAGO PALM'],
+ ['Toxic to cats',1,'LILIES,TYLENOL,PERMETHRIN,ANTIFREEZE,ONIONS,GARLIC'],
+ ['Toxic to horses',2,'RED MAPLE,BLISTER BEETLES,YEW,MONENSIN'],
+ ['Toxic to cattle',2,'NITRATES,LARKSPUR,WATER HEMLOCK,LEAD,YEW,BLUE-GREEN ALGAE'],
+ ['Exam room tools',0,'STETHOSCOPE,THERMOMETER,OTOSCOPE,SCANNER,SCALE,SYRINGE,MUZZLE'],
+ ['Surgery instruments',1,'SCALPEL,THUMB FORCEPS,HEMOSTAT,NEEDLE DRIVER,METZ,TOWEL CLAMP,SPAY HOOK'],
+ ['Sample tubes & cups',1,'PURPLE TOP,RED TOP,GREEN TOP,URINE CUP,FECAL KIT,SLIDE'],
+ ['X-ray gear',1,'LEAD APRON,THYROID SHIELD,LEAD GLOVES,DOSIMETER,TROUGH,CALIPERS,X-RAY PLATE'],
+ ['Lab equipment',1,'MICROSCOPE,CENTRIFUGE,REFRACTOMETER,SLIDE,FECAL KIT'],
+ ['Wound care',0,'GAUZE,VET WRAP,E-COLLAR,SUTURE,BANDAGE,SPLINT'],
+ ['Barn call gear',1,'HALTER,HOOF PICK,BUCKET,HORSESHOE,HAY,TWITCH,LEAD'],
+ ['Found on a fecal',2,'ROUNDWORM,HOOKWORM,WHIPWORM,TAPEWORM,COCCIDIA,GIARDIA'],
+ ['White blood cells',2,'NEUTROPHIL,LYMPHOCYTE,MONOCYTE,EOSINOPHIL,BASOPHIL'],
+ ['Urine crystals',2,'STRUVITE,CA OXALATE,BILIRUBIN,URATE'],
+ ['Dog vaccines',0,'DHPP,LEPTO,RABIES,BORDETELLA,LYME,FLU,PARVO'],
+ ['Horse vaccines',1,'EWT,WNV,RHINO,FLU,STRANGLES,RABIES,POTOMAC'],
+ ['Cat vaccines',1,'FVRCP,FELV,RABIES,CALICI'],
+ ['How often to give it',1,'SID,BID,TID,QID,Q8H,Q12H,EOD,PRN'],
+ ['How a med is given',1,'PO,SQ,IM,IV,IO,TOPICAL'],
+ ['Eye & ear abbreviations',2,'OD,OS,OU,AD,AS,AU'],
+ ['Chart shorthand',2,'HX,DX,TX,PX,RX,SX,R/O,DDX'],
+ ['Patient status shorthand',2,'BAR,QAR,WNL,NSF,DOA'],
+ ['Disease shorthand',2,'URI,UTI,CHF,CKD,GDV,IVDD,FLUTD'],
+ ['Directional terms',2,'CRANIAL,CAUDAL,ROSTRAL,DORSAL,VENTRAL,MEDIAL,LATERAL,PROXIMAL,DISTAL,PALMAR,PLANTAR'],
+ ['Cattle words',1,'HEIFER,STEER,BULL,PAIR,OPEN,BRED,SCOURS,RUMEN'],
+ ['Controlled drugs (log them)',2,'KETAMINE,BUTORPHANOL,BUPRENORPHINE,METHADONE,TELAZOL,DIAZEPAM,MIDAZOLAM,PHENOBARB,EUTHASOL'],
+ ['Anesthesia drugs',2,'PROPOFOL,ALFAXALONE,KETAMINE,TELAZOL,ISOFLURANE,DEXMED'],
+ ['IV fluids',2,'LRS,SALINE,NORM-R,PLASMALYTE,HETASTARCH,D5W'],
+ ['Front desk jobs',0,'CHECK-IN,ESTIMATE,INVOICE,DEPOSIT,REMINDER,REFILL,CHECKOUT'],
+ ['Pain signs',1,'PANTING,HUNCHED,GUARDING,TREMBLING,RESTLESS,VOCALIZING'],
+ ['Normal-vitals checks',1,'TEMP,PULSE,RESP,CRT,MM COLOR,WEIGHT']
+];
+const CATS_ALL=[...RAW.map(([n,l,w])=>({n,l,w:w.split(' ')})),...GRP_EXTRA.map(([n,l,w])=>({n,l,w:w.split(',')}))].map(c=>(c.s=new Set(c.w),c));
 const catsOK=()=>SMALL()?CATS_ALL.filter(c=>!isLA(c.n+' '+c.w.join(' '))):CATS_ALL;
 const solutions=(words,cats)=>{const fits=words.map(w=>cats.map((c,i)=>c.s.has(w)?i:-1).filter(i=>i>=0)),load=[0,0,0,0];let n=0;
   const go=k=>{if(n>1)return;if(k===words.length){n++;return}for(const c of fits[k])if(load[c]<4){load[c]++;go(k+1);load[c]--}};go(0);return n};
@@ -544,34 +579,46 @@ function groupsStart(r){
       const herr=cand.filter(x=>others.some(d=>d.s.has(x))),plain=cand.filter(x=>!others.some(d=>d.s.has(x)));
       const k=Math.min(herr.length,1+Math.floor(r()*2)),w=[...herr.slice(0,k),...plain].slice(0,4);
       if(w.length<4){ok=false;break}
-      w.forEach(x=>used.add(x));groups.push({n:c.n,l:c.l,w});
+      w.forEach(x=>used.add(x));groups.push({n:c.n,l:c.l,w,src:c});
     }
     if(!ok)continue;
     const all=groups.flatMap(g=>g.w),amb=all.filter(x=>ch.filter(c=>c.s.has(x)).length>1).length;
     if(amb>=need&&solutions(all,ch)===1)out=groups;
   }
-  G={cats:out,left:shuffle(r,out.flatMap((c,i)=>c.w.map(x=>({x,c:i})))),sel:[],solved:[],miss:0,done:false,r};
+  G={cats:out,left:shuffle(r,out.flatMap((c,i)=>c.w.map(x=>({x,c:i})))),sel:[],solved:[],miss:0,done:false,r,name:null,named:{},CATS};
   groupsDraw();
 }
 function groupsDraw(){
-  let h=G.solved.map((ci,k)=>`<div class="sv s${G.cats[ci].l}"><b>${G.cats[ci].n}</b><span>${G.cats[ci].w.join(', ')}</span></div>`).join('');
-  h+='<div class="gg">'+G.left.map(o=>`<button class="gt ${G.sel.includes(o.x)?'on':''}" style="--n:${Math.max(o.x.length,7)}" data-w="${o.x}">${o.x}</button>`).join('')+'</div>';
+  let h=G.solved.map((ci,k)=>{const c=G.cats[ci],nm=G.name&&G.name.ci===ci;
+    if(nm)return `<div class="sv s${c.l} gname"><b>What links these?</b><span>${c.w.join(', ')}</span><div class="gnch">${G.name.ch.map((l,i)=>`<button data-gn="${i}">${l}</button>`).join('')}</div><small>Name it for +2 🦴</small></div>`;
+    const res=G.named[ci];return `<div class="sv s${c.l}"><b>${c.n}${res===true?' ✓':''}</b><span>${c.w.join(', ')}</span></div>`}).join('');
+  h+='<div class="gg">'+G.left.map(o=>`<button class="gt ${G.sel.includes(o.x)?'on':''}" style="--n:${Math.max(...o.x.split(' ').map(w=>w.length),7)}" data-w="${o.x}" ${G.name?'disabled':''}>${o.x}</button>`).join('')+'</div>';
   h+='<div class="dots">Mistakes left '+[0,1,2,3].map(i=>`<i class="${i<4-G.miss?'':'u'}"></i>`).join('')+'</div>';
-  h+=`<div class="row"><button class="btn" data-a="mix" ${G.done?'disabled':''}>Shuffle</button><button class="btn" data-a="clr" ${G.done||!G.sel.length?'disabled':''}>Deselect</button><button class="btn solid" data-a="go" ${G.done||G.sel.length!==4?'disabled':''}>Submit</button></div>`;
+  h+=`<div class="row"><button class="btn" data-a="mix" ${G.done?'disabled':''}>Shuffle</button><button class="btn" data-a="clr" ${G.done||!G.sel.length?'disabled':''}>Deselect</button><button class="btn solid" data-a="go" ${G.done||G.name||G.sel.length!==4?'disabled':''}>Submit</button></div>`;
+  if(G.done&&!G.name)h+=`<div class="row"><button class="btn solid" data-a="gnew">New puzzle</button></div>`;
   stage.innerHTML=h;
 }
+function groupsLabels(ci){const c=G.cats[ci],me=c.src||c,ws=c.w,ov=x=>ws.filter(w=>x.s.has(w)).length;
+  const inP=shuffle(G.r,G.cats.filter((g,i)=>i!==ci&&!G.solved.includes(i)).map(g=>g.src||g)).filter(x=>x.n!==me.n&&ov(x)<2);
+  const far=shuffle(G.r,G.CATS.filter(x=>x!==me&&x.n!==me.n&&ov(x)===0));
+  const dec=[...inP,...far.filter(x=>x.l===me.l),...far].map(x=>x.n).filter((n,i,a)=>a.indexOf(n)===i).slice(0,2);return shuffle(G.r,[me.n,...dec])}
+function groupsName(i){const N=G.name;if(!N)return;const ok=N.ch[i]===G.cats[N.ci].n;G.named[N.ci]=ok;G.name=null;
+  if(ok){kib(2);say('Named it! +2 🦴')}else say('It was “'+G.cats[N.ci].n+'”');
+  if(G.solved.length===4&&!G.done)groupsWin();groupsDraw()}
+function groupsWin(){G.done=true;playEnd('groups');if(!G.miss){kib(3);say('Perfect — no mistakes! +3 🦴',1)}else say('Solved!',1)}
 function groupsAct(a,w){
-  if(G.done)return;
+  if(a==='gnew')return fresh();
+  if(G.done||G.name)return;
   if(w){const i=G.sel.indexOf(w);if(i>=0)G.sel.splice(i,1);else if(G.sel.length<4)G.sel.push(w)}
   if(a==='clr')G.sel=[];
   if(a==='mix')G.left=shuffle(G.r,G.left);
   if(a==='go'&&G.sel.length===4){
     const cs=G.sel.map(x=>G.left.find(o=>o.x===x).c),cnt={};cs.forEach(c=>cnt[c]=(cnt[c]||0)+1);
     const top=Math.max(...Object.values(cnt));
-    if(top===4){G.solved.push(cs[0]);G.left=G.left.filter(o=>!G.sel.includes(o.x));G.sel=[];
-      if(G.solved.length===4){G.done=true;say(G.miss?'Solved!':'Perfect — no mistakes!',1)}else say('Nice!')}
+    if(top===4){G.solved.push(cs[0]);G.left=G.left.filter(o=>!G.sel.includes(o.x));G.sel=[];kib(1);
+      G.name={ci:cs[0],ch:groupsLabels(cs[0])};say('Got a group! Now name it.')}
     else{G.miss++;say(top===3?'One away…':'Not quite');
-      if(G.miss>=4){G.done=true;G.cats.map((c,i)=>i).filter(i=>!G.solved.includes(i)).sort((a,b)=>G.cats[a].l-G.cats[b].l).forEach(i=>G.solved.push(i));G.left=[];G.sel=[];say('Out of mistakes — here are the groups',1)}}
+      if(G.miss>=4){G.done=true;G.cats.map((c,i)=>i).filter(i=>!G.solved.includes(i)).sort((a,b)=>G.cats[a].l-G.cats[b].l).forEach(i=>G.solved.push(i));G.left=[];G.sel=[];playEnd('groups');say('Out of mistakes — here are the groups',1)}}
   }
   groupsDraw();
 }
@@ -2968,7 +3015,7 @@ function avHeader(){const b=$('#avbtn');if(b)b.innerHTML=avatarSVG(avLoad()||{},
 
 /* ---------- TEAM PLAY ---------- */
 let TM=null,tmT=null;
-const TCAT=[['terms','Terms'],['sop','SOPs'],['triage','Triage'],['math','Math Camp']];  // Diagnose it paused — staff don't diagnose
+const TCAT=[['terms','Terms'],['sop','SOPs'],['triage','Triage'],['math','Math Camp'],['links','Paw Links']];  // Diagnose it paused — staff don't diagnose
 function tmPrefs(){try{return JSON.parse(localStorage.getItem('cdx-team')||'null')}catch(e){return null}}
 function tmSavePrefs(){try{localStorage.setItem('cdx-team',JSON.stringify({n:TM.n,names:TM.names,per:TM.per,cats:TM.cats,timer:TM.timer}))}catch(e){}}
 function tmStop(){clearInterval(tmT);tmT=null}
@@ -2978,6 +3025,22 @@ function teamStart(r){
   teamDraw();
 }
 const tmEsc=soEsc;
+// Team Play Paw Links: built to trick — shown words are the ones that also fit other groups, and wrong choices fit SOME of the words
+function tqLinks(r){const C=catsOK(),bag=C.flatMap(x=>Array(1+x.l*2).fill(x)),kw=n=>n.toLowerCase().split(/[^a-z]+/).filter(w=>w.length>3&&!['with','also','that','them','what'].includes(w));
+  const multi=w=>C.filter(x=>x.s.has(w)).length;
+  for(let t=0;t<40;t++){const c=pick(r,bag),ck=kw(c.n),near=x=>kw(x.n).some(w=>ck.includes(w)||ck.includes(w.replace(/s$/,''))||ck.includes(w+'s'));
+    const ws=[...shuffle(r,c.w.filter(w=>multi(w)>1)),...shuffle(r,c.w.filter(w=>multi(w)<2))];
+    if(r()<.5){const four=shuffle(r,ws.slice(0,4)),ov=x=>four.filter(w=>x.s.has(w)).length;if(C.some(x=>x!==c&&ov(x)===4))continue;
+      const pool=C.filter(x=>x!==c&&x.n!==c.n),dec=[...shuffle(r,pool.filter(x=>ov(x)>=1)).sort((a,b)=>ov(b)-ov(a)),...shuffle(r,pool.filter(x=>!ov(x)&&near(x))),...shuffle(r,pool.filter(x=>!ov(x)&&x.l>=c.l))].map(x=>x.n).filter((n,i,a)=>a.indexOf(n)===i).slice(0,3);
+      if(dec.length<3)continue;
+      return{cat:'Paw Links',q:`What links <b>${four.map(tmEsc).join(', ')}</b>?`,a:c.n,ch:shuffle(r,[c.n,...dec]),why:four.filter(w=>multi(w)>1).length?'Careful — '+four.filter(w=>multi(w)>1).map(tmEsc).join(' and ')+' also fit'+(four.filter(w=>multi(w)>1).length>1?'':'s')+' other groups.':''}}
+    const three=shuffle(r,ws.slice(0,3)),ans=pick(r,ws.slice(3));if(!ans)continue;
+    const ok=w=>!c.s.has(w)&&!C.some(x=>x!==c&&x.s.has(w)&&three.every(t=>x.s.has(t)));
+    const traps=C.filter(x=>x!==c&&three.some(t=>x.s.has(t))).flatMap(x=>x.w),nearw=C.filter(x=>x!==c&&near(x)).flatMap(x=>x.w);
+    const bad=[...shuffle(r,traps),...shuffle(r,nearw),...shuffle(r,C.filter(x=>x.l===c.l).flatMap(x=>x.w))].filter((w,i,a)=>a.indexOf(w)===i&&ok(w)).slice(0,3);
+    if(bad.length<3)continue;
+    return{cat:'Paw Links',q:`Which one goes with <b>${three.map(tmEsc).join(', ')}</b>?`,a:ans,ch:shuffle(r,[ans,...bad]),why:'They’re all '+c.n.charAt(0).toLowerCase()+c.n.slice(1)+'.'}}
+  return tqTerms(r)}
 function tqTerms(r){const t=pick(r,TERMS),same=shuffle(r,TERMS.filter(x=>x.c===t.c&&x.t!==t.t)).slice(0,3);
   if(r()<.5)return{cat:'Terms',q:`What does <b>${tmEsc(t.t)}</b> mean?`,a:t.d,ch:shuffle(r,[t.d,...(ABBR_FAKE[t.t]?abbrWrong(r,t,same):same.map(x=>x.d))])};
   return{cat:'Terms',q:`Which term means “${tmEsc(t.d)}”?`,a:t.t,ch:shuffle(r,[t.t,...same.map(x=>x.t)])}}
@@ -2994,7 +3057,7 @@ function tqMath(r){const k=pick(r,Object.keys(MQ)),Q=MQ[k].g(r),q=Q.q.replace(/\
   return{math:1,cat:MQ[k].cat,q,a,ch:shuffle(r,[a,...shuffle(r,[...new Set(c)].filter(x=>x!==a)).slice(0,3)])}}
 function tqDx(r){const CASES=dxCases(),k=pick(r,CASES),o=shuffle(r,CASES.filter(c=>c.a!==k.a&&c.t===k.t)),pool=(o.length>=3?o:shuffle(r,CASES.filter(c=>c.a!==k.a))).slice(0,3);
   return{cat:'Diagnose it',q:`Name the ${k.t.toLowerCase()}:<ol class="sopl small">${k.c.slice(0,3).map(c=>`<li>${c}</li>`).join('')}</ol>`,a:k.a,ch:shuffle(r,[k.a,...pool.map(c=>c.a)])}}
-const TQ={terms:tqTerms,sop:tqSop,math:tqMath,dx:tqDx,triage:r=>(r()<.5?gVitals:gToxins)(r)};
+const TQ={links:tqLinks,terms:tqTerms,sop:tqSop,math:tqMath,dx:tqDx,triage:r=>(r()<.5?gVitals:gToxins)(r)};
 function tmNextQ(){TM.q=nr('team',()=>TQ[pick(TM.r,TM.cats)](TM.r));TM.res=null;TM.left=TM.full=TM.timer*(TM.q&&TM.q.math?2:1);tmStop();
   if(TM.timer)tmT=setInterval(()=>{if(mode!=='team'||!TM||TM.res){tmStop();return}TM.left--;const el=$('#tmclk');if(el)el.textContent=TM.left+'s';const bar=$('#tmbar');if(bar){bar.style.width=(100*TM.left/TM.full)+'%';bar.classList&&bar.classList.toggle('low',TM.left<=5)}if(TM.left<=0){tmStop();tmAnswer(null)}},1000);
   teamDraw()}
@@ -4090,7 +4153,7 @@ function pzPlace(){if(pzBusy)return;const st=document.getElementById('stage');if
 try{const pzOnly=m=>[...m.addedNodes,...m.removedNodes].every(x=>x.nodeType!==1||x.classList.contains('pzx'));
  new MutationObserver(ms=>{if(!pzBusy&&!ms.every(pzOnly))requestAnimationFrame(pzPlace)}).observe(document.getElementById('stage'),{childList:true});
  let pzRz=0;addEventListener('resize',()=>{clearTimeout(pzRz);pzRz=setTimeout(pzPlace,120)});if(document.fonts)document.fonts.ready.then(()=>pzPlace())}catch(e){}
-const START={path:pathsStart,triage:triageStart,sop:sopStart,terms:termsStart,team:teamStart,words:wordsStart,paint:paintEntry,numbers:numbersStart,dx:dxStart,cross:crossStart,tet:tetStart,hunt:huntStart,escape:escStart,rush:rushStart,case:caseStart,rx:rxStart,lab:lbStart,sd:sdStart};
+const START={groups:groupsStart,path:pathsStart,triage:triageStart,sop:sopStart,terms:termsStart,team:teamStart,words:wordsStart,paint:paintEntry,numbers:numbersStart,dx:dxStart,cross:crossStart,tet:tetStart,hunt:huntStart,escape:escStart,rush:rushStart,case:caseStart,rx:rxStart,lab:lbStart,sd:sdStart};
 const SALT={path:131,triage:137,sop:101,terms:113,team:127,words:11,paint:23,numbers:37,dx:53,cross:71,tet:89,hunt:97,escape:103,rush:107,case:109,rx:113,lab:127,sd:131};
 let mode='path',seed=0;
 /* ---------- KIBBLES (VetPawzzle rewards) ---------- */
@@ -4152,7 +4215,7 @@ stage.addEventListener('input',e=>{if(avEdit&&AV&&(e.target.dataset.avn||e.targe
 stage.addEventListener('keydown',e=>{if(mode==='dx'&&e.target.id==='dxi'&&e.key==='Enter'){e.preventDefault();dxGuess(e.target.value)}});
 /* ---------- PRACTICE LOG + ASSIGNED TASKS ----------
    Rounds: games with an end count 1 per game; question-stream tabs count 1 round per 10 answers. */
-const TASKTABS={triage:'Triage',sop:'SOPs',terms:'Terms',team:'Team Play',paint:'Paint by Parts',numbers:'Math Camp',rush:'Shift Rush',case:'Case Files',rx:'Pharmacy Check',lab:'Lab Bench',sd:'Sudden Death',escape:'Pawzzi’s Escape'};
+const TASKTABS={triage:'Triage',sop:'SOPs',terms:'Terms',team:'Team Play',paint:'Paint by Parts',numbers:'Math Camp',rush:'Shift Rush',case:'Case Files',rx:'Pharmacy Check',lab:'Lab Bench',sd:'Sudden Death',groups:'Paw Links',escape:'Pawzzi’s Escape'};
 const RQ={triage:10,sop:10,terms:10,numbers:10};
 function playLoad(){let p={};try{p=JSON.parse(localStorage.getItem('cdx-play'))||{}}catch(e){}p.t=p.t||{};p.pass=p.pass||{};p.base=p.base||{};return p}
 let PLAY=playLoad(),TASKS=[];
@@ -4533,6 +4596,7 @@ stage.addEventListener('click',e=>{
   if(mode==='dx')dxAct(d);
   if(mode==='tet'&&d.a==='tstart')tetToggle();
   if(mode==='cross')crossAct(d);
+  if(mode==='groups'){if(d.gn!=null)return groupsName(+d.gn);groupsAct(d.a,d.w)}
 });
 document.addEventListener('keydown',e=>{
   if(e.key==='Enter'&&document.activeElement&&document.activeElement.id==='patype'){e.preventDefault();pathsAct({a:'patype'});return}
