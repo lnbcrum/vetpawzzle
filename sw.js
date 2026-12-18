@@ -1,7 +1,7 @@
 /* VetPawzzle offline helper.
    Pages and icons: try the network first so updates show up right away;
    if there's no signal, use the copy saved last time. */
-const CACHE = 'vetpawzzle-v3';
+const CACHE = 'vetpawzzle-v4';
 const CORE = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
