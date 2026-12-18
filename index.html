@@ -48,7 +48,7 @@ h1{font:400 clamp(28px,8vw,44px)/1.05 "Lilita One",sans-serif;margin:0;letter-sp
 
 .tabs{align-items:flex-end;padding-top:12px;margin-top:6px!important}.tabs button[aria-selected=true]::before{content:'';position:absolute;left:50%;top:-11px;width:24px;height:24px;margin-left:-12px;border-radius:50%;background:inherit}.tabs button{min-height:44px!important}.tabs button[aria-selected=true]{min-height:56px!important;font-size:16px}
 [data-m=path]{--tc:#ff5a5f;--tx:#000}[data-m=triage]{--tc:#c6f432;--tx:#000}[data-m=sop]{--tc:#00d1c1;--tx:#000}[data-m=terms]{--tc:#ff2e7e;--tx:#fff}[data-m=team]{--tc:#4aa8ff;--tx:#000}[data-m=words]{--tc:#ff7a1a;--tx:#000}[data-m=paint]{--tc:#ffb020;--tx:#000}
-[data-m=numbers]{--tc:#22d68a;--tx:#000}[data-m=dx]{--tc:#2f8cff;--tx:#fff}[data-m=cross]{--tc:#ff6bd6;--tx:#000}[data-m=tet],[data-m=hunt]{--tc:#ffb020;--tx:#000}[data-m=escape]{--tc:#ffc2dc;--tx:#000}[data-m=rush]{--tc:#ff7a1a;--tx:#000}[data-m=case]{--tc:#9b6bff;--tx:#fff}[data-m=rx]{--tc:#4fd8ff;--tx:#000}[data-m=lab]{--tc:#7bdc2a;--tx:#000}[data-m=sd]{--tc:#ff2d55;--tx:#fff}[data-m=groups]{--tc:#ffe600;--tx:#000}
+[data-m=numbers]{--tc:#22d68a;--tx:#000}[data-m=dx]{--tc:#2f8cff;--tx:#fff}[data-m=cross]{--tc:#ff6bd6;--tx:#000}[data-m=tet],[data-m=hunt]{--tc:#ffb020;--tx:#000}[data-m=escape]{--tc:#c77dff;--tx:#000}[data-m=rush]{--tc:#ff3b5c;--tx:#fff}[data-m=case]{--tc:#9b6bff;--tx:#fff}[data-m=rx]{--tc:#4fd8ff;--tx:#000}[data-m=lab]{--tc:#7bdc2a;--tx:#000}[data-m=sd]{--tc:#ff2d55;--tx:#fff}[data-m=groups]{--tc:#00e5c3;--tx:#000}
 main{max-width:560px;margin:0 auto;padding:18px 16px 40px}
 .rule{color:var(--mute);font-size:15px;margin:0 0 14px;text-align:center}
 .rule{font-size:16.5px;font-weight:700;line-height:1.4}
@@ -379,13 +379,13 @@ main{max-width:560px;margin:0 auto;padding:18px 16px 40px}
 .recdoc table{width:100%;border-collapse:collapse;margin:6px 0}.recdoc th,.recdoc td{border:1px solid #ccc;padding:5px 7px;text-align:left;font-size:13px}.recdoc th{background:#f2f2f2}
 .recdoc .recsum{color:#333}.recdoc .recfoot{margin-top:36px}
 @media print{body.recopen>*:not(#printrec){display:none!important}#printrec{position:static;padding:0}.noprint{display:none!important}}
-.dailyc{display:block;width:100%;margin:12px 0 0;text-align:left;border:0;border-radius:16px;padding:12px 14px;background:#ffe600;color:#111;font:inherit;cursor:pointer}.dailyc b{display:block;font-size:16px;font-weight:900}.dailyc span{display:block;font-size:13px;font-weight:700;opacity:.85;margin-top:2px}.dailyc .dwho{display:block;font-size:12px;font-weight:700;margin-top:4px;opacity:.75}.dailyc.done{background:#2a2a14;color:#ffe600;cursor:default}.dailyc.done .dwho{color:#fff}
-.ddaily{margin:10px 0;padding:10px 12px;border-radius:14px;background:#fffbe0;border:2px solid #ffe600;color:#111}.ddaily ul{list-style:none;padding:0;margin:6px 0 0}.ddaily li{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-top:1px solid rgba(0,0,0,.08)}.ddaily small{opacity:.8}
+.dailyc{display:block;width:100%;margin:12px 0 0;text-align:left;border:0;border-radius:16px;padding:12px 14px;background:#00e5c3;color:#111;font:inherit;cursor:pointer}.dailyc b{display:block;font-size:16px;font-weight:900}.dailyc span{display:block;font-size:13px;font-weight:700;opacity:.85;margin-top:2px}.dailyc .dwho{display:block;font-size:12px;font-weight:700;margin-top:4px;opacity:.75}.dailyc.done{background:#2a2a14;color:#00e5c3;cursor:default}.dailyc.done .dwho{color:#fff}
+.ddaily{margin:10px 0;padding:10px 12px;border-radius:14px;background:#e0fffa;border:2px solid #00e5c3;color:#111}.ddaily ul{list-style:none;padding:0;margin:6px 0 0}.ddaily li{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-top:1px solid rgba(0,0,0,.08)}.ddaily small{opacity:.8}
 .wzdots{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}.wzdots span{font-size:12px;font-weight:800;padding:4px 9px;border-radius:999px;background:var(--line);color:var(--mute)}.wzdots span.on{background:var(--acc);color:var(--acx)}.wzdots span.done{background:#2ee87a;color:#000}
 .wiz h3{margin:14px 0 6px}.wzcol{flex-direction:column;align-items:stretch}.wzcol button{text-align:left;padding:10px 14px!important;border-radius:14px!important}.wzcol button small{display:block;font-weight:600;opacity:.75;margin-top:2px}
 .wzgrid{display:grid!important;grid-template-columns:1fr 1fr;gap:8px!important}.wzgrid button{text-align:left;border-radius:12px!important;font-size:13px!important}
 .wiz textarea{width:100%;box-sizing:border-box;font:14px/1.4 system-ui,sans-serif;padding:10px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);margin-top:8px}.wzfile{display:inline-block;cursor:pointer;margin-top:6px}
-.cecard{display:block;width:100%;margin:12px 0 0;text-align:left;border:2px solid #2ee87a;border-radius:16px;padding:12px 14px;background:rgba(46,232,122,.12);color:#fff;font:inherit;cursor:pointer}.cecard b{display:block;font-size:16px;font-weight:900;color:#2ee87a}.cecard span{display:block;font-size:13px;font-weight:700;opacity:.85;margin-top:2px}
+.cecard{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin:12px 0 0;text-align:left;border:2px solid #2ee87a;border-radius:16px;padding:12px 14px;background:rgba(46,232,122,.12);color:#fff;font:inherit;cursor:pointer}.cecard .cepz{flex:none;margin:-10px 2px -6px 0}.cecard b{display:block;font-size:16px;font-weight:900;color:#2ee87a}.cecard span{display:block;font-size:13px;font-weight:700;opacity:.85;margin-top:2px}
 .ce h2{margin:4px 0 6px}.ce h3{margin:16px 0 6px}
 .cecourse{display:block;width:100%;text-align:left;border:2px solid var(--line);border-radius:18px;padding:14px;margin:12px 0;background:var(--card);color:var(--ink);font:inherit;cursor:pointer}.cecourse b{display:block;font-size:17px;margin:8px 0 2px}.cecourse small{display:block;opacity:.75}
 .cecicons{display:flex;gap:5px}.cecicons span{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:17px}.cecicons.big span{width:42px;height:42px;font-size:24px;border-radius:12px}
@@ -2934,12 +2934,15 @@ const CE_COURSES=[{"id": "anes1", "t": "Anesthesia Monitoring for the Credential
 let CEST=(()=>{try{return JSON.parse(localStorage.getItem('cdx-ce')||'{}')||{}}catch(e){return {}}})();CEST.c=CEST.c||{};
 let CE=null,ceTick=null;
 function ceSave(){try{localStorage.setItem('cdx-ce',JSON.stringify(CEST))}catch(e){}}
-function ceVisible(){return myLevel()>=2||isMgr()}
+function ceVisible(){return isMgr()||(!!CFG.ceStaff&&myLevel()>=2)}   // managers only until the clinic turns it on for staff
 function ceRace(id){const r=(CFG.race)||{};return r.provider&&r.programs&&r.programs[id]?{provider:r.provider,program:r.programs[id]}:null}
 function ceRec(id){return CEST.c[id]||(CEST.c[id]={secs:{}})}
 function ceMinSecs(s){return Math.max(60,Math.round(s.w/4))}   // about 240 words a minute
 function ceCard(){if(!ceVisible())return '';const n=CE_COURSES.length,done=CE_COURSES.filter(c=>(CEST.c[c.id]||{}).passedAt).length;
-  return `<button class="cecard" data-ce="list"><b>🎓 CE Courses</b><span>${done?`${done} of ${n} finished · `:''}Reading courses for credentialed techs</span></button>`}
+  return `<button class="cecard" data-ce="list"><div><b>CE Courses</b><span>${done?`${done} of ${n} finished · `:''}Courses for CVTs</span></div>${capPz(50)}</button>`}
+/* Pawzzi in a graduation cap, for the CE card */
+function capPz(h){const s=pzIcon('sit',h,'#fff',PZ_SCOPE),vb=(s.match(/viewBox="([^"]+)"/)||[0,'0 0 100 100'])[1],inner=s.replace(/^<svg[^>]*>/,'').replace(/<\/svg>\s*$/,'');
+  return `<svg class="cepz" width="${h}" height="${h*1.25}" viewBox="0 0 100 125" aria-hidden="true"><svg x="0" y="25" width="100" height="100" viewBox="${vb}">${inner}</svg><polygon points="50,22 90,36 50,50 10,36" fill="#111" stroke="#2ee87a" stroke-width="3" stroke-linejoin="round"/><rect x="34" y="42" width="32" height="10" fill="#111" stroke="#2ee87a" stroke-width="3"/><path d="M82 37 L82 56" stroke="#ffd23f" stroke-width="3"/><circle cx="82" cy="58" r="4" fill="#ffd23f"/></svg>`}
 /* Pawzzi pops up and throws confetti over the screen */
 function pawzziConfetti(){try{if(document.getElementById('pzconf'))return;const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   const wrap=document.createElement('div');wrap.id='pzconf';wrap.innerHTML=`<canvas></canvas><div class="pzthrow">${pawzziPose('wave',96,'#ff2e7e')}</div>`;document.body.appendChild(wrap);
@@ -3057,6 +3060,7 @@ function cfgDraw(){
   h+=f('cfg-sw','Practice software',CFG.software,'Like Pulse, AVImark, Cornerstone or ezyVet.');
   h+=f('cfg-ph','Online pharmacy',CFG.pharmacy,'Like Covetrus or Vetsource. Leave blank if you don’t have one.');
   h+=f('cfg-pp','Payment plan',CFG.payplan,'Like Cherry, CareCredit or Scratchpay.');
+  h+=`<div class="cfgf"><span>CE Courses</span><label style="display:flex;gap:10px;align-items:center;font-weight:700"><input type="checkbox" id="cfg-ce-staff" style="width:22px;height:22px" ${CFG.ceStaff?'checked':''}> Show CE Courses to techs</label><small>Off: only managers see CE Courses. Turn on once RACE approves the course.</small></div>`;
   h+=f('cfg-race-prov','RACE provider number',(CFG.race||{}).provider,'From AAVSB after your provider approval. Leave blank until then.');
   h+=f('cfg-race-anes1','RACE program # — Anesthesia Monitoring',((CFG.race||{}).programs||{}).anes1,'CE certificates turn on once this and the provider number are filled in.');
   h+=`<div class="cfgf"><span>Clinic type</span><div class="roles">${[['small','🐶🐱 Small animal'],['mixed','🐶🐱🐴🐄 Mixed animal'],['equine','🐴🐄 Equine & large animal']].map(([k,l])=>`<button data-clinic="${k}" class="${CLINIC===k?'on':''}">${l}</button>`).join('')}</div><small>Small animal hides horse and cattle content. Each type keeps its own progress.</small></div>`;
@@ -4340,10 +4344,10 @@ function paintClick(e){const ps=e.target.closest('[data-ps]');if(ps){paintSub=ps
 function pawzziPose(pose,h,c){c=c||'#ff2e7e';const S=STK.cat,A='#00b3a6';
  // stethoscope: around the neck, with the tube running to whichever paw holds the chest piece
  const steth=(dx,dy,px,py)=>`<g fill="none" stroke="${A}" stroke-width="5.5" stroke-linecap="round"><path d="M${44+dx} ${63+dy} C${43+dx} ${79+dy} ${52+dx} ${85+dy} ${60+dx} ${85+dy} C${68+dx} ${85+dy} ${77+dx} ${79+dy} ${76+dx} ${63+dy}"/><path d="M${72+dx} ${82+dy} Q${(72+dx+px)/2+10} ${Math.max(82+dy,py)+16} ${px} ${py}"/></g><circle cx="${px}" cy="${py}" r="7" fill="#ffd23f" stroke="#1a1a1a" stroke-width="2.5"/><circle cx="${px}" cy="${py}" r="2.5" fill="#1a1a1a"/>`;
- const head=(dx,dy,closed)=>`<g transform="translate(${dx} ${dy})"><g fill="none" stroke="${c}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">${S.s.slice(0,5).map(p=>`<path d="${p}"/>`).join('')}</g>${closed?`<g fill="none" stroke="${c}" stroke-width="4" stroke-linecap="round"><path d="M46 46 Q51 50 56 46 M64 46 Q69 50 74 46"/></g>`:stkEyes(46,9,c)}<path d="M58 51 L62 51 L60 53.5 Z" fill="${c}"/></g>`;
+ const head=(dx,dy,closed)=>`<g transform="translate(${dx} ${dy})"><g fill="none" stroke="${c}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">${S.s.slice(0,4).map(p=>`<path d="${p}"/>`).join('')}</g><path d="M47 52 L21 47 M47 55.5 L21 58 M73 52 L99 47 M73 55.5 L99 58" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round"/>${closed?`<g fill="none" stroke="${c}" stroke-width="4" stroke-linecap="round"><path d="M46 46 Q51 50 56 46 M64 46 Q69 50 74 46"/></g>`:stkEyes(46,9,c)}<path d="M58 51 L62 51 L60 53.5 Z" fill="${c}"/></g>`;
  const L=d=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`;
  let vb,g;
- if(pose==='sit'){vb='-16 -8 146 132';g=L('M58 93 C40 103 10 102 8 84 C6 68 28 62 24 44 C22 33 12 29 6 35')+L('M60 68 L60 88 M60 75 L49 85 M60 75 L80 88 M54 88 L51 110 M66 88 L69 110')+head(0,0)+steth(0,0,88,93)}
+ if(pose==='sit'){vb='-16 -8 146 132';g=L('M58 93 C40 103 7 102 4 84 C1 68 21 62 15 44 C13 33 3 29 -3 35')+L('M60 68 L60 88 M60 75 L49 85 M60 75 L80 88 M54 88 L51 110 M66 88 L69 110')+head(0,0)+steth(0,0,88,93)}
  else if(pose==='lie'||pose==='nap'){vb='-8 4 180 100';g=L('M78 62 C96 56 118 56 134 60 M84 64 L66 72 L50 72 M96 64 L80 72 M128 62 L142 72 M134 60 L152 72')+L('M134 58 C156 56 170 40 164 22 C160 10 146 10 147 22')+head(0,8,pose==='nap')+steth(0,8,48,88)+(pose==='nap'?`<g fill="${c}" font-family="Nunito,sans-serif" font-weight="800"><text x="96" y="32" font-size="18">z</text><text x="110" y="20" font-size="13">z</text></g>`:'')}
  else if(pose==='stand'){vb='-6 -10 168 116';g=L('M118 70 C134 66 128 50 138 40 C146 32 156 36 152 46')+L('M64 72 C80 66 104 66 120 70 M110 72 L106 96 M120 70 L122 96 M78 72 L80 96 M66 74 L52 88')+head(0,0)+steth(0,0,48,92)}
  else if(pose==='peek'){vb='22 10 80 82';g=head(0,0)+L('M40 70 L40 78 M80 70 L80 78')+steth(0,0,86,76)}
@@ -4363,18 +4367,19 @@ function jigEdge(x0,y0,x1,y1,t){if(!t)return `L${x1},${y1}`;const dx=x1-x0,dy=y1
   P=(a,b)=>`${(x0+ux*a+nx*b).toFixed(1)},${(y0+uy*a+ny*b).toFixed(1)}`,m=L/2,k=Math.min(L*.26,19);
   return `L${P(m-k*.42,0)} C${P(m-k*.3,k*.28)} ${P(m-k*1.0,k*.3)} ${P(m-k*.92,k*.86)} C${P(m-k*.85,k*1.4)} ${P(m+k*.85,k*1.4)} ${P(m+k*.92,k*.86)} C${P(m+k*1.0,k*.3)} ${P(m+k*.3,k*.28)} ${P(m+k*.42,0)} L${x1},${y1}`}
 function jigPiece(x,y,w,h,e,r=12){return `M${x+r},${y} `+jigEdge(x+r,y,x+w-r,y,e[0])+` Q${x+w},${y} ${x+w},${y+r} `+jigEdge(x+w,y+r,x+w,y+h-r,e[1])+` Q${x+w},${y+h} ${x+w-r},${y+h} `+jigEdge(x+w-r,y+h,x+r,y+h,e[2])+` Q${x},${y+h} ${x},${y+h-r} `+jigEdge(x,y+h-r,x,y+r,e[3])+` Q${x},${y} ${x+r},${y}Z`}
-function pzIcon(pose,h,c){return pawzziPose(pose,h,c).replace(/stroke="#00b3a6"/g,`stroke="${c}"`)}
+const PZ_SCOPE='#2ee87a';   // Pawzzi's stethoscope color on menu buttons
+function pzIcon(pose,h,c,sc){return pawzziPose(pose,h,c).replace(/stroke="#00b3a6"/g,`stroke="${sc||c}"`)}
 function areaIcon(a,on){const c=on?a.x:'#9a9aa5';
   if(a.k==='play'){const halo=on?a.c:'#1d1d1d',sh=[...Array(12)].map((_,i)=>{const t=i/12*6.283;return `${(Math.cos(t)*2.4).toFixed(1)}px ${(Math.sin(t)*2.4).toFixed(1)}px 0 ${halo}`}).join(',');
-    return `<span class="amPeek"><span class="amPz">${pzIcon('peek',26,c)}</span><svg class="amLines" width="12" height="16" viewBox="0 0 14 18"><g stroke="${c}" stroke-width="2.4" stroke-linecap="round"><path d="M3 3h9M1 9h9M3 15h9"/></g></svg><span class="amWord" style="text-shadow:${sh}">Play</span></span>`}
-  return `<span class="amIc">${pzIcon(a.k==='train'?'sit':'stand',30,c)}</span><span class="amWord">${a.n}</span>`}
+    return `<span class="amPeek"><span class="amPz">${pzIcon('peek',26,c,PZ_SCOPE)}</span><svg class="amLines" width="12" height="16" viewBox="0 0 14 18"><g stroke="${c}" stroke-width="2.4" stroke-linecap="round"><path d="M3 3h9M1 9h9M3 15h9"/></g></svg><span class="amWord" style="text-shadow:${sh}">Play</span></span>`}
+  return `<span class="amIc">${pzIcon(a.k==='train'?'sit':'stand',30,c,PZ_SCOPE)}</span><span class="amWord">${a.n}</span>`}
 function areaDraw(){const box=document.getElementById('areamenu');if(!box)return;const cur=PIECE_OF[mode]||mode,A=areaOf(mode),lv=myLevel();
   const W=344,H=164,w=W/2,h=H/2,E=[[0,1,-1,0],[0,0,1,-1],[1,-1,0,0],[-1,0,0,1]],pos=[[0,0],[w,0],[0,h],[w,h]];
   let g='<defs>'+pos.map((p,i)=>`<clipPath id="amc${i}"><path d="${jigPiece(p[0],p[1],w,h,E[i])}"/></clipPath>`).join('')+'</defs>';
   A.m.forEach((m,i)=>{const p=pos[i],d=jigPiece(p[0],p[1],w,h,E[i]),on=m===cur,lk=(TAB_LV[m]||0)>lv,tb=document.querySelector(`.tabs [data-m="${m}"]`),c=(tb&&getComputedStyle(tb).getPropertyValue('--tc').trim())||'#00d1c1';let lab=PIECE_N[m];
     if(on&&m==='escape')lab='Escape';const inL=E[i][3]===-1?22:0,inR=E[i][1]===-1?22:0,pzx=p[0]+10+inL,x0=on?pzx+48:p[0]+8+inL,x1=p[0]+w-8-inR,fs=Math.min(15,Math.floor((x1-x0)/((lab.length+(lk?2:0))*.6)));
     g+=`<g class="amP${on?' on':''}${lk?' lk':''}" data-am="${m}" role="button" tabindex="0" aria-label="${lab}${lk?' (locked)':''}"><path d="${d}" fill="${c}" fill-opacity="${on?.55:.2}"/><path d="${d}" fill="none" stroke="${c}" stroke-width="${on?14:10}" clip-path="url(#amc${i})"/>`+
-      (on?`<g transform="translate(${pzx},${p[1]+h/2-22})">${pzIcon('wave',44,'#fff').replace('<svg','<svg width="46" height="44"')}</g>`:'')+
+      (on?`<g transform="translate(${pzx},${p[1]+h/2-22})">${pzIcon('wave',44,'#fff',PZ_SCOPE).replace('<svg','<svg width="46" height="44"')}</g>`:'')+
       `<text x="${(x0+x1)/2}" y="${p[1]+h/2+5}" text-anchor="middle" style="font-size:${fs}px">${lk?'🔒 ':''}${soEsc(lab)}</text></g>`});
   let h2=`<div class="amAreas">${AREAS.map(a=>`<button class="amA${a===A?' on':''}" data-aa="${a.k}" style="--a:${a.c};--x:${a.x}">${areaIcon(a,a===A)}</button>`).join('')}</div><svg class="amGrid" viewBox="-2 -2 ${W+4} ${H+4}">${g}</svg>`;
   if(A.k==='play')h2+=dailyCard();
@@ -4531,7 +4536,7 @@ function applyClinic(){
   if(MYCLINIC){
     if(MYCLINIC.clinic_type&&MYCLINIC.clinic_type!==CLINIC){CLINIC=MYCLINIC.clinic_type;lsSet('cdx-clinic',CLINIC);if(typeof PA!=='undefined'&&PA)PA.st=paStore()}
     const st=MYCLINIC.settings||{};let ch=false;['software','pharmacy','payplan'].forEach(k=>{if(st[k]&&st[k]!==CFG[k]){CFG[k]=st[k];ch=true}});
-    ['roles','lab','race','setup_done'].forEach(k=>{if(st[k]!==undefined&&JSON.stringify(st[k])!==JSON.stringify(CFG[k])){CFG[k]=st[k];ch=true}});
+    ['roles','lab','race','setup_done','ceStaff'].forEach(k=>{if(st[k]!==undefined&&JSON.stringify(st[k])!==JSON.stringify(CFG[k])){CFG[k]=st[k];ch=true}});
     if(MYCLINIC.name&&MYCLINIC.name!==CFG.name){CFG.name=MYCLINIC.name;ch=true}
     if(ch)cfgSave();
     {const pk=st.pack||(/cody vet/i.test(MYCLINIC.name||'')?'cody':'starter');let pin=null;try{pin=localStorage.getItem('cdx-packpin')}catch(_){}if(!pin&&pk!==soPack){soPack=pk;lsSet('cdx-pack',pk)}}
@@ -4816,8 +4821,8 @@ async function acctAct(e){
 /* Managers' clinic setup is shared with the whole clinic */
 async function sbSaveClinic(){
   if(!SB||!ME||!ME.is_manager||!MYCLINIC)return false;
-  const {error}=await SB.from('clinics').update({name:CFG.name||MYCLINIC.name,clinic_type:CLINIC,settings:{pack:isCVH()?'cody':'starter',software:CFG.software,pharmacy:CFG.pharmacy,payplan:CFG.payplan,roles:CFG.roles||null,lab:CFG.lab||null,race:CFG.race||null,setup_done:!!CFG.setup_done,sops:CSOPS,hidden_sops:HSOPS,hidden_q:[...HQ],alerts:(MYCLINIC&&MYCLINIC.settings&&MYCLINIC.settings.alerts)||'on'}}).eq('id',MYCLINIC.id);
-  if(error)return false;MYCLINIC.settings=Object.assign({},MYCLINIC.settings,{software:CFG.software,pharmacy:CFG.pharmacy,payplan:CFG.payplan,roles:CFG.roles||null,lab:CFG.lab||null,race:CFG.race||null,setup_done:!!CFG.setup_done,sops:CSOPS,hidden_sops:HSOPS,hidden_q:[...HQ]});MYCLINIC.name=CFG.name||MYCLINIC.name;MYCLINIC.clinic_type=CLINIC;return true
+  const {error}=await SB.from('clinics').update({name:CFG.name||MYCLINIC.name,clinic_type:CLINIC,settings:{pack:isCVH()?'cody':'starter',software:CFG.software,pharmacy:CFG.pharmacy,payplan:CFG.payplan,roles:CFG.roles||null,lab:CFG.lab||null,race:CFG.race||null,ceStaff:!!CFG.ceStaff,setup_done:!!CFG.setup_done,sops:CSOPS,hidden_sops:HSOPS,hidden_q:[...HQ],alerts:(MYCLINIC&&MYCLINIC.settings&&MYCLINIC.settings.alerts)||'on'}}).eq('id',MYCLINIC.id);
+  if(error)return false;MYCLINIC.settings=Object.assign({},MYCLINIC.settings,{software:CFG.software,pharmacy:CFG.pharmacy,payplan:CFG.payplan,roles:CFG.roles||null,lab:CFG.lab||null,race:CFG.race||null,ceStaff:!!CFG.ceStaff,setup_done:!!CFG.setup_done,sops:CSOPS,hidden_sops:HSOPS,hidden_q:[...HQ]});MYCLINIC.name=CFG.name||MYCLINIC.name;MYCLINIC.clinic_type=CLINIC;return true
 }
 
 // flags made before signing in wait on the phone, then send once you've joined your clinic
@@ -4857,7 +4862,7 @@ stage.addEventListener('click',e=>{
   const cf=e.target.closest('[data-cfg]');if(cf&&isMgr()){CFGMSG='';return cfgDraw()}
   if(e.target.closest('[data-a="cfgsave"]')&&isMgr()){const v=id=>(document.getElementById(id)||{}).value;const pin=(v('cfg-pin')||'').trim();
     if(!/^\d{4,8}$/.test(pin)){CFGMSG='⚠️ The manager PIN must be 4–8 numbers.';cfgDraw();try{window.scrollTo(0,0)}catch(_){}return}
-    CFG=Object.assign({},CFG,{name:(v('cfg-name')||'').trim(),software:(v('cfg-sw')||'').trim(),pharmacy:(v('cfg-ph')||'').trim(),payplan:(v('cfg-pp')||'').trim(),pin,race:{provider:(v('cfg-race-prov')||'').trim(),programs:Object.assign({},(CFG.race||{}).programs,{anes1:(v('cfg-race-anes1')||'').trim()})}});
+    CFG=Object.assign({},CFG,{ceStaff:!!(document.getElementById('cfg-ce-staff')||{}).checked,name:(v('cfg-name')||'').trim(),software:(v('cfg-sw')||'').trim(),pharmacy:(v('cfg-ph')||'').trim(),payplan:(v('cfg-pp')||'').trim(),pin,race:{provider:(v('cfg-race-prov')||'').trim(),programs:Object.assign({},(CFG.race||{}).programs,{anes1:(v('cfg-race-anes1')||'').trim()})}});
     cfgSave();CFGMSG='✅ Saved on this phone.';cfgDraw();try{window.scrollTo(0,0)}catch(_){}
     if(typeof ME!=='undefined'&&ME&&ME.is_manager&&MYCLINIC){sbSaveClinic().then(ok=>{CFGMSG=ok?'✅ Saved — every team member’s phone in your clinic will get these settings.':'⚠️ Saved on this phone, but not shared to the clinic. Check your internet and tap Save again.';if(document.querySelector('.cfgbox'))cfgDraw()})}
     return}
