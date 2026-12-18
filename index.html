@@ -564,7 +564,8 @@ const solutions=(words,cats)=>{const fits=words.map(w=>cats.map((c,i)=>c.s.has(w
   const go=k=>{if(n>1)return;if(k===words.length){n++;return}for(const c of fits[k])if(load[c]<4){load[c]++;go(k+1);load[c]--}};go(0);return n};
 let G;
 function groupsStart(r){
-  let out=null;const CATS=catsOK();
+  let out=null;const ALL=catsOK();let recent=[];try{recent=JSON.parse(localStorage.getItem('cdx-grecent')||'[]')}catch(e){}
+  const fresh=ALL.filter(c=>!recent.includes(c.n)),CATS=fresh.length>=24?fresh:ALL;   // skip groups from the last few puzzles
   const anchor=pick(r,CATS);
   for(let t=0;t<2000&&!out;t++){
     const need=t<60?3:t<200?2:1;
@@ -585,7 +586,8 @@ function groupsStart(r){
     const all=groups.flatMap(g=>g.w),amb=all.filter(x=>ch.filter(c=>c.s.has(x)).length>1).length;
     if(amb>=need&&solutions(all,ch)===1)out=groups;
   }
-  G={cats:out,left:shuffle(r,out.flatMap((c,i)=>c.w.map(x=>({x,c:i})))),sel:[],solved:[],miss:0,done:false,r,name:null,named:{},CATS};
+  try{localStorage.setItem('cdx-grecent',JSON.stringify([...recent.filter(n=>!out.some(g=>g.n===n)),...out.map(g=>g.n)].slice(-36)))}catch(e){}
+  G={cats:out,left:shuffle(r,out.flatMap((c,i)=>c.w.map(x=>({x,c:i})))),sel:[],solved:[],miss:0,done:false,r,name:null,named:{},CATS:ALL};
   groupsDraw();
 }
 function groupsDraw(){
