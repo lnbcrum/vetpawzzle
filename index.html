@@ -353,7 +353,33 @@ main{max-width:560px;margin:0 auto;padding:18px 16px 40px}
 :is(.roles,.tool) button.on::before{left:-2px;width:16px;height:13px;margin-top:-6.5px;background:radial-gradient(circle 6px at 9.5px 6.5px,var(--bg) 5.9px,transparent 6.5px),linear-gradient(var(--bg),var(--bg)) 0 3.5px/6px 6px no-repeat}
 @keyframes pzsnap{0%{transform:scale(.92)}100%{transform:none}}
 @media (prefers-reduced-motion:reduce){:is(.roles,.tool) button.on{animation:none}}
-.mq .sl{display:block;margin-top:8px;font-size:.92em}.taskbar{margin:10px 0 0;padding:10px 12px;border-radius:14px;background:#fff6c9;color:#1a1a1a;border:2px solid #ffd23f}.taskbar>b{display:block;font-size:13px;margin-bottom:6px}.taskbar button{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;background:#fff;border:1px solid #e8d77a;border-radius:10px;padding:8px 10px;margin:4px 0;font:inherit;color:inherit;cursor:pointer}.taskbar button span{font-weight:700;font-size:14px}.taskbar button small{white-space:nowrap;font-size:12px;opacity:.8}.taskbar .late,.dtasks .late{color:#c0392b}.taskbar .more{font-size:12px;opacity:.7}.dtasks{margin:8px 0}.dtasks b{font-size:13px}.dtasks ul{list-style:none;padding:0;margin:4px 0}.dtasks li{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;padding:5px 0;border-top:1px solid rgba(0,0,0,.08)}.dtasks li span{flex:1 1 60%;font-size:14px}.dtasks li small{opacity:.75}.dtasks li.tdone span{opacity:.6}.tdel{border:0;background:none;font-size:14px;cursor:pointer;opacity:.6;padding:2px 6px}.dasg{margin:8px 0;padding:10px;border:2px dashed #ffd23f;border-radius:12px}.dasg select,.dasg input[type=date]{width:100%;font:inherit;padding:8px;border-radius:8px;border:1px solid #bbb;background:#fff;color:#111}.dplay b{font-weight:800}.taskhi{outline:3px solid #ffd23f;outline-offset:2px}.gname .gnch{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0 4px}.gname .gnch button{font:inherit;font-weight:700;font-size:14px;padding:8px 12px;border-radius:999px;border:2px solid rgba(0,0,0,.25);background:#fff;color:#111;cursor:pointer}.gname small{display:block;opacity:.8}.gt:disabled{opacity:.55}</style>
+.mq .sl{display:block;margin-top:8px;font-size:.92em}.taskbar{margin:10px 0 0;padding:10px 12px;border-radius:14px;background:#fff6c9;color:#1a1a1a;border:2px solid #ffd23f}.taskbar>b{display:block;font-size:13px;margin-bottom:6px}.taskbar button{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;background:#fff;border:1px solid #e8d77a;border-radius:10px;padding:8px 10px;margin:4px 0;font:inherit;color:inherit;cursor:pointer}.taskbar button span{font-weight:700;font-size:14px}.taskbar button small{white-space:nowrap;font-size:12px;opacity:.8}.taskbar .late,.dtasks .late{color:#c0392b}.taskbar .more{font-size:12px;opacity:.7}.dtasks{margin:8px 0}.dtasks b{font-size:13px}.dtasks ul{list-style:none;padding:0;margin:4px 0}.dtasks li{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;padding:5px 0;border-top:1px solid rgba(0,0,0,.08)}.dtasks li span{flex:1 1 60%;font-size:14px}.dtasks li small{opacity:.75}.dtasks li.tdone span{opacity:.6}.tdel{border:0;background:none;font-size:14px;cursor:pointer;opacity:.6;padding:2px 6px}.dasg{margin:8px 0;padding:10px;border:2px dashed #ffd23f;border-radius:12px}.dasg select,.dasg input[type=date]{width:100%;font:inherit;padding:8px;border-radius:8px;border:1px solid #bbb;background:#fff;color:#111}.dplay b{font-weight:800}.taskhi{outline:3px solid #ffd23f;outline-offset:2px}.gname .gnch{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0 4px}.gname .gnch button{font:inherit;font-weight:700;font-size:14px;padding:8px 12px;border-radius:999px;border:2px solid rgba(0,0,0,.25);background:#fff;color:#111;cursor:pointer}.gname small{display:block;opacity:.8}.gt:disabled{opacity:.55}nav.tabs{display:none!important}
+#areamenu{max-width:560px;margin:14px auto 0;padding:0 2px}
+.amAreas{display:flex;gap:8px}
+.amA{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;min-height:58px;border:0;border-radius:14px;background:#1d1d1d;color:#9a9aa5;font:900 16px/1 Nunito,system-ui,sans-serif;cursor:pointer;padding:6px 4px;overflow:visible}
+.amA.on{background:var(--a);color:var(--x)}
+.amA svg{flex:none}.amIc{line-height:0;height:30px;display:flex;align-items:flex-end}
+.amPeek{position:relative;display:inline-block;padding-top:22px}
+.amPz{position:absolute;left:50%;top:0;transform:translateX(-28%);z-index:1;line-height:0}
+.amLines{position:absolute;right:-15px;top:0;z-index:1}
+.amWord{position:relative;z-index:2}
+.amGrid{display:block;width:100%;height:auto;margin:16px 0 4px;overflow:visible}
+.amP{cursor:pointer}.amP text{font:900 15px Nunito,system-ui,sans-serif;fill:#fff}
+.amP.lk{opacity:.45}
+.amP:not(.on):active path:first-child{fill-opacity:.4}
+.amSub{display:flex;gap:8px;margin-top:8px}
+.amSub button{flex:1;border:2px solid #ffd23f;background:transparent;color:#ffd23f;border-radius:999px;font:800 14px Nunito,system-ui,sans-serif;padding:8px 6px;cursor:pointer}
+.amSub button.on{background:#ffd23f;color:#000}
+#printrec{position:fixed;inset:0;z-index:9999;background:#fff;color:#111;overflow:auto;padding:16px}
+.recbar{display:flex;gap:8px;justify-content:center;margin-bottom:12px}
+.recdoc{max-width:760px;margin:0 auto;font:14px/1.45 Arial,sans-serif;color:#111}
+.recdoc .rechd{display:flex;justify-content:space-between;gap:12px;border-bottom:3px solid #111;padding-bottom:8px;margin-bottom:6px}
+.recdoc h1{font-size:24px;margin:0 0 4px}.recdoc h2{font-size:17px;margin:18px 0 4px}.recdoc p{margin:2px 0}
+.recdoc .recmeta{text-align:right;font-size:12px;color:#555}
+.recdoc table{width:100%;border-collapse:collapse;margin:6px 0}.recdoc th,.recdoc td{border:1px solid #ccc;padding:5px 7px;text-align:left;font-size:13px}.recdoc th{background:#f2f2f2}
+.recdoc .recsum{color:#333}.recdoc .recfoot{margin-top:36px}
+@media print{body.recopen>*:not(#printrec){display:none!important}#printrec{position:static;padding:0}.noprint{display:none!important}}
+</style>
 </head>
 <body>
 <header class="lid">
@@ -376,10 +402,10 @@ main{max-width:560px;margin:0 auto;padding:18px 16px 40px}
     <button role="tab" data-m="case" class="pzL pzY2 pzB pzK">Case Files</button>
     <button role="tab" data-m="rx" class="pzR pzY1 pzH">Pharmacy Check</button>
     <button role="tab" data-m="lab" class="pzL pzY3 pzS pzK">Lab Bench</button>
-    <button role="tab" data-m="sd" class="pzR pzY2 pzH">Sudden Death</button>
     <button role="tab" data-m="groups" class="pzL pzY3 pzB pzK">🐾 Paw Links</button>
     <button role="tab" data-m="escape" class="pzL pzY1 pzB pzK">Pawzzi’s Escape</button>
   </nav>
+  <div id="areamenu"></div>
   <div class="taskbar" id="taskbar" hidden></div>
   <button class="joinbar" id="joinbar" hidden><b>☁️ Join your clinic team</b><span>Tap here to sign in and enter your clinic code</span></button>
 </header>
@@ -1202,7 +1228,7 @@ Object.assign(MQ,{
 const ROLES=[['all','All'],['front','CSR'],['assistant','Assistant'],['tech','Tech']];
 function mathNew(){const keys=Object.keys(MQ).filter(k=>RLV[MQ[k].role]<=myLevel()),k=0;M.q=nr('math',()=>{const kk=pick(M.r,keys);M.k=kk;return MQ[kk].g(M.r)});M.inp='';M.res=null;mathDraw()}
 function mathDraw(){
-  $('#rule').textContent=['CSR','Assistant','Tech'][Math.min(myLevel(),2)]+' Math Camp — real clinic and farm-call math. Practice only, not dosing guidance for any specific drug.';
+  $('#rule').textContent='Dose Math ('+['CSR','Assistant','Tech'][Math.min(myLevel(),2)]+') — real clinic and farm-call math. Practice only, not dosing guidance for any specific drug.';
   const Q=M.q;
   let h=kindBar();
   h+=`<div class="mq"><span class="tag">${MQ[M.k].cat}</span><p>${Q.q}</p></div>`;
@@ -2804,7 +2830,7 @@ function pathsAct(d){
     if(Z.i>=Z.qs.length&&Z.rv){say(Z.right===Z.qs.length?'All fixed! 🎉':'');return paDraw()}
     if(Z.i>=Z.qs.length){const sc=Math.round(Z.right/Z.qs.length*100),st=PA.st[PA.p.id]=PA.st[PA.p.id]||{};{const mk=mkey(PA.p.mods[Z.m]);st[mk]=Math.max(st[mk]||0,sc);st._v=2}paSave();if(sc>=80)playPass(PA.p.id,PA.p.mods[Z.m][0]);
       const mg=sc>=80?kibOnce('mod:'+PA.p.id+':'+PA.p.mods[Z.m][0],25,'Passed: '+PA.p.mods[Z.m][0]):0;Z.gain=mg;
-      if(paDone(PA.p)===PA.p.mods.length&&sc>=80&&!KIB.once['cert:'+PA.p.id]){const nx=PA.p.lv+1;PA.gain=kibOnce('cert:'+PA.p.id,100,'Paw of Approval: '+PA.p.t);PA.gold=goldCheck();avHeader();say(nx<=2?'Level up! You’re now '+TRACK[nx]+' 🎉':'Scrubbed In complete!',1);roleChip();document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('locked',(TAB_LV[b.dataset.m]||0)>myLevel()));PA.view='lvl';return paDraw()}else say(sc>=80?'Module passed!':'')}
+      if(paDone(PA.p)===PA.p.mods.length&&sc>=80&&!KIB.once['cert:'+PA.p.id]){const nx=PA.p.lv+1;PA.gain=kibOnce('cert:'+PA.p.id,100,'Paw of Approval: '+PA.p.t);try{PLAY.pass['cert|'+PA.p.id]=new Date().toISOString();playSave()}catch(_){}PA.gold=goldCheck();avHeader();say(nx<=2?'Level up! You’re now '+TRACK[nx]+' 🎉':'Scrubbed In complete!',1);roleChip();document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('locked',(TAB_LV[b.dataset.m]||0)>myLevel()));PA.view='lvl';return paDraw()}else say(sc>=80?'Module passed!':'')}
     return paDraw()}
 }
 
@@ -3017,7 +3043,7 @@ function avHeader(){const b=$('#avbtn');if(b)b.innerHTML=avatarSVG(avLoad()||{},
 
 /* ---------- TEAM PLAY ---------- */
 let TM=null,tmT=null;
-const TCAT=[['terms','Terms'],['sop','SOPs'],['triage','Triage'],['math','Math Camp'],['links','Paw Links']];  // Diagnose it paused — staff don't diagnose
+const TCAT=[['terms','Terms'],['sop','SOPs'],['triage','Triage'],['math','Dose Math'],['links','Paw Links']];  // Diagnose it paused — staff don't diagnose
 function tmPrefs(){try{return JSON.parse(localStorage.getItem('cdx-team')||'null')}catch(e){return null}}
 function tmSavePrefs(){try{localStorage.setItem('cdx-team',JSON.stringify({n:TM.n,names:TM.names,per:TM.per,cats:TM.cats,timer:TM.timer}))}catch(e){}}
 function tmStop(){clearInterval(tmT);tmT=null}
@@ -4138,6 +4164,40 @@ function pawzziPose(pose,h,c){c=c||'#ff2e7e';const S=STK.cat,A='#00b3a6';
  else if(pose==='peek'){vb='22 10 80 82';g=head(0,0)+L('M40 70 L40 78 M80 70 L80 78')+steth(0,0,86,76)}
  else{vb='-6 -14 136 132';g=L('M60 68 L60 92 M60 75 L46 84 M60 75 L76 58 M76 58 L80 50 M60 92 L50 110 M60 92 L70 110')+L('M58 93 C42 101 22 99 22 85 C22 73 36 69 34 57 C33 48 25 45 20 50')+head(0,0)+steth(0,0,84,42)}
  return `<svg class="pzpose" viewBox="${vb}" style="height:${h}px;width:auto" aria-hidden="true">${g}</svg>`}
+/* ---------- TRAIN / PRACTICE / PLAY MENU (Dec 2026) ----------
+   The old tab strip stays hidden in the page (everything still clicks its buttons); this draws the new menu. */
+const AREAS=[
+ {k:'train',n:'Train',c:'#ff2e7e',x:'#fff',m:['path','sop','terms','triage'],col:['#ff2e7e','#ff7a1a','#00d1c1','#2ee87a']},
+ {k:'practice',n:'Paws-On',c:'#2f8cff',x:'#fff',m:['lab','rx','case','paint'],col:['#2f8cff','#ffd23f','#7b2ff7','#2ee87a']},
+ {k:'play',n:'Play',c:'#ff7a1a',x:'#000',m:['groups','team','rush','escape'],col:['#ff7a1a','#7b2ff7','#2f8cff','#ff2e7e']}];
+const PIECE_N={path:'Onboarding',sop:'SOPs',terms:'Terms',triage:'Triage',lab:'Lab Bench',rx:'Pharmacy',case:'Case Files',paint:'Paint by Parts',groups:'Paw Links',team:'Team Play',rush:'Shift Rush',escape:'Pawzzi’s Escape'};
+const PIECE_OF={numbers:'rx'};
+let AREA_LAST={};try{AREA_LAST=JSON.parse(localStorage.getItem('cdx-arealast')||'{}')}catch(e){}
+function areaOf(m){m=PIECE_OF[m]||m;return AREAS.find(a=>a.m.includes(m))||AREAS[0]}
+function jigEdge(x0,y0,x1,y1,t){if(!t)return `L${x1},${y1}`;const dx=x1-x0,dy=y1-y0,L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,nx=uy*t,ny=-ux*t,
+  P=(a,b)=>`${(x0+ux*a+nx*b).toFixed(1)},${(y0+uy*a+ny*b).toFixed(1)}`,m=L/2,k=Math.min(L*.26,19);
+  return `L${P(m-k*.42,0)} C${P(m-k*.3,k*.28)} ${P(m-k*1.0,k*.3)} ${P(m-k*.92,k*.86)} C${P(m-k*.85,k*1.4)} ${P(m+k*.85,k*1.4)} ${P(m+k*.92,k*.86)} C${P(m+k*1.0,k*.3)} ${P(m+k*.3,k*.28)} ${P(m+k*.42,0)} L${x1},${y1}`}
+function jigPiece(x,y,w,h,e,r=12){return `M${x+r},${y} `+jigEdge(x+r,y,x+w-r,y,e[0])+` Q${x+w},${y} ${x+w},${y+r} `+jigEdge(x+w,y+r,x+w,y+h-r,e[1])+` Q${x+w},${y+h} ${x+w-r},${y+h} `+jigEdge(x+w-r,y+h,x+r,y+h,e[2])+` Q${x},${y+h} ${x},${y+h-r} `+jigEdge(x,y+h-r,x,y+r,e[3])+` Q${x},${y} ${x+r},${y}Z`}
+function pzIcon(pose,h,c){return pawzziPose(pose,h,c).replace(/stroke="#00b3a6"/g,`stroke="${c}"`)}
+function areaIcon(a,on){const c=on?a.x:'#9a9aa5';
+  if(a.k==='play'){const halo=on?a.c:'#1d1d1d',sh=[...Array(12)].map((_,i)=>{const t=i/12*6.283;return `${(Math.cos(t)*2.4).toFixed(1)}px ${(Math.sin(t)*2.4).toFixed(1)}px 0 ${halo}`}).join(',');
+    return `<span class="amPeek"><span class="amPz">${pzIcon('peek',26,c)}</span><svg class="amLines" width="12" height="16" viewBox="0 0 14 18"><g stroke="${c}" stroke-width="2.4" stroke-linecap="round"><path d="M3 3h9M1 9h9M3 15h9"/></g></svg><span class="amWord" style="text-shadow:${sh}">Play</span></span>`}
+  return `<span class="amIc">${pzIcon(a.k==='train'?'sit':'stand',30,c)}</span><span class="amWord">${a.n}</span>`}
+function areaDraw(){const box=document.getElementById('areamenu');if(!box)return;const cur=PIECE_OF[mode]||mode,A=areaOf(mode),lv=myLevel();
+  const W=344,H=164,w=W/2,h=H/2,E=[[0,1,-1,0],[0,0,1,-1],[1,-1,0,0],[-1,0,0,1]],pos=[[0,0],[w,0],[0,h],[w,h]];
+  let g='<defs>'+pos.map((p,i)=>`<clipPath id="amc${i}"><path d="${jigPiece(p[0],p[1],w,h,E[i])}"/></clipPath>`).join('')+'</defs>';
+  A.m.forEach((m,i)=>{const p=pos[i],d=jigPiece(p[0],p[1],w,h,E[i]),on=m===cur,lk=(TAB_LV[m]||0)>lv,c=A.col[i];let lab=PIECE_N[m];
+    g+=`<g class="amP${on?' on':''}${lk?' lk':''}" data-am="${m}" role="button" tabindex="0" aria-label="${lab}${lk?' (locked)':''}"><path d="${d}" fill="${c}" fill-opacity="${on?.55:.2}"/><path d="${d}" fill="none" stroke="${c}" stroke-width="${on?14:10}" clip-path="url(#amc${i})"/>`+
+      (on?`<g transform="translate(${p[0]+14},${p[1]+h/2-22})">${pzIcon('wave',44,'#fff').replace('<svg','<svg width="46" height="44"')}</g>`:'')+
+      `<text x="${p[0]+w/2+(on?20:0)}" y="${p[1]+h/2+6}" text-anchor="middle">${lk?'🔒 ':''}${soEsc(lab)}</text></g>`});
+  let h2=`<div class="amAreas">${AREAS.map(a=>`<button class="amA${a===A?' on':''}" data-aa="${a.k}" style="--a:${a.c};--x:${a.x}">${areaIcon(a,a===A)}</button>`).join('')}</div><svg class="amGrid" viewBox="-2 -2 ${W+4} ${H+4}">${g}</svg>`;
+  if(cur==='rx')h2+=`<div class="amSub"><button data-asub="rx" class="${mode==='rx'?'on':''}">💊 Pharmacy Check</button><button data-asub="numbers" class="${mode==='numbers'?'on':''}">🧮 Dose Math</button></div>`;
+  box.innerHTML=h2}
+function areaGo(m){const b=document.querySelector(`.tabs [data-m="${m}"]`);if(b)b.click();AREA_LAST[areaOf(m).k]=m;try{localStorage.setItem('cdx-arealast',JSON.stringify(AREA_LAST))}catch(e){}}
+if(typeof document!=='undefined'&&document.addEventListener)document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('#areamenu [data-am],#areamenu [data-aa],#areamenu [data-asub]');if(!t)return;
+  if(t.dataset.am)return areaGo(t.dataset.am);
+  if(t.dataset.asub)return areaGo(t.dataset.asub);
+  if(t.dataset.aa){const a=AREAS.find(x=>x.k===t.dataset.aa);if(areaOf(mode)===a)return;const last=AREA_LAST[a.k];areaGo(last&&(a.m.includes(PIECE_OF[last]||last))?last:a.m[0])}});
 /* after each screen draws, Pawzzi turns up in one spot, in a pose that fits */
 let pzBusy=false;
 /* each tab gets its own Pawzzi pose and side, so he looks different from screen to screen */
@@ -4190,7 +4250,7 @@ function start(){
   $('#code').textContent='Puzzle #'+seed;
   $('#rule').textContent=mode==='paint'&&typeof paintSub!=='undefined'&&paintSub==='coggins'&&!SMALL()?'Read the Coggins description, then paint the whole horse to match: coat color, mane, tail, legs and every white marking. Tip: fill the whole horse first, then paint the rest.':RULES[mode];
   document.querySelectorAll('.tabs button').forEach(b=>{b.setAttribute('aria-selected',b.dataset.m===mode);if(b.dataset.m===mode){const cs=getComputedStyle(b);document.documentElement.style.setProperty('--acc',cs.getPropertyValue('--tc').trim()||'#00d1c1');document.documentElement.style.setProperty('--acx',cs.getPropertyValue('--tx').trim()||'#000')}});
-  const lv=myLevel();roleChip();
+  const lv=myLevel();roleChip();try{areaDraw()}catch(e){}
   {const mb=document.querySelector('.tabs [data-m=numbers]');if(mb)mb.textContent=['CSR','Assistant','Tech'][Math.min(lv,2)]+' Math Camp'}
   document.querySelectorAll('.tabs button').forEach(b=>{const need=TAB_LV[b.dataset.m]||0;b.classList.toggle('locked',need>lv)});
   say('');
@@ -4217,7 +4277,7 @@ stage.addEventListener('input',e=>{if(avEdit&&AV&&(e.target.dataset.avn||e.targe
 stage.addEventListener('keydown',e=>{if(mode==='dx'&&e.target.id==='dxi'&&e.key==='Enter'){e.preventDefault();dxGuess(e.target.value)}});
 /* ---------- PRACTICE LOG + ASSIGNED TASKS ----------
    Rounds: games with an end count 1 per game; question-stream tabs count 1 round per 10 answers. */
-const TASKTABS={triage:'Triage',sop:'SOPs',terms:'Terms',team:'Team Play',paint:'Paint by Parts',numbers:'Math Camp',rush:'Shift Rush',case:'Case Files',rx:'Pharmacy Check',lab:'Lab Bench',sd:'Sudden Death',groups:'Paw Links',escape:'Pawzzi’s Escape'};
+const TASKTABS={triage:'Triage',sop:'SOPs',terms:'Terms',team:'Team Play',paint:'Paint by Parts',numbers:'Dose Math',rush:'Shift Rush',case:'Case Files',rx:'Pharmacy Check',lab:'Lab Bench',groups:'Paw Links',escape:'Pawzzi’s Escape'};
 const RQ={triage:10,sop:10,terms:10,numbers:10};
 function playLoad(){let p={};try{p=JSON.parse(localStorage.getItem('cdx-play'))||{}}catch(e){}p.t=p.t||{};p.pass=p.pass||{};p.base=p.base||{};return p}
 let PLAY=playLoad(),TASKS=[];
@@ -4291,7 +4351,8 @@ function applyClinic(){
 function syncSnap(){const o={};SYNC_KEYS.forEach(k=>{const v=lsGet(k);if(v!=null)o[k]=v});return o}
 function syncSummary(){
   const lv=myLevel(),out={name:ME&&ME.display_name,role:lsGet('cdx-role'),level:lv,kib:KIB.n,golden:KIB.g||0,paths:[],at:new Date().toISOString()};
-  try{for(const p of PATHS){if(p.lv>lv)continue;const so=SIGNOFF[p.id]?soCount(p.id):null;out.paths.push({id:p.id,t:p.t,done:paDone(p),total:p.mods.length,cert:certified(p.id),so})}}catch(e){}
+  try{for(const p of PATHS){if(p.lv>lv)continue;const so=SIGNOFF[p.id]?soCount(p.id):null;out.paths.push({id:p.id,t:p.t,done:paDone(p),total:p.mods.length,cert:certified(p.id),so,certAt:PLAY.pass['cert|'+p.id]||null})}}catch(e){}
+  try{const st=paStore();out.mods={};for(const p of PATHS){if(p.lv>lv)continue;out.mods[p.id]=p.mods.map((m,i)=>[m[0],modSc(st,p,i),PLAY.pass[p.id+'|'+m[0]]||null])}}catch(e){}
   try{const st=paStore(),stuck=[];for(const p of PATHS){if(p.lv>lv)continue;p.mods.forEach((m,i)=>{const sc=modSc(st,p,i);if(sc!=null&&sc<80)stuck.push({t:m[0],best:sc})})}out.stuck=stuck.slice(0,5)}catch(e){}
   try{out.play={};for(const [k,v] of Object.entries(PLAY.t))out.play[k]={r:v.r||0,q:v.q||0,at:v.at};out.tasks={};TASKS.forEach(t=>out.tasks[t.id]=Math.min(taskGoal(t),taskProg(t)))}catch(e){}
   try{out.text=progText()}catch(e){}
@@ -4389,6 +4450,7 @@ function demoDash(){if(dashIv){clearInterval(dashIv);dashIv=null}const P=PATHS.m
    act:[{kind:'task',text:'Priya S. finished a task: Lab Bench — play 5 rounds',created_at:at(4)},{kind:'path',text:'Kayla R. finished a training week: Week 2 — Check-in, checkout & discharge',created_at:at(0.4)},{kind:'flag',text:'Priya S. flagged a question: “Is this our clinic’s fluid rate?”',created_at:at(3)},{kind:'path',text:'Marcus T. earned the Paw of Approval: Critter Liaison — CSR Training',created_at:at(30)},{kind:'mod',text:'Alex W. passed Phones & messages',created_at:at(50)}]};
   const PL={d1:{triage:{r:12,at:at(2)},rush:{r:4,at:at(30)}},d2:{triage:{r:1,at:at(.5)},terms:{r:3,at:at(6)}},d3:{rx:{r:1,at:at(5)},sop:{r:6,at:at(28)},paint:{r:2,at:at(50)}},d4:{lab:{r:7,at:at(4)},sd:{r:3,at:at(26)},case:{r:2,at:at(70)}}},TP={d2:{t1:1},d3:{t4:1}};
   DASH.rows.forEach(r=>{if(PL[r.p.id])r.g.summary.play=PL[r.p.id];if(TP[r.p.id])r.g.summary.tasks=TP[r.p.id]});
+  DASH.rows.forEach((r,k)=>{const sm=r.g&&r.g.summary;if(!sm||!sm.paths)return;sm.mods={};sm.paths.forEach(t=>{const pp=PATHS.find(x=>x.id===t.id||x.t===t.t);if(pp){t.id=pp.id;sm.mods[t.id]=pp.mods.map((m,i)=>[m[0],i<t.done?80+((i*7+k*3)%21):i===t.done?55+k*5:null,i<t.done?new Date(now-(t.done-i)*3*864e5).toISOString():null])}})});
   dashDraw()}
 function dashPractice(s){const pl=Object.entries(s.play||{}).filter(([,v])=>v&&v.r>0).sort((a,b)=>String(b[1].at||'').localeCompare(String(a[1].at||'')));
   if(!pl.length)return `<div class="dmeta">🎮 No practice games yet</div>`;
@@ -4402,11 +4464,35 @@ function dashTasks(p,s){const E=soEsc;if(DASH.tasks==null)return DASH.demo?'':`<
   if(A&&A.uid===p.id){const paths=asgPaths(p),tabs=Object.entries(TASKTABS).filter(([k])=>(TAB_LV[k]||0)<=(p.is_manager?2:(RLV[p.role]||0))&&document.querySelector(`.tabs [data-m="${k}"]`));
     h+=`<div class="dasg"><b>Assign to ${E(p.display_name)}</b><div class="roles"><button data-dasg="kmod" class="${A.kind==='mod'?'on':''}">🎓 Training module</button><button data-dasg="ktab" class="${A.kind==='tab'?'on':''}">🎮 Practice tab</button></div>`;
     if(A.kind==='mod')h+=`<label class="cfgf"><span>Module</span><select id="as-ref">${paths.map(x=>`<optgroup label="${E(x.t)}">${x.mods.map(m=>{const v=x.id+'|'+m[0];return `<option value="${E(v)}" ${A.ref===v?'selected':''}>${E(m[0])}</option>`}).join('')}</optgroup>`).join('')}</select><small>Done when they pass it with 80% or better.</small></label>`;
-    else h+=`<label class="cfgf"><span>Tab</span><select id="as-ref">${tabs.map(([k,l])=>`<option value="${k}" ${A.ref===k?'selected':''}>${E(l)}</option>`).join('')}</select></label><label class="cfgf"><span>Rounds</span><select id="as-n">${[1,2,3,5,10].map(n=>`<option ${+A.n===n?'selected':''}>${n}</option>`).join('')}</select><small>A round is one full game. In Triage, SOPs, Terms and Math Camp, a round is 10 questions.</small></label>`;
+    else h+=`<label class="cfgf"><span>Tab</span><select id="as-ref">${tabs.map(([k,l])=>`<option value="${k}" ${A.ref===k?'selected':''}>${E(l)}</option>`).join('')}</select></label><label class="cfgf"><span>Rounds</span><select id="as-n">${[1,2,3,5,10].map(n=>`<option ${+A.n===n?'selected':''}>${n}</option>`).join('')}</select><small>A round is one full game. In Triage, SOPs, Terms and Dose Math, a round is 10 questions.</small></label>`;
     h+=`<label class="cfgf"><span>Due date (optional)</span><input type="date" id="as-due" value="${E(A.due||'')}"></label>${A.err?`<p class="acerr">${E(A.err)}</p>`:''}<div class="row"><button class="btn solid" data-dasg="save" ${A.busy?'disabled':''}>${A.busy?'Assigning…':'Assign'}</button><button class="btn" data-dasg="cancel">Cancel</button></div></div>`}
   else if(!DASH.demo)h+=`<div class="row" style="justify-content:flex-start;margin:6px 0 0"><button class="btn" data-dtk="${p.id}">📋 Assign a task</button></div>`;
   return h}
 function asgRead(){const A=DASH&&DASH.asg;if(!A)return;const g=id=>{const e=document.getElementById(id);return e?e.value:null};const r=g('as-ref'),n=g('as-n'),due=g('as-due');if(r!=null)A.ref=r;if(n!=null)A.n=+n;if(due!=null)A.due=due}
+/* ---------- EXPORTS: team CSV + printable training record ---------- */
+function fmtD(x){if(!x)return '';const d=new Date(x);return isNaN(d)?'':d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})}
+function dashCSV(){if(!DASH)return;const q=v=>{v=v==null?'':String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+  const rows=[['Name','Role','Training track','Modules passed','Modules total','Paw of Approval','Approved on','Sign-offs done','Sign-offs total','Kibbles','Practice rounds','Last practiced','Open tasks','Tasks done (last 14 days)','Last active']];
+  DASH.rows.forEach(({p,g})=>{const s=g&&g.summary||{},pl=Object.values(s.play||{}),rounds=pl.reduce((a,v)=>a+(v.r||0),0),lastP=pl.map(v=>v.at).filter(Boolean).sort().pop();
+    const tk=(DASH.tasks||[]).filter(t=>t.user_id===p.id),open=tk.filter(t=>!t.done_at).length,done=tk.filter(t=>t.done_at&&Date.now()-new Date(t.done_at)<14*864e5).length,role=p.is_manager?'Manager':(RLAB[p.role]||p.role||'');
+    const base=t=>[p.display_name,role,t?t.t:'',t?t.done:'',t?t.total:'',t?(t.done>=t.total?'Yes':'No'):'',t?fmtD(t.certAt):'',t&&t.so?t.so[0]:'',t&&t.so?t.so[1]:'',s.kib||0,rounds,fmtD(lastP),open,done,fmtD(g&&g.updated_at)];
+    if(s.paths&&s.paths.length)s.paths.forEach(t=>rows.push(base(t)));else rows.push(base(null))});
+  const csv=rows.map(r=>r.map(q).join(',')).join('\r\n'),name=((DASH.demo?'Demo clinic':(MYCLINIC&&MYCLINIC.name)||'Clinic')+' training '+new Date().toISOString().slice(0,10)).replace(/[^\w -]+/g,'')+'.csv';
+  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);say('⬇️ Downloaded '+name,1)}catch(e){say('Couldn’t download — try on a computer',1)}}
+function recShow(id){const r=DASH&&DASH.rows.find(x=>x.p.id===id);if(!r)return;const {p,g}=r,s=g&&g.summary||{},E=soEsc,C=DASH.demo?{name:'Willow Creek Animal Hospital'}:MYCLINIC;
+  let h=`<div class="recbar noprint"><button class="btn solid" data-rec="print">🖨️ Print / Save as PDF</button><button class="btn" data-rec="close">Close</button></div><div class="recdoc"><div class="rechd"><div><h1>Training record</h1><p><b>${E(p.display_name)}</b> · ${E(p.is_manager?'Manager':(RLAB[p.role]||p.role||''))}</p><p>${E(C?C.name:'')}</p></div><div class="recmeta">Printed ${fmtD(new Date())}<br>Last active ${fmtD(g&&g.updated_at)||'—'}<br>VetPawzzle</div></div>`;
+  (s.paths||[]).forEach(t=>{const ms=(s.mods||{})[t.id]||[];
+    h+=`<h2>${E(t.t)}</h2><p class="recsum">${t.done} of ${t.total} modules passed${t.done>=t.total?` · <b>🐾 Pawzzi’s Paw of Approval</b>${t.certAt?' on '+fmtD(t.certAt):''}`:''}${t.so?` · Sign-offs: ${t.so[0]} of ${t.so[1]}`:''}</p>`;
+    if(ms.length)h+=`<table><thead><tr><th>Module</th><th>Best score</th><th>Status</th><th>Passed on</th></tr></thead><tbody>${ms.map(([n,sc,at])=>`<tr><td>${E(n)}</td><td>${sc==null?'—':sc+'%'}</td><td>${sc==null?'Not started':sc>=80?'✅ Passed':'Working on it'}</td><td>${fmtD(at)||(sc>=80?'(before Dec 2026)':'')}</td></tr>`).join('')}</tbody></table>`});
+  if(!s.paths)h+='<p>Hasn’t opened their training yet.</p>';
+  const tk=(DASH.tasks||[]).filter(t=>t.user_id===p.id);
+  if(tk.length)h+=`<h2>Assigned tasks</h2><table><thead><tr><th>Task</th><th>Assigned</th><th>Due</th><th>Done</th></tr></thead><tbody>${tk.map(t=>`<tr><td>${E(t.label)}</td><td>${fmtD(t.created_at)}</td><td>${fmtD(t.due)||'—'}</td><td>${t.done_at?'✅ '+fmtD(t.done_at):'Not yet'}</td></tr>`).join('')}</tbody></table>`;
+  const pl=Object.entries(s.play||{}).filter(([,v])=>v&&v.r>0);
+  if(pl.length)h+=`<h2>Practice</h2><p class="recsum">${pl.map(([k,v])=>`${E(TASKTABS[k]||k)}: ${v.r} round${v.r===1?'':'s'}`).join(' · ')}</p>`;
+  h+=`<p class="recfoot">Manager signature ____________________________ &nbsp; Date __________</p></div>`;
+  let ov=document.getElementById('printrec');if(!ov){ov=document.createElement('div');ov.id='printrec';document.body.appendChild(ov);
+    ov.addEventListener('click',e=>{const b=e.target.closest('[data-rec]');if(!b)return;if(b.dataset.rec==='print')window.print();else{ov.remove();document.body.classList.remove('recopen')}})}
+  ov.innerHTML=h;document.body.classList.add('recopen');ov.scrollTop=0}
 function dashDraw(){
   acctOpen=true;const E=soEsc,C=DASH.demo?{name:'Willow Creek Animal Hospital',join_code:'DEMO42'}:MYCLINIC;let h=`<div class="cfgbox acct dash"><h2>📊 Team dashboard${DASH.demo?' <small class="demotag">DEMO</small>':''}</h2>${DASH.demo?'<p class="acmsg">👀 Sample clinic with made-up staff, so you can see what a manager sees. Nothing here is real.</p>':''}<p class="fine">${E(C?C.name:'')} · clinic code <b>${E(C?C.join_code:'')}</b>${DASH.demo?'':' · <button class="linkbtn" data-ac="dash">↻ Refresh</button>'}</p>${DASH.demo?'':'<p class="fine" style="margin-top:-6px">Updates every 20 seconds while this screen is open.</p>'}`;
   if(DASH.busy)h+='<p class="fine">Loading your team…</p>';
@@ -4422,19 +4508,20 @@ function dashDraw(){
     if(!p.is_manager||!me)h+=dashTasks(p,s);
     if(s.stuck&&s.stuck.length)h+=`<div class="dstuck"><b>📚 Still working on:</b> ${s.stuck.map(x=>`${E(x.t)} <small>(best ${x.best}%)</small>`).join(' · ')}</div>`;
     if(!me&&!DASH.demo){h+=`<div class="roles dctl">${Object.entries(RLAB).map(([k,l])=>`<button data-dset="${p.id}" data-drole="${k}" class="${p.role===k?'on':''}">${l.split(' · ')[0]}</button>`).join('')}<button data-dset="${p.id}" data-dmgr="${p.is_manager?0:1}" class="${p.is_manager?'on':''}">🔑 Manager</button></div>`}
-    h+=`<div class="row">${s.text?`<button class="btn" data-dopen="${p.id}">${DASH.open[p.id]?'Hide details':'Details'}</button>`:''}${me||DASH.demo?'':`<button class="btn" data-drm="${p.id}">Remove</button>`}</div>`;
+    h+=`<div class="row"><button class="btn" data-drec="${p.id}">🖨️ Training record</button>${s.text?`<button class="btn" data-dopen="${p.id}">${DASH.open[p.id]?'Hide details':'Details'}</button>`:''}${me||DASH.demo?'':`<button class="btn" data-drm="${p.id}">Remove</button>`}</div>`;
     if(DASH.open[p.id]&&s.text)h+=`<pre class="dtext">${E(s.text)}</pre>`;
     h+='</div>'});
-  h+=DASH.demo?`<div class="row"><button class="btn solid" data-ac="close">← Leave the demo</button></div></div>`:`<div class="row"><button class="btn" data-ac="dashrefresh">↻ Refresh</button><button class="btn" data-ac="demo">👀 Demo clinic</button><button class="btn" data-ac="open">← Back</button></div></div>`;
+  h+=DASH.demo?`<div class="row"><button class="btn" data-ac="dashcsv">⬇️ Team spreadsheet (CSV)</button><button class="btn solid" data-ac="close">← Leave the demo</button></div></div>`:`<div class="row"><button class="btn solid" data-ac="dashcsv">⬇️ Team spreadsheet (CSV)</button></div><div class="row"><button class="btn" data-ac="dashrefresh">↻ Refresh</button><button class="btn" data-ac="demo">👀 Demo clinic</button><button class="btn" data-ac="open">← Back</button></div></div>`;
   stage.innerHTML=h;
 }
 async function acctAct(e){
-  const t=e.target.closest('[data-ac],[data-acrole],[data-actype],[data-dset],[data-dopen],[data-drm],[data-dasg],[data-dtk],[data-tdel]');if(!t)return false;
+  const t=e.target.closest('[data-ac],[data-acrole],[data-actype],[data-dset],[data-dopen],[data-drm],[data-dasg],[data-dtk],[data-tdel],[data-drec]');if(!t)return false;
   const d=t.dataset,v=id=>((document.getElementById(id)||{}).value||'').trim();
   AC.err='';AC.msg='';
   if(d.acrole){AC.role=d.acrole;AC.name=v('ac-name');acctDraw();return true}
   if(d.actype){AC.ctype=d.actype;AC.name=v('ac-name');acctDraw();return true}
   if(d.dopen){DASH.open[d.dopen]=!DASH.open[d.dopen];dashDraw();return true}
+  if(d.drec){recShow(d.drec);return true}
   if(d.dtk){DASH.asg={uid:d.dtk,kind:'mod',ref:'',n:3,due:''};dashDraw();const f=document.querySelector('.dasg');if(f)try{f.scrollIntoView({block:'center'})}catch(_){}return true}
   if(d.dasg){const A=DASH.asg;if(!A)return true;asgRead();
     if(d.dasg==='cancel'){DASH.asg=null;dashDraw();return true}
@@ -4486,6 +4573,7 @@ async function acctAct(e){
     case 'demo':demoDash();return true;
     case 'dash':dashLoad();return true;
     case 'dashrefresh':dashLoad();return true;
+    case 'dashcsv':dashCSV();return true;
   }
   return false;
 }
@@ -4529,7 +4617,7 @@ stage.addEventListener('click',e=>{
   if(mode==='rx'&&rxClick(e))return;
   if(mode==='lab'&&lbClick(e))return;
   if(mode==='sd'&&sdClick(e))return;
-  if(e.target.closest('[data-ac],[data-acrole],[data-actype],[data-dset],[data-dopen],[data-drm],[data-dasg],[data-dtk],[data-tdel]')){acctAct(e);return}
+  if(e.target.closest('[data-ac],[data-acrole],[data-actype],[data-dset],[data-dopen],[data-drm],[data-dasg],[data-dtk],[data-tdel],[data-drec]')){acctAct(e);return}
   const cf=e.target.closest('[data-cfg]');if(cf&&isMgr()){CFGMSG='';return cfgDraw()}
   if(e.target.closest('[data-a="cfgsave"]')&&isMgr()){const v=id=>(document.getElementById(id)||{}).value;const pin=(v('cfg-pin')||'').trim();
     if(!/^\d{4,8}$/.test(pin)){CFGMSG='⚠️ The manager PIN must be 4–8 numbers.';cfgDraw();try{window.scrollTo(0,0)}catch(_){}return}
