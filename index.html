@@ -4714,7 +4714,7 @@ function dashDraw(){
     (s.paths||[]).forEach(t=>{const pct=t.total?Math.round(t.done/t.total*100):0;h+=`<div class="dpath"><span>${E(t.t)}</span><div class="dbar"><i style="width:${pct}%"></i></div><small>${t.done}/${t.total} modules${t.done>=t.total?' · 🐾 APPROVED':t.cert?' · <b class="newtag">🆕 new modules to finish</b>':''}${t.so?' · sign-off '+t.so[0]+'/'+t.so[1]:''}</small></div>`});
     if(!s.paths)h+='<div class="dmeta">Hasn’t opened their training yet.</div>';
     h+=dashPractice(s);
-    if(!p.is_manager||!me)h+=dashTasks(p,s);
+    h+=dashTasks(p,s);
     if(s.stuck&&s.stuck.length)h+=`<div class="dstuck"><b>📚 Still working on:</b> ${s.stuck.map(x=>`${E(x.t)} <small>(best ${x.best}%)</small>`).join(' · ')}</div>`;
     if(!me&&!DASH.demo){h+=`<div class="roles dctl">${Object.entries(RLAB).map(([k,l])=>`<button data-dset="${p.id}" data-drole="${k}" class="${p.role===k?'on':''}">${l.split(' · ')[0]}</button>`).join('')}<button data-dset="${p.id}" data-dmgr="${p.is_manager?0:1}" class="${p.is_manager?'on':''}">🔑 Manager</button></div>`}
     h+=`<div class="row"><button class="btn" data-drec="${p.id}">🖨️ Training record</button>${s.text?`<button class="btn" data-dopen="${p.id}">${DASH.open[p.id]?'Hide details':'Details'}</button>`:''}${me||DASH.demo?'':`<button class="btn" data-drm="${p.id}">Remove</button>`}</div>`;
