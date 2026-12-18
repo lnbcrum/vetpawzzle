@@ -223,7 +223,7 @@ main{max-width:560px;margin:0 auto;padding:18px 16px 40px}
 .mq{background:var(--card);background:color-mix(in srgb,var(--acc) 10%,var(--card));border:2px solid var(--line);border:2px solid color-mix(in srgb,var(--acc) 45%,var(--line));border-radius:16px;padding:16px}
 .mq .tag{display:inline-block;margin-bottom:8px}
 .mq,.card{position:relative;overflow:hidden}
-.mq::after,.card::after{content:'';position:absolute;right:-14px;bottom:-16px;width:76px;height:70px;background:var(--acc);opacity:.28;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='17' viewBox='0 1.5 22 17' preserveAspectRatio='none'%3E%3Cpath d='M0 6.5 Q4 7.6 6.4 6 A8.1 8.1 0 1 1 6.4 14 Q4 12.4 0 13.5 Z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='17' viewBox='0 1.5 22 17' preserveAspectRatio='none'%3E%3Cpath d='M0 6.5 Q4 7.6 6.4 6 A8.1 8.1 0 1 1 6.4 14 Q4 12.4 0 13.5 Z'/%3E%3C/svg%3E") center/contain no-repeat;pointer-events:none;transform:rotate(-12deg)}
+.mq::after,.card::after{content:none}
 .card.fl::after{background:var(--bg);opacity:.22}
 .mq p{margin:0;font-size:18px;font-weight:700;line-height:1.4}
 .abox{margin:12px auto 0;max-width:320px;min-height:56px;border:3px solid var(--ink);border-radius:14px;display:flex;align-items:center;justify-content:center;gap:8px;font:400 30px "Lilita One";background:var(--tile)}
@@ -618,10 +618,11 @@ let G;
 function groupsStart(r){
   const daily=GDAILY;GDAILY=null;
   let out=null;const ALL=catsOK();let recent=[];try{recent=daily?[]:JSON.parse(localStorage.getItem('cdx-grecent')||'[]')}catch(e){}
-  const fresh=ALL.filter(c=>!recent.includes(c.n)),CATS=fresh.length>=24?fresh:ALL;   // skip groups from the last few puzzles
-  const anchor=pick(r,CATS);
-  for(let t=0;t<2000&&!out;t++){
-    const need=t<60?3:t<200?2:1;
+  const fresh=ALL.filter(c=>!recent.includes(c.n));let CATS=fresh.length>=24?fresh:ALL;   // skip groups from the last few puzzles
+  let anchor=pick(r,CATS);
+  for(let t=0;t<4000&&!out;t++){
+    if(t===2000){CATS=ALL;anchor=pick(r,CATS)}   // rare: no good puzzle yet — widen to every group
+    const need=t<60?3:t<200?2:t<2000?1:0;
     const ch=[t<1200?anchor:pick(r,CATS)];
     while(ch.length<4){
       const free=CATS.filter(c=>!ch.includes(c)),linked=free.filter(c=>ch.some(d=>c.w.some(x=>d.s.has(x))));
@@ -639,6 +640,10 @@ function groupsStart(r){
     const all=groups.flatMap(g=>g.w),amb=all.filter(x=>ch.filter(c=>c.s.has(x)).length>1).length;
     if(amb>=need&&solutions(all,ch)===1)out=groups;
   }
+  if(!out)for(let t=0;t<500&&!out;t++){   // last resort: 4 groups, each word belongs to only its own group
+    const ch=[];for(const c of shuffle(r,ALL.slice())){if(ch.length===4)break;if(c.w.filter(x=>!ch.some(d=>d.s.has(x))).length>=4)ch.push(c)}
+    if(ch.length<4)continue;const g=ch.map(c=>({n:c.n,l:c.l,w:shuffle(r,c.w.filter(x=>!ch.some(d=>d!==c&&d.s.has(x)))).slice(0,4),src:c}));
+    if(g.every(x=>x.w.length===4)&&solutions(g.flatMap(x=>x.w),ch)===1)out=g}
   if(!daily)try{localStorage.setItem('cdx-grecent',JSON.stringify([...recent.filter(n=>!out.some(g=>g.n===n)),...out.map(g=>g.n)].slice(-36)))}catch(e){}
   G={cats:out,left:shuffle(r,out.flatMap((c,i)=>c.w.map(x=>({x,c:i})))),sel:[],solved:[],miss:0,done:false,r,name:null,named:{},CATS:ALL,daily};
   if(daily)say('🐾 Today’s Paw Links — everyone at your clinic gets this one.');
@@ -2976,7 +2981,7 @@ function ceDraw(){const E=soEsc;if(!CE)return;let h='<div class="ce">';
           <div class="row"><button class="btn" data-ce="open" data-id="${c.id}">← Contents</button>${pass?'':`<button class="btn solid" data-ce="test">Try again</button>`}</div>`}}}
   h+='</div>';stage.innerHTML=h}
 function ceCert(c){const R=ceRec(c.id),race=ceRace(c.id);if(!race||!R.passedAt)return;const E=soEsc,nm=(typeof ME!=='undefined'&&ME&&ME.display_name)||'';
-  let ov=document.getElementById('printrec');if(!ov){ov=document.createElement('div');ov.id='printrec';document.body.appendChild(ov);ov.addEventListener('click',e=>{const b=e.target.closest('[data-rec]');if(!b)return;if(b.dataset.rec==='print')window.print();else{ov.remove();document.body.classList.remove('recopen')}})}
+  let ov=document.getElementById('printrec');if(!ov){ov=document.createElement('div');ov.id='printrec';document.body.appendChild(ov);ov.addEventListener('click',e=>{const b=e.target.closest('[data-rec]');if(!b)return;if(b.dataset.rec==='print')recPrint(b);else{ov.remove();document.body.classList.remove('recopen')}})}
   ov.innerHTML=`<div class="recbar noprint"><button class="btn solid" data-rec="print">🖨️ Print / Save as PDF</button><button class="btn" data-rec="close">Close</button></div><div class="recdoc cecert"><h1>Certificate of Completion</h1><p class="cename">${E(nm)}</p><p>completed</p><h2>${E(c.t)}</h2>
     <table><tbody><tr><th>CE hours</th><td>${c.credit} (${E(c.cat)})</td></tr><tr><th>Delivery</th><td>Non-interactive, online reading</td></tr><tr><th>Date completed</th><td>${fmtD(R.passedAt)}</td></tr><tr><th>Post-test score</th><td>${R.score}%</td></tr><tr><th>License # / state</th><td>${E(CEST.lic||'________')} / ${E(CEST.st||'____')}</td></tr><tr><th>RACE program #</th><td>${E(race.program)}</td></tr><tr><th>RACE provider #</th><td>${E(race.provider)}</td></tr><tr><th>Author</th><td>${E(c.author)}</td></tr></tbody></table>
     <p class="fine">This program was reviewed and approved by the AAVSB RACE program for ${c.credit} hours of continuing education. Participants should be aware that some boards have limitations on the number of hours accepted in certain categories and/or restrictions on certain methods of delivery of continuing education.</p><p class="recfoot">Provider: LNBCrum, LLC (VetPawzzle) · Program administrator ____________________</p></div>`;document.body.classList.add('recopen')}
@@ -4621,10 +4626,10 @@ function b64u(s){const p='='.repeat((4-s.length%4)%4),b=atob((s+p).replace(/-/g,
 async function pushOn(){const st=pushState();if(st==='ios'){say('On iPhone, add VetPawzzle to your Home Screen first',1);return acctDraw()}if(st==='none'){say('This browser can’t do notifications',1);return}
   if(!SB||!ME){say('Sign in first',1);return}
   try{const perm=await Notification.requestPermission();if(perm!=='granted'){say('Notifications not allowed',1);return acctDraw()}
-    const r=await fetch(SB_URL+'/functions/v1/push',{headers:{apikey:SB_KEY}});const {key}=await r.json();if(!key)throw new Error('no key');
+    const r=await fetch(SB_URL+'/functions/v1/smart-endpoint',{headers:{apikey:SB_KEY}});const {key}=await r.json();if(!key)throw new Error('no key');
     const reg=await navigator.serviceWorker.ready;let sub=await reg.pushManager.getSubscription();if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(key)});
     const j=sub.toJSON();const {error}=await SB.from('push_subs').upsert({endpoint:j.endpoint,user_id:ME.id,p256dh:j.keys.p256dh,auth:j.keys.auth});if(error)throw error;
-    lsSet('cdx-push','on');say('🔔 Notifications on — you’ll hear about new tasks and the daily puzzle',1)}catch(e){say('Couldn’t turn on notifications — try again later',1)}
+    lsSet('cdx-push','on');say('🔔 Notifications on — you’ll hear about new tasks and the daily puzzle',1)}catch(e){say('Couldn’t turn on notifications ('+String(e&&e.message||e).slice(0,60)+')',1)}
   acctDraw()}
 let dashIv=null;
 async function dashLoad(quiet){
@@ -4682,6 +4687,26 @@ function dashCSV(){if(!DASH)return;const q=v=>{v=v==null?'':String(v);return /["
     if(s.paths&&s.paths.length)s.paths.forEach(t=>rows.push(base(t)));else rows.push(base(null))});
   const csv=rows.map(r=>r.map(q).join(',')).join('\r\n'),name=((DASH.demo?'Demo clinic':(MYCLINIC&&MYCLINIC.name)||'Clinic')+' training '+new Date().toISOString().slice(0,10)).replace(/[^\w -]+/g,'')+'.csv';
   try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);say('⬇️ Downloaded '+name,1)}catch(e){say('Couldn’t download — try on a computer',1)}}
+function ldScript(u){return new Promise((ok,no)=>{const sc=document.createElement('script');sc.src=u;sc.onload=ok;sc.onerror=()=>no(new Error('Could not load the PDF maker — check your signal'));document.head.appendChild(sc)})}
+async function recPrint(btn){
+  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),standalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone;
+  if(!ios&&!standalone){window.print();return}
+  const doc=document.querySelector('#printrec .recdoc');if(!doc)return;const old=btn.innerHTML;btn.disabled=true;btn.textContent='Making PDF…';
+  try{
+    if(!window.html2canvas)await ldScript('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');
+    if(!(window.jspdf&&window.jspdf.jsPDF))await ldScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
+    const ow=doc.style.width;doc.style.width='720px';let cv;try{cv=await html2canvas(doc,{scale:2,backgroundColor:'#ffffff',useCORS:true,logging:false,windowWidth:760})}finally{doc.style.width=ow}
+    const pdf=new jspdf.jsPDF({unit:'pt',format:'letter'}),PW=pdf.internal.pageSize.getWidth(),PH=pdf.internal.pageSize.getHeight(),M=36,W=PW-2*M,H=PH-2*M;
+    const pxPerPage=Math.floor(cv.width*H/W);let y=0,first=true;
+    while(y<cv.height){const h=Math.min(pxPerPage,cv.height-y),pc=document.createElement('canvas');pc.width=cv.width;pc.height=h;const cx=pc.getContext('2d');cx.fillStyle='#fff';cx.fillRect(0,0,pc.width,h);cx.drawImage(cv,0,y,cv.width,h,0,0,cv.width,h);
+      if(!first)pdf.addPage();pdf.addImage(pc.toDataURL('image/jpeg',0.92),'JPEG',M,M,W,h*W/cv.width);first=false;y+=h}
+    const t=(doc.querySelector('h1')||{}).textContent||'VetPawzzle',who=(doc.querySelector('.rechd b,.cename')||{}).textContent||'';
+    const name=(t+(who?' - '+who:'')).replace(/[^\w \-]+/g,'').trim().replace(/\s+/g,' ')+'.pdf';
+    const blob=pdf.output('blob'),file=new File([blob],name,{type:'application/pdf'});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:name})}catch(e){if(e&&e.name!=='AbortError')throw e}}
+    else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000)}
+  }catch(e){say('Couldn’t make the PDF ('+String(e&&e.message||e).slice(0,60)+')',1)}
+  btn.disabled=false;btn.innerHTML=old}
 function recShow(id){const r=DASH&&DASH.rows.find(x=>x.p.id===id);if(!r)return;const {p,g}=r,s=g&&g.summary||{},E=soEsc,C=DASH.demo?{name:'Willow Creek Animal Hospital'}:MYCLINIC;
   let h=`<div class="recbar noprint"><button class="btn solid" data-rec="print">🖨️ Print / Save as PDF</button><button class="btn" data-rec="close">Close</button></div><div class="recdoc"><div class="rechd"><div><h1>Training record</h1><p><b>${E(p.display_name)}</b> · ${E(p.is_manager?'Manager':(RLAB[p.role]||p.role||''))}</p><p>${E(C?C.name:'')}</p></div><div class="recmeta">Printed ${fmtD(new Date())}<br>Last active ${fmtD(g&&g.updated_at)||'—'}<br>VetPawzzle</div></div>`;
   (s.paths||[]).forEach(t=>{const ms=(s.mods||{})[t.id]||[];
@@ -4694,7 +4719,7 @@ function recShow(id){const r=DASH&&DASH.rows.find(x=>x.p.id===id);if(!r)return;c
   if(pl.length)h+=`<h2>Practice</h2><p class="recsum">${pl.map(([k,v])=>`${E(TASKTABS[k]||k)}: ${v.r} round${v.r===1?'':'s'}`).join(' · ')}</p>`;
   h+=`<p class="recfoot">Manager signature ____________________________ &nbsp; Date __________</p></div>`;
   let ov=document.getElementById('printrec');if(!ov){ov=document.createElement('div');ov.id='printrec';document.body.appendChild(ov);
-    ov.addEventListener('click',e=>{const b=e.target.closest('[data-rec]');if(!b)return;if(b.dataset.rec==='print')window.print();else{ov.remove();document.body.classList.remove('recopen')}})}
+    ov.addEventListener('click',e=>{const b=e.target.closest('[data-rec]');if(!b)return;if(b.dataset.rec==='print')recPrint(b);else{ov.remove();document.body.classList.remove('recopen')}})}
   ov.innerHTML=h;document.body.classList.add('recopen');ov.scrollTop=0}
 function dashDaily(){const today=dayStr();let rows;
   if(DASH.demo)rows=[{name:'Kayla R.',solved:true,miss:0,streak:6},{name:'Priya S.',solved:true,miss:2,streak:13},{name:'Marco D.',solved:false,miss:4,streak:0}];
