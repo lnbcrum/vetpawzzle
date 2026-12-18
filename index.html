@@ -379,6 +379,12 @@ main{max-width:560px;margin:0 auto;padding:18px 16px 40px}
 .recdoc table{width:100%;border-collapse:collapse;margin:6px 0}.recdoc th,.recdoc td{border:1px solid #ccc;padding:5px 7px;text-align:left;font-size:13px}.recdoc th{background:#f2f2f2}
 .recdoc .recsum{color:#333}.recdoc .recfoot{margin-top:36px}
 @media print{body.recopen>*:not(#printrec){display:none!important}#printrec{position:static;padding:0}.noprint{display:none!important}}
+.dailyc{display:block;width:100%;margin:12px 0 0;text-align:left;border:0;border-radius:16px;padding:12px 14px;background:#ffe600;color:#111;font:inherit;cursor:pointer}.dailyc b{display:block;font-size:16px;font-weight:900}.dailyc span{display:block;font-size:13px;font-weight:700;opacity:.85;margin-top:2px}.dailyc .dwho{display:block;font-size:12px;font-weight:700;margin-top:4px;opacity:.75}.dailyc.done{background:#2a2a14;color:#ffe600;cursor:default}.dailyc.done .dwho{color:#fff}
+.ddaily{margin:10px 0;padding:10px 12px;border-radius:14px;background:#fffbe0;border:2px solid #ffe600;color:#111}.ddaily ul{list-style:none;padding:0;margin:6px 0 0}.ddaily li{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-top:1px solid rgba(0,0,0,.08)}.ddaily small{opacity:.8}
+.wzdots{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}.wzdots span{font-size:12px;font-weight:800;padding:4px 9px;border-radius:999px;background:var(--line);color:var(--mute)}.wzdots span.on{background:var(--acc);color:var(--acx)}.wzdots span.done{background:#2ee87a;color:#000}
+.wiz h3{margin:14px 0 6px}.wzcol{flex-direction:column;align-items:stretch}.wzcol button{text-align:left;padding:10px 14px!important;border-radius:14px!important}.wzcol button small{display:block;font-weight:600;opacity:.75;margin-top:2px}
+.wzgrid{display:grid!important;grid-template-columns:1fr 1fr;gap:8px!important}.wzgrid button{text-align:left;border-radius:12px!important;font-size:13px!important}
+.wiz textarea{width:100%;box-sizing:border-box;font:14px/1.4 system-ui,sans-serif;padding:10px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);margin-top:8px}.wzfile{display:inline-block;cursor:pointer;margin-top:6px}
 </style>
 </head>
 <body>
@@ -425,10 +431,13 @@ const pick=(r,a)=>a[Math.floor(r()*a.length)];
 // Clinic type: 'mixed' (small animal + horses + cattle) or 'small' (dogs, cats & pocket pets only)
 const LEGAL_URL='privacy.html',CONTACT='lnbcrum@gmail.com';
 let CLINIC=(()=>{try{return localStorage.getItem('cdx-clinic')||'mixed'}catch(e){return 'mixed'}})();
-const SMALL=()=>CLINIC==='small';
+const SMALL=()=>CLINIC==='small',EQUINE=()=>CLINIC==='equine';
+const SA_RE=/\b(dogs?|pupp(y|ies)|cats?|kittens?|canine|feline|ferrets?|rabbits?|bunn(y|ies)|hamsters?|guinea pigs?|parakeets?|budgies?|cockatiels?|parrots?|reptiles?|lizards?|snakes?|turtles?|tortoises?|heartworm|fvrcp|felv|fiv|dhl?pp|parvo|distemper|bordetella|litter ?box|kennel cough|fleas?|cone|e-collar|leash(es)?|neuter(ed|ing)?|spay(ed|ing)?|declaw)\b/i;
+const clinicLabel=()=>SMALL()?'🐶🐱 Small animal':EQUINE()?'🐴🐄 Equine & large animal':'🐶🐱🐴🐄 Mixed animal';
 const LA_RE=/\b(horses?|equine|foals?|mares?|stallions?|geldings?|colts?|fill(y|ies)|cattle|cows?|calf|calves|calving|steers?|heifers?|bulls?|bovine|ranch(er|ers|es)?|barns?|coggins|livestock|hooves|hoof|farrier|colic|strangles|pneumabort(-k)?|potomac|ewt|wnv|equimax|banamine|bute|chute|cvi|scours|brand inspections?|herd|goats?|sheep|ewes?|lambs?|pigs?|piglets?|swine|chickens?|poultry|alpacas?|llamas?|cria|donkeys?|mules?|farm calls?|neigh|whinny|moo|saddle|bridle|halter|tack|withers|fetlock|pastern|cannon)\b/i;
 const isLA=q=>LA_RE.test(typeof q==='string'?q:JSON.stringify(q,(k,v)=>k[0]==='_'?undefined:v));
-const laOK=q=>!SMALL()||!isLA(q);
+const qStr=q=>typeof q==='string'?q:JSON.stringify(q,(k,v)=>k[0]==='_'?undefined:v);
+const laOK=q=>SMALL()?!isLA(q):EQUINE()?!SA_RE.test(qStr(q)):true;
 const SEEN={};const sigOf=q=>q&&typeof q==='object'&&q.q!==undefined?q.q+'|'+q.a:q;
 let HQ=new Set((()=>{try{const a=JSON.parse(localStorage.getItem('cdx-hq')||'[]');return Array.isArray(a)?a:[]}catch(e){return []}})());
 const qh=s=>{let h=5381;s=String(s);for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return (h>>>0).toString(36)};
@@ -585,12 +594,13 @@ const GRP_EXTRA=[
  ['Normal-vitals checks',1,'TEMP,PULSE,RESP,CRT,MM COLOR,WEIGHT']
 ];
 const CATS_ALL=[...RAW.map(([n,l,w])=>({n,l,w:w.split(' ')})),...GRP_EXTRA.map(([n,l,w])=>({n,l,w:w.split(',')}))].map(c=>(c.s=new Set(c.w),c));
-const catsOK=()=>SMALL()?CATS_ALL.filter(c=>!isLA(c.n+' '+c.w.join(' '))):CATS_ALL;
+const catsOK=()=>SMALL()?CATS_ALL.filter(c=>!isLA(c.n+' '+c.w.join(' '))):EQUINE()?CATS_ALL.filter(c=>!SA_RE.test(c.n)&&c.w.filter(w=>SA_RE.test(w)).length<2):CATS_ALL;
 const solutions=(words,cats)=>{const fits=words.map(w=>cats.map((c,i)=>c.s.has(w)?i:-1).filter(i=>i>=0)),load=[0,0,0,0];let n=0;
   const go=k=>{if(n>1)return;if(k===words.length){n++;return}for(const c of fits[k])if(load[c]<4){load[c]++;go(k+1);load[c]--}};go(0);return n};
 let G;
 function groupsStart(r){
-  let out=null;const ALL=catsOK();let recent=[];try{recent=JSON.parse(localStorage.getItem('cdx-grecent')||'[]')}catch(e){}
+  const daily=GDAILY;GDAILY=null;
+  let out=null;const ALL=catsOK();let recent=[];try{recent=daily?[]:JSON.parse(localStorage.getItem('cdx-grecent')||'[]')}catch(e){}
   const fresh=ALL.filter(c=>!recent.includes(c.n)),CATS=fresh.length>=24?fresh:ALL;   // skip groups from the last few puzzles
   const anchor=pick(r,CATS);
   for(let t=0;t<2000&&!out;t++){
@@ -612,8 +622,9 @@ function groupsStart(r){
     const all=groups.flatMap(g=>g.w),amb=all.filter(x=>ch.filter(c=>c.s.has(x)).length>1).length;
     if(amb>=need&&solutions(all,ch)===1)out=groups;
   }
-  try{localStorage.setItem('cdx-grecent',JSON.stringify([...recent.filter(n=>!out.some(g=>g.n===n)),...out.map(g=>g.n)].slice(-36)))}catch(e){}
-  G={cats:out,left:shuffle(r,out.flatMap((c,i)=>c.w.map(x=>({x,c:i})))),sel:[],solved:[],miss:0,done:false,r,name:null,named:{},CATS:ALL};
+  if(!daily)try{localStorage.setItem('cdx-grecent',JSON.stringify([...recent.filter(n=>!out.some(g=>g.n===n)),...out.map(g=>g.n)].slice(-36)))}catch(e){}
+  G={cats:out,left:shuffle(r,out.flatMap((c,i)=>c.w.map(x=>({x,c:i})))),sel:[],solved:[],miss:0,done:false,r,name:null,named:{},CATS:ALL,daily};
+  if(daily)say('🐾 Today’s Paw Links — everyone at your clinic gets this one.');
   groupsDraw();
 }
 function groupsDraw(){
@@ -626,6 +637,32 @@ function groupsDraw(){
   if(G.done&&!G.name)h+=`<div class="row"><button class="btn solid" data-a="gnew">New puzzle</button></div>`;
   stage.innerHTML=h;
 }
+/* ---------- DAILY PAW LINKS: one puzzle a day per clinic type, streaks, who solved it ---------- */
+let GDAILY=null,DAILY_WHO={day:'',at:0,rows:null};
+function dayStr(d){d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function dayPrev(s){const d=new Date(s+'T12:00:00');d.setDate(d.getDate()-1);return dayStr(d)}
+function dailySeed(day){let h=2166136261;for(const ch of day+'|'+CLINIC+'|pawlinks'){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)}return 100000+((h>>>0)%900000)}
+function dailyState(){const d=PLAY.daily||{};return d}
+function dailyGo(){const today=dayStr(),D=dailyState();if(D.day===today)return;try{acctOpen=false;DASH=null;kibView=false;avEdit=false}catch(e){}GDAILY=today;mode='groups';seed=dailySeed(today);start()}
+function dailyDone(solved,miss){const today=dayStr(),D=PLAY.daily||{};if(D.day===today)return;
+  const streak=solved?((D.lastSolved===dayPrev(today))?(D.streak||0)+1:1):0;
+  PLAY.daily={day:today,solved,miss,streak,best:Math.max(D.best||0,streak),lastSolved:solved?today:D.lastSolved||null};playSave();
+  if(solved){kib(5,'Daily Paw Links');let msg='🐾 Daily solved! +5 🦴 · 🔥 '+streak+'-day streak';
+    for(const [n,b] of [[7,10],[30,30],[100,100]])if(streak===n&&kibOnce('streak'+n+':'+today,b,n+'-day streak')){msg+=' · '+n+' days! +'+b+' 🦴'}
+    setTimeout(()=>say(msg+(pushState()==='off'&&ME?' · 🔔 Turn on reminders in ☁️ your account':''),1),900)}
+  else setTimeout(()=>say('Out of mistakes — your streak starts over tomorrow.',1),900);
+  DAILY_WHO.at=0;try{if(SB&&ME&&ME.clinic_id)SB.from('daily_solves').insert({clinic_id:ME.clinic_id,user_id:ME.id,day:today,name:(ME.display_name||'').slice(0,60),solved,miss,streak}).then(()=>{DAILY_WHO.at=0})}catch(e){}
+  try{areaDraw()}catch(e){}}
+async function dailyWho(force){const today=dayStr();if(!SB||!ME||!ME.clinic_id)return null;
+  if(!force&&DAILY_WHO.day===today&&Date.now()-DAILY_WHO.at<60000)return DAILY_WHO.rows;
+  try{const {data,error}=await SB.from('daily_solves').select('user_id,name,solved,miss,streak,created_at').eq('clinic_id',ME.clinic_id).eq('day',today).order('created_at');
+    DAILY_WHO={day:today,at:Date.now(),rows:error?null:(data||[])}}catch(e){DAILY_WHO={day:today,at:Date.now(),rows:null}}return DAILY_WHO.rows}
+function dailyWhoTxt(rows){const ok=(rows||[]).filter(r=>r.solved);if(!ok.length)return 'Nobody has solved it yet — be first!';
+  return 'Solved by '+ok.slice(0,6).map(r=>soEsc((r.name||'?').split(' ')[0])+(r.miss?'':' ⭐')).join(', ')+(ok.length>6?` +${ok.length-6} more`:'')}
+function dailyCard(){const today=dayStr(),D=dailyState(),done=D.day===today,st=D.lastSolved===today||D.lastSolved===dayPrev(today)?(D.streak||0):0;
+  const who=DAILY_WHO.day===today&&DAILY_WHO.rows?`<small class="dwho">${dailyWhoTxt(DAILY_WHO.rows)}</small>`:'';
+  if(!DAILY_WHO.rows||DAILY_WHO.day!==today||Date.now()-DAILY_WHO.at>60000)dailyWho().then(r=>{if(r&&document.querySelector('.dailyc'))areaDraw()});
+  return `<button class="dailyc${done?' done':''}" ${done?'disabled':'data-daily="1"'}><b>🐾 Today’s Paw Links</b><span>${done?(D.solved?`✅ Solved${D.miss?' with '+D.miss+' mistake'+(D.miss>1?'s':''):' — no mistakes!'} · come back tomorrow`:'❌ Not this time · new puzzle tomorrow'):'Same puzzle for everyone at your clinic today'}${st?` · 🔥 ${st}-day streak`:''}</span>${who}</button>`}
 function groupsLabels(ci){const c=G.cats[ci],me=c.src||c,ws=c.w,ov=x=>ws.filter(w=>x.s.has(w)).length;
   const inP=shuffle(G.r,G.cats.filter((g,i)=>i!==ci&&!G.solved.includes(i)).map(g=>g.src||g)).filter(x=>x.n!==me.n&&ov(x)<2);
   const far=shuffle(G.r,G.CATS.filter(x=>x!==me&&x.n!==me.n&&ov(x)===0));
@@ -633,7 +670,7 @@ function groupsLabels(ci){const c=G.cats[ci],me=c.src||c,ws=c.w,ov=x=>ws.filter(
 function groupsName(i){const N=G.name;if(!N)return;const ok=N.ch[i]===G.cats[N.ci].n;G.named[N.ci]=ok;G.name=null;
   if(ok){kib(2);say('Named it! +2 🦴')}else say('It was “'+G.cats[N.ci].n+'”');
   if(G.solved.length===4&&!G.done)groupsWin();groupsDraw()}
-function groupsWin(){G.done=true;playEnd('groups');if(!G.miss){kib(3);say('Perfect — no mistakes! +3 🦴',1)}else say('Solved!',1)}
+function groupsWin(){G.done=true;playEnd('groups');if(G.daily)dailyDone(true,G.miss);if(!G.miss){kib(3);say('Perfect — no mistakes! +3 🦴',1)}else say('Solved!',1)}
 function groupsAct(a,w){
   if(a==='gnew')return fresh();
   if(G.done||G.name)return;
@@ -646,7 +683,7 @@ function groupsAct(a,w){
     if(top===4){G.solved.push(cs[0]);G.left=G.left.filter(o=>!G.sel.includes(o.x));G.sel=[];kib(1);
       G.name={ci:cs[0],ch:groupsLabels(cs[0])};say('Got a group! Now name it.')}
     else{G.miss++;say(top===3?'One away…':'Not quite');
-      if(G.miss>=4){G.done=true;G.cats.map((c,i)=>i).filter(i=>!G.solved.includes(i)).sort((a,b)=>G.cats[a].l-G.cats[b].l).forEach(i=>G.solved.push(i));G.left=[];G.sel=[];playEnd('groups');say('Out of mistakes — here are the groups',1)}}
+      if(G.miss>=4){G.done=true;G.cats.map((c,i)=>i).filter(i=>!G.solved.includes(i)).sort((a,b)=>G.cats[a].l-G.cats[b].l).forEach(i=>G.solved.push(i));G.left=[];G.sel=[];playEnd('groups');if(G.daily)dailyDone(false,G.miss);say('Out of mistakes — here are the groups',1)}}
   }
   groupsDraw();
 }
@@ -2870,14 +2907,62 @@ function vetCat(size){const S=STK.cat,c='#ff2e7e',AQc='#00d1c1',st=d=>`<path d="
    +`<g fill="none" stroke="${c}" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">${S.s.concat([STK_BODY]).map(st).join('')}</g><g fill="${c}">${(S.f||[]).map(st).join('')}</g>${stkEyes(...(S.e||[46,9]),c)}`
    +`<g fill="none" stroke="${AQc}" stroke-width="3" stroke-linecap="round"><path d="M44 64 C42 80 54 84 60 84 C66 84 78 80 76 64"/><path d="M74 78 C84 84 86 94 80 100"/></g><circle cx="44" cy="63" r="2.6" fill="${AQc}"/><circle cx="76" cy="63" r="2.6" fill="${AQc}"/><circle cx="79" cy="103" r="5.5" fill="#000" stroke="${AQc}" stroke-width="3"/><circle cx="79" cy="103" r="1.8" fill="${AQc}"/></svg>`}
 let CFGMSG='';
+/* ---------- NEW-CLINIC SETUP WIZARD ---------- */
+const LAB_TESTS=[['CBC'],['Chemistry panel'],['Electrolytes'],['T4 (thyroid)'],['Fecal float'],['Cytology'],['Urinalysis'],['Heartworm / tick test (SNAP)'],['Parvo test'],['FeLV / FIV test'],['PT / PTT (clotting)'],['Progesterone'],['Coggins (EIA)'],['Foal IgG']];
+const LAB_SENDS=['IDEXX','Antech','Zoetis Reference Labs','A state diagnostic lab'];
+let WZ=null;
+function wizOpen(){const L=CFG.lab||{};WZ={step:0,type:CLINIC,roles:(CFG.roles&&CFG.roles.length?CFG.roles:['front','assistant','tech']).slice(),inhouse:(L.inhouse||[]).slice(),sendout:L.sendout||'',manual:'',found:null,err:''};acctOpen=true;wizDraw()}
+function wizSplit(txt){const lines=String(txt||'').replace(/\r/g,'').split('\n').map(l=>l.trim());const mark=/^(\(?\d{1,2}[.):]|step\s*\d{1,2}[.):]?|[a-z][.)]|[-*•–—▪◦·]|☐|□|\[\s?\])\s*/i;
+  const secs=[];let cur=null;const next=i=>{for(let j=i+1;j<lines.length;j++)if(lines[j])return lines[j];return ''};
+  lines.forEach((l,i)=>{if(!l)return;const isHead=!mark.test(l)&&l.length<=80&&(/:$/.test(l)||mark.test(next(i))||(l===l.toUpperCase()&&/[A-Z]/.test(l)))&&!/[.!?]$/.test(l);
+    if(isHead){cur={t:l.replace(/:$/,'').replace(/^(sop|procedure)\s*[#:.-]?\s*[\d.]*\s*[-:–]?\s*/i,'').replace(/^[\d.]+\s+/,'').trim(),body:[]};secs.push(cur)}else if(cur)cur.body.push(l)});
+  const out=[];secs.forEach(x=>{const st=parseSteps(x.body.join('\n'));if(!x.t||st.length<3)return;for(let k=0;k<st.length;k+=20){const part=st.slice(k,k+20);if(part.length>=3)out.push({t:(x.t+(st.length>20?' (part '+(k/20+1)+')':'')).slice(0,90),steps:part})}});return out.slice(0,60)}
+async function wizFile(f){if(!f)return;try{let txt='';
+  if(/\.docx$/i.test(f.name)){if(!window.JSZip)await new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)});
+    const z=await JSZip.loadAsync(f),xml=await z.file('word/document.xml').async('string');
+    txt=xml.split(/<w:p[ >]/).slice(1).map(p=>{const t=(p.match(/<w:t[^>]*>[^<]*<\/w:t>/g)||[]).map(x=>x.replace(/<[^>]+>/g,'')).join('');return (/<w:numPr>/.test(p)&&t?'- ':'')+t}).join('\n').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;|&apos;/g,"'")}
+  else txt=await f.text();
+  WZ.manual=txt.slice(0,200000);WZ.found=wizSplit(WZ.manual);WZ.err=WZ.found.length?'':'I couldn’t find any SOPs with 3 or more steps in that file. Try pasting the text instead.'}catch(e){WZ.err='Couldn’t read that file. Copy the text from your manual and paste it below.'}wizDraw()}
+function wizDraw(){const W=WZ,E=soEsc,steps=['Clinic type','Roles','Lab','SOP manual'];
+  let h=`<div class="cfgbox wiz"><h2>🧭 Set up your clinic</h2><div class="wzdots">${steps.map((x,i)=>`<span class="${i===W.step?'on':i<W.step?'done':''}">${i<W.step?'✓':i+1} ${x}</span>`).join('')}</div>`;
+  if(W.step===0)h+=`<h3>What kind of patients do you see?</h3><div class="roles wzcol">${[['small','🐶🐱 Small animal','Dogs, cats and pocket pets'],['mixed','🐶🐱🐴🐄 Mixed animal','Small animals plus horses and cattle'],['equine','🐴🐄 Equine & large animal','Horses and cattle only — dog and cat content is hidden']].map(([k,l,d])=>`<button data-wz="type" data-v="${k}" class="${W.type===k?'on':''}"><b>${l}</b><small>${d}</small></button>`).join('')}</div>`;
+  if(W.step===1)h+=`<h3>Which roles do you have?</h3><p class="fine">Staff only see the training tracks for these.</p><div class="roles wzcol">${[['front','CSR / front desk','Critter Liaison track'],['assistant','Assistants','Kennel Crew track'],['tech','Technicians','Scrubbed In: The Tech Track']].map(([k,l,d])=>`<button data-wz="role" data-v="${k}" class="${W.roles.includes(k)?'on':''}"><b>${W.roles.includes(k)?'✅ ':'⬜ '}${l}</b><small>${d}</small></button>`).join('')}</div>`;
+  if(W.step===2)h+=`<h3>Which tests do you run in-house?</h3><p class="fine">Lab Bench will ask your team “do we run it here or send it out?” using your answers.</p><div class="roles wzgrid">${LAB_TESTS.filter(([t])=>!(W.type==='small'&&/Coggins|Foal|Progesterone/.test(t))&&!(W.type==='equine'&&/Heartworm|Parvo|FeLV/.test(t))).map(([t])=>`<button data-wz="test" data-v="${E(t)}" class="${W.inhouse.includes(t)?'on':''}">${W.inhouse.includes(t)?'✅':'⬜'} ${E(t)}</button>`).join('')}</div>
+    <h3>Where do send-outs go?</h3><div class="roles">${LAB_SENDS.map(x=>`<button data-wz="send" data-v="${E(x)}" class="${W.sendout===x?'on':''}">${E(x)}</button>`).join('')}</div>`;
+  if(W.step===3){h+=`<h3>Add your SOP manual (optional)</h3><p class="fine">Upload a Word file or text file, or paste the text. Each SOP needs a title line followed by its steps (numbered or bulleted). Your team gets them as “put it in order” puzzles.</p>
+    <label class="btn wzfile">📄 Choose a file (.docx or .txt)<input type="file" id="wz-file" accept=".docx,.txt,.md,text/plain" hidden></label>
+    <textarea id="wz-text" rows="8" placeholder="Admitting a surgery patient:&#10;1. Greet the client and confirm the procedure&#10;2. Check fasting&#10;3. Get the consent form signed">${E(W.manual.slice(0,20000))}</textarea><div class="row"><button class="btn" data-wz="scan">🔍 Find my SOPs</button></div>`;
+    if(W.found&&W.found.length)h+=`<p class="acmsg">Found ${W.found.length} SOP${W.found.length===1?'':'s'}:</p><ul class="csl">${W.found.slice(0,30).map(x=>`<li><div><b>${E(x.t)}</b><small>${x.steps.length} steps</small></div></li>`).join('')}</ul>${W.found.length>30?`<p class="fine">+${W.found.length-30} more</p>`:''}`}
+  if(W.err)h+=`<p class="acerr">${E(W.err)}</p>`;
+  h+=`<div class="row">${W.step?`<button class="btn" data-wz="back">← Back</button>`:''}<button class="btn solid" data-wz="next" ${W.busy?'disabled':''}>${W.step<3?'Next →':W.busy?'Saving…':'Finish setup'}</button></div>${W.step===3?'':`<p class="fine" style="text-align:center"><button class="linkbtn" data-wz="skip">Skip setup for now</button></p>`}</div>`;
+  stage.innerHTML=h;const fi=document.getElementById('wz-file');if(fi)fi.onchange=()=>wizFile(fi.files[0])}
+async function wizAct(t){const W=WZ,d=t.dataset,v=d.v;const ta=document.getElementById('wz-text');if(ta)W.manual=ta.value;W.err='';
+  if(d.wz==='type'){W.type=v;return wizDraw()}
+  if(d.wz==='role'){W.roles=W.roles.includes(v)?W.roles.filter(x=>x!==v):[...W.roles,v];return wizDraw()}
+  if(d.wz==='test'){W.inhouse=W.inhouse.includes(v)?W.inhouse.filter(x=>x!==v):[...W.inhouse,v];return wizDraw()}
+  if(d.wz==='send'){W.sendout=v;return wizDraw()}
+  if(d.wz==='scan'){W.found=wizSplit(W.manual);if(!W.found.length)W.err='No SOPs found yet. Put each SOP’s title on its own line, then at least 3 steps under it.';return wizDraw()}
+  if(d.wz==='back'){W.step=Math.max(0,W.step-1);return wizDraw()}
+  if(d.wz==='skip'){WZ=null;return acctDraw()}
+  if(d.wz==='next'){if(W.step===1&&!W.roles.length){W.err='Pick at least one role.';return wizDraw()}
+    if(W.step<3){W.step++;return wizDraw()}
+    if(W.manual&&!W.found)W.found=wizSplit(W.manual);
+    W.busy=true;wizDraw();
+    if(W.type!==CLINIC){CLINIC=W.type;lsSet('cdx-clinic',CLINIC);for(const k in SEEN)delete SEEN[k];if(typeof PA!=='undefined'&&PA)PA.st=paStore()}
+    CFG=Object.assign({},CFG,{roles:W.roles,lab:{inhouse:W.inhouse,sendout:W.sendout||''},setup_done:true});cfgSave();
+    if(W.found&&W.found.length){const have=new Set(CSOPS.map(x=>x.t.toLowerCase()));const add=W.found.filter(x=>!have.has(x.t.toLowerCase())).map((x,i)=>({id:'s'+Date.now().toString(36)+i,t:x.t,role:'all',steps:x.steps}));csopsSet(CSOPS.concat(add).slice(0,60))}
+    let ok=null;try{ok=await sbSaveClinic()}catch(e){ok=false}W.busy=false;WZ=null;say(ok===false?'Saved on this phone — couldn’t reach the server, try Clinic setup later':'✅ Your clinic is set up!',1);roleChip();acctDraw()}}
+if(typeof document!=='undefined'&&document.addEventListener)document.addEventListener('click',e=>{const o=e.target.closest&&e.target.closest('[data-wzopen]');if(o){e.preventDefault();e.stopPropagation();return wizOpen()}
+  const t=e.target.closest&&e.target.closest('[data-wz]');if(t&&WZ){e.preventDefault();e.stopPropagation();wizAct(t)}},true);
 function cfgDraw(){
   const f=(id,label,val,help,type)=>`<label class="cfgf"><span>${label}</span><input id="${id}" type="${type||'text'}" value="${soEsc(String(val||''))}" ${type==='tel'?'inputmode="numeric" maxlength="8"':''}><small>${help}</small></label>`;
   let h=`<div class="cfgbox"><h2>⚙️ Clinic setup</h2>${CFGMSG?`<p class="acmsg">${soEsc(CFGMSG)}</p>`:''}<p class="fine">These change the wording your team sees everywhere in VetPawzzle on this phone. Fill these in once and your clinic’s names show up in every script and SOP.</p>`;
+  h+=`<div class="row" style="justify-content:flex-start"><button class="btn" data-wzopen="1">🧭 Run the setup wizard</button></div>`;
   h+=f('cfg-name','Clinic name',CFG.name,'Shows up in phone scripts and SOPs.');
   h+=f('cfg-sw','Practice software',CFG.software,'Like Pulse, AVImark, Cornerstone or ezyVet.');
   h+=f('cfg-ph','Online pharmacy',CFG.pharmacy,'Like Covetrus or Vetsource. Leave blank if you don’t have one.');
   h+=f('cfg-pp','Payment plan',CFG.payplan,'Like Cherry, CareCredit or Scratchpay.');
-  h+=`<div class="cfgf"><span>Clinic type</span><div class="roles">${[['small','🐶🐱 Small animal'],['mixed','🐶🐱🐴🐄 Mixed animal']].map(([k,l])=>`<button data-clinic="${k}" class="${CLINIC===k?'on':''}">${l}</button>`).join('')}</div><small>Small animal hides horse and cattle content. Each type keeps its own progress.</small></div>`;
+  h+=`<div class="cfgf"><span>Clinic type</span><div class="roles">${[['small','🐶🐱 Small animal'],['mixed','🐶🐱🐴🐄 Mixed animal'],['equine','🐴🐄 Equine & large animal']].map(([k,l])=>`<button data-clinic="${k}" class="${CLINIC===k?'on':''}">${l}</button>`).join('')}</div><small>Small animal hides horse and cattle content. Each type keeps its own progress.</small></div>`;
   if(isCVH())h+=`<div class="cfgf"><span>SOP content</span><div class="roles">${[['cody','Our clinic’s SOPs (Cody)'],['starter','Starter SOPs (any clinic)']].map(([k,l])=>`<button data-sp="${k}" class="${soPack===k?'on':''}">${l}</button>`).join('')}</div><small>Starter is what other clinics get: no Cody-only details like doctor names or booking rules. Switching here only changes this phone (SOPs and training tracks) — your team stays on Cody’s.</small></div>`;
   h+=`<div class="cfgf"><span>Your clinic’s SOPs</span><small>Paste your own SOPs. Your team gets them as “put it in order” and “what’s next?” puzzles, mixed with the SOPs above.</small>${CSOPS.length?'<ul class="csl">'+CSOPS.map(x=>`<li><div><b>${soEsc(x.t)}</b><small>${soEsc(RLAB[x.role]||x.role)} · ${x.steps.length} steps</small></div><button class="btn" data-csed="${soEsc(x.id)}">Edit</button></li>`).join('')+'</ul>':'<p class="fine" style="margin:8px 0">None yet.</p>'}<div class="row" style="justify-content:flex-start"><button class="btn solid" data-csed="new">＋ Add an SOP</button></div></div>`;
   {const B=basePack(),nh=B.filter(x=>HSOPS.includes(x.t)).length;
@@ -2906,10 +2991,10 @@ async function csopsShare(){if(typeof ME!=='undefined'&&ME&&ME.is_manager&&MYCLI
 function roleDraw(){
   const cur=myRole();
   let h=`<div class="rolehi"><div class="rolewave">${vetCat(118)}</div><h2>Which part of the pack are you?</h2><p><b>Tap your role and let’s get rolling!</b></p></div><div id="acctslot">${typeof acctCard==='function'?acctCard():''}</div><div class="plist2 rolepick">`;
-  h+=[['front','CSR','Critter Liaison','Check-in, phones, triage calls, invoices'],['assistant','Assistant','Kennel Crew','Rooms, isolation, vitals, anatomy'],['tech','Tech','Scrubbed In: The Tech Track','TPRs, drug logs, vaccines, dose math']].map(([k,l,t,d])=>`<button class="pcard rc-${k} ${cur===k?'cur':''}" data-role="${k}"><b>${l}</b><span><em>${t}</em>${d}</span><i aria-hidden="true">${cur===k?'✓ You':'That’s me →'}</i></button>`).join('')+'</div>';
+  h+=[['front','CSR','Critter Liaison','Check-in, phones, triage calls, invoices'],['assistant','Assistant','Kennel Crew','Rooms, isolation, vitals, anatomy'],['tech','Tech','Scrubbed In: The Tech Track','TPRs, drug logs, vaccines, dose math']].filter(([k])=>!Array.isArray(CFG.roles)||!CFG.roles.length||CFG.roles.includes(k)||cur===k).map(([k,l,t,d])=>`<button class="pcard rc-${k} ${cur===k?'cur':''}" data-role="${k}"><b>${l}</b><span><em>${t}</em>${d}</span><i aria-hidden="true">${cur===k?'✓ You':'That’s me →'}</i></button>`).join('')+'</div>';
   if(typeof ME!=='undefined'&&ME&&ME.is_manager&&ME.clinic_id)h+=`<div class="clinicpick"><h3>Manager</h3><div class="roles"><button data-ac="dash">📊 Team dashboard</button><button data-cfg="1">⚙️ Clinic setup</button><button data-ac="demo">👀 Demo clinic</button></div><p class="fine">You’re a manager on your account, so everything is unlocked.</p></div>`;
   else h+=`<div class="clinicpick"><h3>Manager or trainer?</h3><div class="roles"><button data-mgr="1" class="${isMgr()?'on':''}">${isMgr()?'🔑 Manager mode is ON — tap to turn off':'🔑 Manager mode'}</button>${isMgr()?'<button data-cfg="1">⚙️ Clinic setup</button>':''}</div><p class="fine">${isMgr()?'Every tab, module and level is unlocked on this phone. Turn it off to see exactly what your role sees.':'Unlocks everything to preview and test. Needs the manager PIN.'}</p></div>`;
-  h+=isMgr()?`<div class="clinicpick"><h3>What kind of clinic?</h3><div class="roles">${[['small','🐶🐱 Small animal'],['mixed','🐶🐱🐴🐄 Mixed animal']].map(([k,l])=>`<button data-clinic="${k}" class="${CLINIC===k?'on':''}">${l}</button>`).join('')}</div><p class="fine">${SMALL()?'Dogs, cats & pocket pets only — horse and cattle questions are hidden.':'Dogs, cats, horses & cattle.'} Each setting keeps its own training progress.</p></div>`:`<p class="fine" style="text-align:center;margin-top:16px">Clinic: <b>${SMALL()?'🐶🐱 Small animal':'🐶🐱🐴🐄 Mixed animal'}</b> · set by your manager</p>`;
+  h+=isMgr()?`<div class="clinicpick"><h3>What kind of clinic?</h3><div class="roles">${[['small','🐶🐱 Small animal'],['mixed','🐶🐱🐴🐄 Mixed animal'],['equine','🐴🐄 Equine & large animal']].map(([k,l])=>`<button data-clinic="${k}" class="${CLINIC===k?'on':''}">${l}</button>`).join('')}</div><p class="fine">${SMALL()?'Dogs, cats & pocket pets only — horse and cattle questions are hidden.':'Dogs, cats, horses & cattle.'} Each setting keeps its own training progress.</p></div>`:`<p class="fine" style="text-align:center;margin-top:16px">Clinic: <b>${clinicLabel()}</b> · set by your manager</p>`;
   if(!(typeof ME!=='undefined'&&ME&&ME.clinic_id))h+='<p class="fine">Sign in and join your clinic so your manager can confirm your role.</p>';
   if(!(typeof ME!=='undefined'&&ME&&ME.clinic_id))h+=`<p class="fine" style="text-align:center;margin-top:14px"><button class="linkbtn" data-ac="demo">👀 See a demo clinic’s team dashboard</button></p>`;
   h+=`<div class="legal"><p>⚕️ <b>Training only — not veterinary medical advice.</b> Always follow your clinic’s veterinarians and protocols.</p><p><a href="${LEGAL_URL}" target="_blank" rel="noopener">Privacy &amp; terms</a> · <button class="linkbtn" data-a="erasephone">Erase data on this phone</button></p></div>`;
@@ -3923,7 +4008,10 @@ function lbChem(r){const big=r()<.6,pool=big?CHEM_DOG:CHEM_DOG.filter(x=>['BUN',
 const LB_N=10,LB_LIVES=3;
 let LB=null,lbT=null;
 function lbStop(){clearInterval(lbT);lbT=null}
-function lbMakers(){const la=SMALL()?[]:[lbIgG,lbEmbryo];return myLevel()>=2?[lbFecal,lbFecal,lbSmear,lbSmear,lbUrine,lbEar,lbRefract,lbPCV,lbPCV,lbChem,lbChem,lbWhich,lbTubeQ,lbBlue,...la]:[lbFecal,lbFecal,lbEar,lbRefract,lbPCV,lbPCV,lbChem,lbWhich,lbWhich,lbTubeQ,lbBlue,...la]}
+function lbHouse(r){const L=CFG.lab||{},inh=L.inhouse||[],lab=L.sendout||'our reference lab',all=LAB_TESTS.map(x=>x[0]);
+  if(r()<.25||!inh.length){const labs=['IDEXX','Antech','Zoetis Reference Labs','A state diagnostic lab'],a=lab;return{cat:'Our lab',svg:'',q:'Where do our send-out lab samples go?',a,ch:shuffle(r,[a,...shuffle(r,labs.filter(x=>x!==a)).slice(0,3)]),why:'Our send-outs go to '+lab+'.'}}
+  const t=pick(r,all),here=inh.includes(t);return{cat:'Our lab',svg:'',q:`A doctor orders a <b>${soEsc(t)}</b>. Do we run it here?`,a:here?'Yes — we run it in-house':'No — we send it out to '+lab,ch:['Yes — we run it in-house','No — we send it out to '+lab],why:here?t+' runs on our in-house machines.':t+' goes out to '+lab+'.'}}
+function lbMakers(){const la=SMALL()?[]:[lbIgG,lbEmbryo];if(CFG.lab&&(CFG.lab.inhouse||[]).length&&!isCVH())la.push(lbHouse,lbHouse);return myLevel()>=2?[lbFecal,lbFecal,lbSmear,lbSmear,lbUrine,lbEar,lbRefract,lbPCV,lbPCV,lbChem,lbChem,lbWhich,lbTubeQ,lbBlue,...la]:[lbFecal,lbFecal,lbEar,lbRefract,lbPCV,lbPCV,lbChem,lbWhich,lbWhich,lbTubeQ,lbBlue,...la]}
 function lbStart(r){lbStop();const mk=lbMakers();LB={r,list:Array.from({length:LB_N},()=>pick(r,mk)(r)),i:0,score:0,lives:LB_LIVES,res:null,done:false,started:false,log:[]};lbDraw()}
 const LB_SECS=20;
 function lbBegin(){LB.started=true;LB.end=Date.now()+LB_SECS*1000;lbDraw();lbStop();lbT=setInterval(()=>{if(!LB||mode!=='lab'||LB.done||LB.res)return;const l=Math.max(0,Math.ceil((LB.end-Date.now())/1000)),e=document.getElementById('lbclock');if(e){e.textContent='⏱ '+l+'s';e.classList.toggle('low',l<=6)}if(l<=0)lbJudge(-1)},250)}
@@ -4192,13 +4280,16 @@ function areaDraw(){const box=document.getElementById('areamenu');if(!box)return
       (on?`<g transform="translate(${pzx},${p[1]+h/2-22})">${pzIcon('wave',44,'#fff').replace('<svg','<svg width="46" height="44"')}</g>`:'')+
       `<text x="${(x0+x1)/2}" y="${p[1]+h/2+5}" text-anchor="middle" style="font-size:${fs}px">${lk?'🔒 ':''}${soEsc(lab)}</text></g>`});
   let h2=`<div class="amAreas">${AREAS.map(a=>`<button class="amA${a===A?' on':''}" data-aa="${a.k}" style="--a:${a.c};--x:${a.x}">${areaIcon(a,a===A)}</button>`).join('')}</div><svg class="amGrid" viewBox="-2 -2 ${W+4} ${H+4}">${g}</svg>`;
+  if(A.k==='play')h2+=dailyCard();
   if(cur==='rx')h2+=`<div class="amSub"><button data-asub="rx" class="${mode==='rx'?'on':''}">💊 Pharmacy Check</button><button data-asub="numbers" class="${mode==='numbers'?'on':''}">🧮 Dose Math</button></div>`;
   box.innerHTML=h2}
 function areaGo(m){const b=document.querySelector(`.tabs [data-m="${m}"]`);if(b)b.click();AREA_LAST[areaOf(m).k]=m;try{localStorage.setItem('cdx-arealast',JSON.stringify(AREA_LAST))}catch(e){}}
-if(typeof document!=='undefined'&&document.addEventListener)document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('#areamenu [data-am],#areamenu [data-aa],#areamenu [data-asub]');if(!t)return;
+if(typeof document!=='undefined'&&document.addEventListener)document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('#areamenu [data-am],#areamenu [data-aa],#areamenu [data-asub],#areamenu [data-daily]');if(!t)return;
+  if(t.dataset.daily)return dailyGo();
   if(t.dataset.am)return areaGo(t.dataset.am);
   if(t.dataset.asub)return areaGo(t.dataset.asub);
   if(t.dataset.aa){const a=AREAS.find(x=>x.k===t.dataset.aa);if(areaOf(mode)===a)return;const last=AREA_LAST[a.k];areaGo(last&&(a.m.includes(PIECE_OF[last]||last))?last:a.m[0])}});
+if(typeof window!=='undefined'&&window.addEventListener){const dh=()=>{if(location.hash==='#daily'){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}setTimeout(()=>{try{dailyGo()}catch(e){}},700)}};window.addEventListener('load',dh);window.addEventListener('hashchange',dh)}
 /* after each screen draws, Pawzzi turns up in one spot, in a pose that fits */
 let pzBusy=false;
 /* each tab gets its own Pawzzi pose and side, so he looks different from screen to screen */
@@ -4248,7 +4339,7 @@ function lvlDraw(p,gain){
 function start(){
   if(typeof tmStop==='function')tmStop();rushStop();rxStop();lbStop();sdStop();paStop();
   if(T)tetStop();
-  $('#code').textContent='Puzzle #'+seed;
+  $('#code').textContent=GDAILY?'Daily puzzle · '+new Date().toLocaleDateString('en-US',{month:'short',day:'numeric'}):'Puzzle #'+seed;
   $('#rule').textContent=mode==='paint'&&typeof paintSub!=='undefined'&&paintSub==='coggins'&&!SMALL()?'Read the Coggins description, then paint the whole horse to match: coat color, mane, tail, legs and every white marking. Tip: fill the whole horse first, then paint the rest.':RULES[mode];
   document.querySelectorAll('.tabs button').forEach(b=>{b.setAttribute('aria-selected',b.dataset.m===mode);if(b.dataset.m===mode){const cs=getComputedStyle(b);document.documentElement.style.setProperty('--acc',cs.getPropertyValue('--tc').trim()||'#00d1c1');document.documentElement.style.setProperty('--acx',cs.getPropertyValue('--tx').trim()||'#000')}});
   const lv=myLevel();roleChip();try{areaDraw()}catch(e){}
@@ -4341,6 +4432,7 @@ function applyClinic(){
   if(MYCLINIC){
     if(MYCLINIC.clinic_type&&MYCLINIC.clinic_type!==CLINIC){CLINIC=MYCLINIC.clinic_type;lsSet('cdx-clinic',CLINIC);if(typeof PA!=='undefined'&&PA)PA.st=paStore()}
     const st=MYCLINIC.settings||{};let ch=false;['software','pharmacy','payplan'].forEach(k=>{if(st[k]&&st[k]!==CFG[k]){CFG[k]=st[k];ch=true}});
+    ['roles','lab','setup_done'].forEach(k=>{if(st[k]!==undefined&&JSON.stringify(st[k])!==JSON.stringify(CFG[k])){CFG[k]=st[k];ch=true}});
     if(MYCLINIC.name&&MYCLINIC.name!==CFG.name){CFG.name=MYCLINIC.name;ch=true}
     if(ch)cfgSave();
     {const pk=st.pack||(/cody vet/i.test(MYCLINIC.name||'')?'cody':'starter');let pin=null;try{pin=localStorage.getItem('cdx-packpin')}catch(_){}if(!pin&&pk!==soPack){soPack=pk;lsSet('cdx-pack',pk)}}
@@ -4356,6 +4448,7 @@ function syncSummary(){
   try{const st=paStore();out.mods={};for(const p of PATHS){if(p.lv>lv)continue;out.mods[p.id]=p.mods.map((m,i)=>[m[0],modSc(st,p,i),PLAY.pass[p.id+'|'+m[0]]||null])}}catch(e){}
   try{const st=paStore(),stuck=[];for(const p of PATHS){if(p.lv>lv)continue;p.mods.forEach((m,i)=>{const sc=modSc(st,p,i);if(sc!=null&&sc<80)stuck.push({t:m[0],best:sc})})}out.stuck=stuck.slice(0,5)}catch(e){}
   try{out.play={};for(const [k,v] of Object.entries(PLAY.t))out.play[k]={r:v.r||0,q:v.q||0,at:v.at};out.tasks={};TASKS.forEach(t=>out.tasks[t.id]=Math.min(taskGoal(t),taskProg(t)))}catch(e){}
+  try{const D=PLAY.daily;if(D)out.daily={day:D.day,solved:D.solved,miss:D.miss,streak:D.streak,best:D.best}}catch(e){}
   try{out.text=progText()}catch(e){}
   return out;
 }
@@ -4413,7 +4506,7 @@ function acctDraw(){
     }else{
       h+=`<label class="cfgf"><span>Clinic name</span><input id="ac-cname" maxlength="120" value="${E(CFG.name||'')}"></label>`;
       h+=`<label class="cfgf"><span>Your name</span><input id="ac-name" maxlength="60" value="${E(x.name||'')}"></label>`;
-      h+=`<div class="cfgf"><span>Clinic type</span><div class="roles">${[['small','🐶🐱 Small animal'],['mixed','🐶🐱🐴🐄 Mixed animal']].map(([k,l])=>`<button data-actype="${k}" class="${(x.ctype||CLINIC)===k?'on':''}">${l}</button>`).join('')}</div></div>`;
+      h+=`<div class="cfgf"><span>Clinic type</span><div class="roles">${[['small','🐶🐱 Small animal'],['mixed','🐶🐱🐴🐄 Mixed animal'],['equine','🐴🐄 Equine & large animal']].map(([k,l])=>`<button data-actype="${k}" class="${(x.ctype||CLINIC)===k?'on':''}">${l}</button>`).join('')}</div></div>`;
       h+=note+`<div class="row"><button class="btn solid" data-ac="create" ${x.busy?'disabled':''}>${x.busy?'Creating…':'Create clinic'}</button><button class="btn" data-ac="tojoin">I have a code</button></div><p class="fine">You’ll be the clinic’s manager and get a code to share with your team.</p>`;
     }
     h+=`<div class="row"><button class="btn" data-ac="signout">Sign out</button></div>`+back+'<p class="fine" style="margin-top:28px;text-align:center"><button class="linkbtn danger" data-ac="delacct">Delete my account</button></p></div>';stage.innerHTML=h;return;
@@ -4421,9 +4514,23 @@ function acctDraw(){
   h+=`<h2>☁️ ${E(ME.display_name)}</h2><p class="fine">${E(SESSION.user.email||'')} · ${E(MYCLINIC?MYCLINIC.name:'')}</p>`;
   h+=`<div class="acrow"><span>Role</span><b>${ME.is_manager?'Manager':E(RLAB[ME.role]||ME.role)}</b></div><div class="acrow"><span>Progress</span><b>${SYNCERR?'⚠️ Not saving':(lsGet('cdx-sync-at')?'Saved '+ago(lsGet('cdx-sync-at'))+' ✓':'Saving…')}</b></div>${SYNCERR?`<p class="acerr">${E(SYNCERR)}</p>`:''}`;
   if(ME.is_manager&&MYCLINIC)h+=`<div class="accode"><small>Clinic code — your team enters this to join</small><b>${E(MYCLINIC.join_code)}</b></div><div class="row"><button class="btn solid" data-ac="dash">📊 Team dashboard</button><button class="btn" data-cfg="1">⚙️ Clinic setup</button><button class="btn" data-ac="demo">👀 Demo clinic</button></div>`;
+  h+=`<div class="acrow"><span>🔔 Phone notifications</span><b>${pushState()==='on'?'On ✓':`<button class="btn" data-ac="pushon">Turn on</button>`}</b></div>${pushState()==='ios'?'<p class="fine">On iPhone: tap Share → “Add to Home Screen”, open VetPawzzle from your home screen, then turn this on.</p>':pushState()==='blocked'?'<p class="fine">Notifications are blocked for this app in your phone’s settings.</p>':''}`;
   h+=note+`<div class="row"><button class="btn" data-ac="signout">Sign out</button></div>`+back+'<p class="fine" style="margin-top:28px;text-align:center"><button class="linkbtn danger" data-ac="delacct">Delete my account</button></p></div>';
   stage.innerHTML=h;
 }
+/* ---------- PUSH NOTIFICATIONS (new tasks, daily puzzle) ---------- */
+function pushState(){try{const ios=/iphone|ipad|ipod/i.test(navigator.userAgent),standalone=window.matchMedia&&matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+  if(!('serviceWorker' in navigator)||!('PushManager' in window)||!('Notification' in window))return ios&&!standalone?'ios':'none';
+  if(Notification.permission==='denied')return 'blocked';return lsGet('cdx-push')==='on'&&Notification.permission==='granted'?'on':'off'}catch(e){return 'none'}}
+function b64u(s){const p='='.repeat((4-s.length%4)%4),b=atob((s+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(b,c=>c.charCodeAt(0))}
+async function pushOn(){const st=pushState();if(st==='ios'){say('On iPhone, add VetPawzzle to your Home Screen first',1);return acctDraw()}if(st==='none'){say('This browser can’t do notifications',1);return}
+  if(!SB||!ME){say('Sign in first',1);return}
+  try{const perm=await Notification.requestPermission();if(perm!=='granted'){say('Notifications not allowed',1);return acctDraw()}
+    const r=await fetch(SB_URL+'/functions/v1/push',{headers:{apikey:SB_KEY}});const {key}=await r.json();if(!key)throw new Error('no key');
+    const reg=await navigator.serviceWorker.ready;let sub=await reg.pushManager.getSubscription();if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(key)});
+    const j=sub.toJSON();const {error}=await SB.from('push_subs').upsert({endpoint:j.endpoint,user_id:ME.id,p256dh:j.keys.p256dh,auth:j.keys.auth});if(error)throw error;
+    lsSet('cdx-push','on');say('🔔 Notifications on — you’ll hear about new tasks and the daily puzzle',1)}catch(e){say('Couldn’t turn on notifications — try again later',1)}
+  acctDraw()}
 let dashIv=null;
 async function dashLoad(quiet){
   if(quiet&&DASH&&DASH.demo)return;
@@ -4494,10 +4601,16 @@ function recShow(id){const r=DASH&&DASH.rows.find(x=>x.p.id===id);if(!r)return;c
   let ov=document.getElementById('printrec');if(!ov){ov=document.createElement('div');ov.id='printrec';document.body.appendChild(ov);
     ov.addEventListener('click',e=>{const b=e.target.closest('[data-rec]');if(!b)return;if(b.dataset.rec==='print')window.print();else{ov.remove();document.body.classList.remove('recopen')}})}
   ov.innerHTML=h;document.body.classList.add('recopen');ov.scrollTop=0}
+function dashDaily(){const today=dayStr();let rows;
+  if(DASH.demo)rows=[{name:'Kayla R.',solved:true,miss:0,streak:6},{name:'Priya S.',solved:true,miss:2,streak:13},{name:'Marco D.',solved:false,miss:4,streak:0}];
+  else{rows=DAILY_WHO.day===today?DAILY_WHO.rows:null;if(!rows||Date.now()-DAILY_WHO.at>60000)dailyWho().then(r=>{if(r&&document.querySelector('.dash'))dashDraw()});
+    if(!rows)rows=DASH.rows.map(({p,g})=>{const d=g&&g.summary&&g.summary.daily;return d&&d.day===today?{name:p.display_name,solved:d.solved,miss:d.miss,streak:d.streak}:null}).filter(Boolean)}
+  return `<div class="ddaily"><b>🐾 Today’s Paw Links</b>${rows.length?`<ul>${rows.map(r=>`<li><span>${soEsc(r.name||'?')}</span><small>${r.solved?`✅ ${r.miss?r.miss+' mistake'+(r.miss>1?'s':''):'no mistakes ⭐'}`:'❌ didn’t get it'}${r.streak?` · 🔥 ${r.streak}`:''}</small></li>`).join('')}</ul>`:'<p class="fine">Nobody has played today’s puzzle yet.</p>'}</div>`}
 function dashDraw(){
   acctOpen=true;const E=soEsc,C=DASH.demo?{name:'Willow Creek Animal Hospital',join_code:'DEMO42'}:MYCLINIC;let h=`<div class="cfgbox acct dash"><h2>📊 Team dashboard${DASH.demo?' <small class="demotag">DEMO</small>':''}</h2>${DASH.demo?'<p class="acmsg">👀 Sample clinic with made-up staff, so you can see what a manager sees. Nothing here is real.</p>':''}<p class="fine">${E(C?C.name:'')} · clinic code <b>${E(C?C.join_code:'')}</b>${DASH.demo?'':' · <button class="linkbtn" data-ac="dash">↻ Refresh</button>'}</p>${DASH.demo?'':'<p class="fine" style="margin-top:-6px">Updates every 20 seconds while this screen is open.</p>'}`;
   if(DASH.busy)h+='<p class="fine">Loading your team…</p>';
   if(DASH.err)h+=`<p class="acerr">${E(DASH.err)}</p>`;
+  h+=dashDaily();
   if(DASH.act&&DASH.act.length)h+=`<div class="dact"><b>Recent activity</b><ul>${DASH.act.map(a=>`<li><span>${a.kind==='path'?'🎓':a.kind==='flag'?'🚩':a.kind==='task'?'📋':'✅'}</span><div>${E(a.text)}<small>${ago(a.created_at)}</small></div></li>`).join('')}</ul></div>`;
   if(!DASH.busy&&DASH.rows.length<2)h+='<p class="fine">No team members yet. Share your clinic code — each person signs in, taps “Join my clinic” and enters it.</p>';
   DASH.rows.forEach(({p,g})=>{const s=g&&g.summary||{},me=!!(ME&&p.id===ME.id);
@@ -4562,7 +4675,7 @@ async function acctAct(e){
       AC.busy=true;acctDraw();const {error}=await SB.rpc('create_clinic',{p_clinic_name:cn,p_my_name:nm,p_type:ty});AC.busy=false;
       if(error){AC.err=sbErr(error);acctDraw();return true}
       await sbLoadMe();if(MYCLINIC)await SB.from('clinics').update({settings:{pack:isCVH()?'cody':'starter',software:CFG.software,pharmacy:CFG.pharmacy,payplan:CFG.payplan,sops:CSOPS,hidden_sops:HSOPS,hidden_q:[...HQ],alerts:(MYCLINIC&&MYCLINIC.settings&&MYCLINIC.settings.alerts)||'on'}}).eq('id',MYCLINIC.id);
-      say('Clinic created!',1);acctDraw();return true}
+      say('Clinic created! Let’s set it up.',1);wizOpen();return true}
     case 'delacct':{
       if(!window.confirm('Delete your VetPawzzle account?\n\nThis permanently erases your name, email, training progress and kibbles from our servers and from this phone. It can’t be undone.'))return true;
       if(((window.prompt('Type DELETE to confirm')||'').trim().toUpperCase())!=='DELETE'){AC.msg='Not deleted.';acctDraw();return true}
@@ -4574,6 +4687,7 @@ async function acctAct(e){
     case 'demo':demoDash();return true;
     case 'dash':dashLoad();return true;
     case 'dashrefresh':dashLoad();return true;
+    case 'pushon':pushOn();return true;
     case 'dashcsv':dashCSV();return true;
   }
   return false;
@@ -4581,8 +4695,8 @@ async function acctAct(e){
 /* Managers' clinic setup is shared with the whole clinic */
 async function sbSaveClinic(){
   if(!SB||!ME||!ME.is_manager||!MYCLINIC)return false;
-  const {error}=await SB.from('clinics').update({name:CFG.name||MYCLINIC.name,clinic_type:CLINIC,settings:{pack:isCVH()?'cody':'starter',software:CFG.software,pharmacy:CFG.pharmacy,payplan:CFG.payplan,sops:CSOPS,hidden_sops:HSOPS,hidden_q:[...HQ],alerts:(MYCLINIC&&MYCLINIC.settings&&MYCLINIC.settings.alerts)||'on'}}).eq('id',MYCLINIC.id);
-  if(error)return false;MYCLINIC.settings=Object.assign({},MYCLINIC.settings,{software:CFG.software,pharmacy:CFG.pharmacy,payplan:CFG.payplan,sops:CSOPS,hidden_sops:HSOPS,hidden_q:[...HQ]});MYCLINIC.name=CFG.name||MYCLINIC.name;MYCLINIC.clinic_type=CLINIC;return true
+  const {error}=await SB.from('clinics').update({name:CFG.name||MYCLINIC.name,clinic_type:CLINIC,settings:{pack:isCVH()?'cody':'starter',software:CFG.software,pharmacy:CFG.pharmacy,payplan:CFG.payplan,roles:CFG.roles||null,lab:CFG.lab||null,setup_done:!!CFG.setup_done,sops:CSOPS,hidden_sops:HSOPS,hidden_q:[...HQ],alerts:(MYCLINIC&&MYCLINIC.settings&&MYCLINIC.settings.alerts)||'on'}}).eq('id',MYCLINIC.id);
+  if(error)return false;MYCLINIC.settings=Object.assign({},MYCLINIC.settings,{software:CFG.software,pharmacy:CFG.pharmacy,payplan:CFG.payplan,roles:CFG.roles||null,lab:CFG.lab||null,setup_done:!!CFG.setup_done,sops:CSOPS,hidden_sops:HSOPS,hidden_q:[...HQ]});MYCLINIC.name=CFG.name||MYCLINIC.name;MYCLINIC.clinic_type=CLINIC;return true
 }
 
 // flags made before signing in wait on the phone, then send once you've joined your clinic
@@ -4622,7 +4736,7 @@ stage.addEventListener('click',e=>{
   const cf=e.target.closest('[data-cfg]');if(cf&&isMgr()){CFGMSG='';return cfgDraw()}
   if(e.target.closest('[data-a="cfgsave"]')&&isMgr()){const v=id=>(document.getElementById(id)||{}).value;const pin=(v('cfg-pin')||'').trim();
     if(!/^\d{4,8}$/.test(pin)){CFGMSG='⚠️ The manager PIN must be 4–8 numbers.';cfgDraw();try{window.scrollTo(0,0)}catch(_){}return}
-    CFG={name:(v('cfg-name')||'').trim(),software:(v('cfg-sw')||'').trim(),pharmacy:(v('cfg-ph')||'').trim(),payplan:(v('cfg-pp')||'').trim(),pin};
+    CFG=Object.assign({},CFG,{name:(v('cfg-name')||'').trim(),software:(v('cfg-sw')||'').trim(),pharmacy:(v('cfg-ph')||'').trim(),payplan:(v('cfg-pp')||'').trim(),pin});
     cfgSave();CFGMSG='✅ Saved on this phone.';cfgDraw();try{window.scrollTo(0,0)}catch(_){}
     if(typeof ME!=='undefined'&&ME&&ME.is_manager&&MYCLINIC){sbSaveClinic().then(ok=>{CFGMSG=ok?'✅ Saved — every team member’s phone in your clinic will get these settings.':'⚠️ Saved on this phone, but not shared to the clinic. Check your internet and tap Save again.';if(document.querySelector('.cfgbox'))cfgDraw()})}
     return}
@@ -4658,7 +4772,7 @@ stage.addEventListener('click',e=>{
   if(e.target.closest('.cfgbox')&&e.target.closest('[data-sp]')&&isMgr()){soPack=e.target.closest('[data-sp]').dataset.sp;try{localStorage.setItem('cdx-pack',soPack);soPack==='cody'?localStorage.removeItem('cdx-packpin'):localStorage.setItem('cdx-packpin','1')}catch(_){}for(const k in SEEN)delete SEEN[k];return cfgDraw()}
   const mg=e.target.closest('[data-mgr]');if(mg){if(isMgr()){try{localStorage.removeItem('cdx-mgr')}catch(_){}say('Manager mode off')}else{const pin=(window.prompt('Manager PIN')||'').trim();if(pin!==mgrPin()){say(pin?'That PIN didn’t match':'');return}try{localStorage.setItem('cdx-mgr','1')}catch(_){}say('Manager mode on — everything unlocked',1)}
     document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('locked',(TAB_LV[b.dataset.m]||0)>myLevel()));roleChip();if(typeof PA!=='undefined'&&PA)PA.view='list';return roleDraw()}
-  const cl=e.target.closest('[data-clinic]');if(cl&&isMgr()){CLINIC=cl.dataset.clinic;try{localStorage.setItem('cdx-clinic',CLINIC)}catch(_){}if(typeof PA!=='undefined'&&PA)PA.st=paStore();for(const k in SEEN)delete SEEN[k];roleChip();say(SMALL()?'Small animal clinic — horse & cattle content hidden':'Mixed animal clinic — horses & cattle included');if(e.target.closest('.cfgbox'))sbSaveClinic();return e.target.closest('.cfgbox')?cfgDraw():roleDraw()}
+  const cl=e.target.closest('[data-clinic]');if(cl&&isMgr()){CLINIC=cl.dataset.clinic;try{localStorage.setItem('cdx-clinic',CLINIC)}catch(_){}if(typeof PA!=='undefined'&&PA)PA.st=paStore();for(const k in SEEN)delete SEEN[k];roleChip();say(EQUINE()?'Equine & large animal clinic — dog & cat content hidden':SMALL()?'Small animal clinic — horse & cattle content hidden':'Mixed animal clinic — horses & cattle included');if(e.target.closest('.cfgbox'))sbSaveClinic();return e.target.closest('.cfgbox')?cfgDraw():roleDraw()}
   const rb=e.target.closest('[data-role]');if(rb&&typeof ME!=='undefined'&&ME&&ME.clinic_id&&!ME.is_manager&&rb.dataset.role!==ME.role){say('Your manager sets your role in the team dashboard');return}
   if(rb){try{localStorage.setItem('cdx-role',rb.dataset.role)}catch(_){}rolePick=false;const lv=myLevel();say('You’re on '+TRACK[lv]+'!');if(!rb.dataset.stay){mode='path'}if(!avLoad())avEdit=true;start();return}
   if(e.target.closest('[data-a=golearn]')){mode='path';fresh();return}
