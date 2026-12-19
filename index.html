@@ -410,7 +410,7 @@ main{max-width:560px;margin:0 auto;padding:18px 16px 40px}
 .dailyc{background:#7fe3d6;color:#101820}.ddaily{border-color:#00CDB5;background:#e6fbf8}
 .cecard{border-color:#55CE91;background:rgba(85,206,145,.12)}.cecard b{color:#55CE91}
 .taskbar{background:#fff6c9;border-color:#FFD15A;color:#1a1a1a}
-.cesoon{cursor:default;border-style:dashed;opacity:.9;display:flex;flex-wrap:wrap;align-items:center;gap:0 12px}.cesoon .cesoonic{flex:0 0 auto}.cesoon b{flex:1 1 60%;margin:0}.cesoon small{flex-basis:100%;margin-top:4px}.cegrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.cegrid .cecourse{margin:0;padding:12px;display:flex;flex-direction:column}.cegrid .cecourse b{font-size:15px}.cegrid .cecicons span{width:22px;height:22px;font-size:13px}.cegrid .cesoon{flex-wrap:nowrap;align-items:flex-start}.cegrid .cesoon b{flex:0 0 auto;margin:6px 0 2px}.cegrid .cesoon small{flex-basis:auto}</style>
+.cesoon{cursor:default;border-style:dashed;opacity:.9;display:flex;flex-wrap:wrap;align-items:center;gap:0 12px}.cesoon .cesoonic{flex:0 0 auto}.cesoon b{flex:1 1 60%;margin:0}.cesoon small{flex-basis:100%;margin-top:4px}.cegrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.cegrid .cecourse{margin:0;padding:12px;display:flex;flex-direction:column}.cegrid .cecourse b{font-size:15px}.cegrid .cecicons span{width:22px;height:22px;font-size:13px}.cegrid .cesoon{flex-wrap:nowrap;align-items:flex-start}.cegrid .cesoon b{flex:0 0 auto;margin:6px 0 2px}.cegrid .cesoon small{flex-basis:auto}.amA{justify-content:center;min-height:46px;background:color-mix(in srgb,var(--a) 18%,#111);color:#fff;box-shadow:inset 0 0 0 2px var(--a)}.amA.on{background:var(--a);color:var(--x);box-shadow:none}.amA .amWord{font-size:18px}.cecard{border-color:#FFD15A;background:rgba(255,209,90,.12)}.cecard b{color:#FFD15A}</style>
 </head>
 <body>
 <header class="lid">
@@ -4532,18 +4532,15 @@ function jigEdge(x0,y0,x1,y1,t){if(!t)return `L${x1},${y1}`;const dx=x1-x0,dy=y1
 function jigPiece(x,y,w,h,e,r=12){return `M${x+r},${y} `+jigEdge(x+r,y,x+w-r,y,e[0])+` Q${x+w},${y} ${x+w},${y+r} `+jigEdge(x+w,y+r,x+w,y+h-r,e[1])+` Q${x+w},${y+h} ${x+w-r},${y+h} `+jigEdge(x+w-r,y+h,x+r,y+h,e[2])+` Q${x},${y+h} ${x},${y+h-r} `+jigEdge(x,y+h-r,x,y+r,e[3])+` Q${x},${y} ${x+r},${y}Z`}
 const PZ_SCOPE='#55CE91';   // Pawzzi's stethoscope color on menu buttons
 function pzIcon(pose,h,c,sc){return pawzziPose(pose,h,c).replace(/stroke="#00b3a6"/g,`stroke="${sc||c}"`)}
-function areaIcon(a,on){const c=on?a.x:'#9a9aa5';
-  if(a.k==='play'){const halo=on?a.c:'#1d1d1d',sh=[...Array(12)].map((_,i)=>{const t=i/12*6.283;return `${(Math.cos(t)*2.4).toFixed(1)}px ${(Math.sin(t)*2.4).toFixed(1)}px 0 ${halo}`}).join(',');
-    return `<span class="amPeek"><span class="amPz">${pzIcon('peek',26,c,PZ_SCOPE)}</span><svg class="amLines" width="12" height="16" viewBox="0 0 14 18"><g stroke="${c}" stroke-width="2.4" stroke-linecap="round"><path d="M3 3h9M1 9h9M3 15h9"/></g></svg><span class="amWord" style="text-shadow:${sh}">Play</span></span>`}
-  return `<span class="amIc">${pzIcon(a.k==='train'?'sit':'stand',30,c,PZ_SCOPE)}</span><span class="amWord">${a.n}</span>`}
+function areaIcon(a,on){return `<span class="amWord">${a.n}</span>`}
 function areaDraw(){const box=document.getElementById('areamenu');if(!box)return;const cur=PIECE_OF[mode]||mode,A=areaOf(mode),lv=myLevel();
   const W=344,H=164,w=W/2,h=H/2,E=[[0,1,-1,0],[0,0,1,-1],[1,-1,0,0],[-1,0,0,1]],pos=[[0,0],[w,0],[0,h],[w,h]];
   let g='<defs>'+pos.map((p,i)=>`<clipPath id="amc${i}"><path d="${jigPiece(p[0],p[1],w,h,E[i])}"/></clipPath>`).join('')+'</defs>';
-  A.m.forEach((m,i)=>{const p=pos[i],d=jigPiece(p[0],p[1],w,h,E[i]),on=m===cur,lk=(TAB_LV[m]||0)>lv,tb=document.querySelector(`.tabs [data-m="${m}"]`),c=(tb&&getComputedStyle(tb).getPropertyValue('--tc').trim())||'#00d1c1';let lab=PIECE_N[m];
+  A.m.forEach((m,i)=>{const p=pos[i],d=jigPiece(p[0],p[1],w,h,E[i]),on=m===cur,lk=(TAB_LV[m]||0)>lv,tb=document.querySelector(`.tabs [data-m="${m}"]`),c=(tb&&getComputedStyle(tb).getPropertyValue('--tc').trim())||'#00d1c1';let lab=PIECE_N[m];const ink=(n=>((n>>16)*299+((n>>8)&255)*587+(n&255)*114)/1000>150)(parseInt(c.replace('#','').slice(0,6),16))?'#101820':'#fff';
     if(on&&m==='escape')lab='Escape';const inL=E[i][3]===-1?22:0,inR=E[i][1]===-1?22:0,pzx=p[0]+10+inL,x0=on?pzx+48:p[0]+8+inL,x1=p[0]+w-8-inR,fs=Math.min(15,Math.floor((x1-x0)/((lab.length+(lk?2:0))*.6)));
-    g+=`<g class="amP${on?' on':''}${lk?' lk':''}" data-am="${m}" role="button" tabindex="0" aria-label="${lab}${lk?' (locked)':''}"><path d="${d}" fill="${c}" fill-opacity="${on?.55:.2}"/><path d="${d}" fill="none" stroke="${c}" stroke-width="${on?14:10}" clip-path="url(#amc${i})"/>`+
-      (on?`<g transform="translate(${pzx},${p[1]+h/2-22})">${pzIcon('wave',44,'#fff',PZ_SCOPE).replace('<svg','<svg width="46" height="44"')}</g>`:'')+
-      `<text x="${(x0+x1)/2}" y="${p[1]+h/2+5}" text-anchor="middle" style="font-size:${fs}px">${lk?'🔒 ':''}${soEsc(lab)}</text></g>`});
+    g+=`<g class="amP${on?' on':''}${lk?' lk':''}" data-am="${m}" role="button" tabindex="0" aria-label="${lab}${lk?' (locked)':''}"><path d="${d}" fill="${c}" fill-opacity="${on?1:.2}"/><path d="${d}" fill="none" stroke="${c}" stroke-width="${on?14:10}" clip-path="url(#amc${i})"/>`+
+      (on?`<g transform="translate(${pzx+(i===3?6:0)},${p[1]+h/2-(i===3?16:22)})">${pzIcon(['wave','sit','stand','peek'][i],44,ink,ink==='#fff'?PZ_SCOPE:ink).replace('<svg',i===3?'<svg width="34" height="32"':'<svg width="46" height="44"')}</g>`:'')+
+      `<text x="${(x0+x1)/2}" y="${p[1]+h/2+5}" text-anchor="middle" style="font-size:${fs}px${on?';fill:'+ink:''}">${lk?'🔒 ':''}${soEsc(lab)}</text></g>`});
   let h2=`<div class="amAreas">${AREAS.map(a=>`<button class="amA${a===A?' on':''}" data-aa="${a.k}" style="--a:${a.c};--x:${a.x}">${areaIcon(a,a===A)}</button>`).join('')}</div><svg class="amGrid" viewBox="-2 -2 ${W+4} ${H+4}">${g}</svg>`;
   if(A.k==='play')h2+=dailyCard();
   if(A.k==='train')h2+=ceCard();
