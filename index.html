@@ -4571,7 +4571,7 @@ try{const pzOnly=m=>[...m.addedNodes,...m.removedNodes].every(x=>x.nodeType!==1|
  new MutationObserver(ms=>{if(!pzBusy&&!ms.every(pzOnly))requestAnimationFrame(pzPlace)}).observe(document.getElementById('stage'),{childList:true});
  let pzRz=0;addEventListener('resize',()=>{clearTimeout(pzRz);pzRz=setTimeout(pzPlace,120)});if(document.fonts)document.fonts.ready.then(()=>pzPlace())}catch(e){}
 const START={groups:groupsStart,path:pathsStart,triage:triageStart,sop:sopStart,terms:termsStart,team:teamStart,words:wordsStart,paint:paintEntry,numbers:numbersStart,dx:dxStart,cross:crossStart,tet:tetStart,hunt:huntStart,escape:escStart,rush:rushStart,case:caseStart,rx:rxStart,lab:lbStart,sd:sdStart};
-const SALT={path:131,triage:137,sop:101,terms:113,team:127,words:11,paint:23,numbers:37,dx:53,cross:71,tet:89,hunt:97,escape:103,rush:107,case:109,rx:113,lab:127,sd:131};
+const SALT={groups:11,path:131,triage:137,sop:101,terms:113,team:127,words:11,paint:23,numbers:37,dx:53,cross:71,tet:89,hunt:97,escape:103,rush:107,case:109,rx:113,lab:127,sd:131};
 let mode='path',seed=0;
 /* ---------- KIBBLES (VetPawzzle rewards) ---------- */
 const GBONE='<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="#ffd23f" stroke="#b8860b" stroke-width="1"><circle cx="5.5" cy="8.5" r="3.3"/><circle cx="5.5" cy="15.5" r="3.3"/><circle cx="18.5" cy="8.5" r="3.3"/><circle cx="18.5" cy="15.5" r="3.3"/></g><rect x="5" y="8.6" width="14" height="6.8" rx="2" fill="#ffd23f"/><path d="M20 2 l.8 1.9 1.9 .8 -1.9 .8 -.8 1.9 -.8 -1.9 -1.9 -.8 1.9 -.8 Z" fill="#fff"/></svg>';
