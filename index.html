@@ -2751,11 +2751,11 @@ const STARTER_TRACK={
  ['tech','Coggins & health certificates',[['Coggins & health certificate paperwork',gBank('Health certificates',HC_CHECK),6],['Coggins paint test',gBank('Health certificates',HC_CHECK),3,'cg']]]
 ].forEach(([id,wk,ms])=>{const T=CODY_TRACK[id];T.wks.push([T.mods.length,wk]);T.mods.push(...ms)});
 /* Lab Bench as required tech training (Dec 2026): the same specimens as the Lab Bench tab */
-function gLab(names){return r=>{const fns={embryo:lbEmbryo,fecal:lbFecal,smear:lbSmear,urine:lbUrine,ear:lbEar,refract:lbRefract,pcv:lbPCV,chem:lbChem,which:lbWhich,tube:lbTubeQ,blue:lbBlue,igg:lbIgG};
-  const mk=names.filter(n=>(n!=='igg'&&n!=='embryo')||!SMALL()).map(n=>fns[n]);const q=pick(r,mk)(r);return {...q,cat:'Lab — '+(q.cat||'reading')}}}
+function gLab(names){return r=>{const fns={embryo:lbEmbryo,fecal:lbFecal,smear:lbSmear,urine:lbUrine,ear:lbEar,refract:lbRefract,pcv:lbPCV,chem:lbChem,pattern:lbPattern,bleed:lbBleed,case:lbCase,which:lbWhich,tube:lbTubeQ,blue:lbBlue,igg:lbIgG};
+  const mk=names.filter(n=>((n!=='igg'&&n!=='embryo')||!SMALL())&&(n!=='bleed'||!EQUINE())).map(n=>fns[n]);const q=pick(r,mk)(r);return {...q,cat:'Lab — '+(q.cat||'reading')}}}
 [[CODY_TRACK,'Lab bench'],[STARTER_TRACK,'Lab bench']].forEach(([TT,wk])=>{const T=TT.tech;if(!T)return;T.wks.push([T.mods.length,wk]);
   T.mods.push(['Lab bench: fecals, ear cytology, smears & urine',gLab(['fecal','fecal','ear','smear','smear','urine','embryo']),10],
-    ['Lab bench: PCV, refractometer & chem panels',gLab(['pcv','pcv','refract','chem','chem','blue']),10],
+    ['Lab bench: PCV, refractometer & chem panels',gLab(['pcv','pcv','bleed','refract','chem','chem','pattern','pattern','case','case','case','blue']),10],
     ['Lab bench: tubes & which test to run',gLab(['tube','which','which','igg']),8])});
 /* Tech checklist modules (Cody only) */
 {const T=CODY_TRACK.tech;T.wks.push([T.mods.length,'Anesthesia, drugs & the machine']);
@@ -4057,6 +4057,106 @@ function lbPCV(r){const mode=pick(r,['pcv','pcv','plasma']);const pcv=pick(r,[12
     return{cat:'PCV · spun hematocrit',svg,q:'What’s the PCV?',a:pcv+'%',ch,why:`The red cell column ends at ${pcv}% on the reader.${pcv<25?' That’s low (anemic) for a dog or cat — tell the doctor.':''}`}}
   const N={normal:'Normal (clear, straw-colored)',icteric:'Icteric (yellow)',lipemic:'Lipemic (milky)',hemolyzed:'Hemolyzed (red)'};
   return{cat:'PCV · plasma color',svg,q:'Look at the plasma above the buffy coat. What is it?',a:N[pl],ch:shuffle(r,Object.values(N)),why:{normal:'Clear and pale straw-colored.',icteric:'Bright yellow plasma — bilirubin. Tell the doctor.',lipemic:'Milky white — fat. Ask if the pet ate before the draw.',hemolyzed:'Red-tinged — red cells broke open. Could be a rough draw or disease.'}[pl]}}
+/* Lab Bench: dog with internal bleeding — very low PCV, watery blood */
+function lbBleed(r){const pcv=pick(r,[8,10,12,14,15]),age=pick(r,[3,5,9,10,11,12]),rat=age<7?r()<.8:r()<.25;
+  const hx=rat?pick(r,['Weak and wobbly; owner found chewed rat bait in the garage','Bruises on the belly, nosebleed, and now weak — may have gotten into mouse poison']):pick(r,['Collapsed at home, gums are white, belly looks bigger','Suddenly weak and pale, belly is swollen']);
+  const x0=40,x1=262,clay=22,L=x1-(x0+clay),rb=L*pcv/100;let ticks='';
+  for(let i=0;i<=100;i+=10){const x=x0+clay+L*i/100;ticks+=`<path d="M${x} 150 L${x} ${i%50?160:166}" stroke="#555" stroke-width="1.3"/>`;if(i%20===0)ticks+=`<text x="${x}" y="180" text-anchor="middle" font-size="11" font-family="sans-serif" fill="#333" font-weight="700">${i}%</text>`}
+  const svg=`<div class="chemprint" style="margin:0 0 8px"><div class="chh"><b>Dog · ${age} y</b><span>STAT</span></div><div style="font:700 13px Nunito,sans-serif;color:#444">${hx}. The blood looked thin and watery in the syringe.</div></div><svg viewBox="0 0 300 200" class="lbsvg wide"><rect width="300" height="200" rx="18" fill="#eef1f4"/><text x="150" y="40" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#555" font-weight="800">Spun hematocrit tube</text>
+   <clipPath id="lbtubeb"><rect x="${x0}" y="112" width="${x1-x0}" height="22" rx="11"/></clipPath><rect x="${x0}" y="112" width="${x1-x0}" height="22" rx="11" fill="#fff"/><g clip-path="url(#lbtubeb)">
+   <rect x="${x0}" y="113" width="${clay}" height="20" fill="#8a8f96"/><rect x="${x0+clay}" y="113" width="${rb}" height="20" fill="#9c1027"/><rect x="${x0+clay+rb}" y="113" width="3" height="20" fill="#fff"/>
+   <rect x="${x0+clay+rb+3}" y="113" width="${L-rb-3}" height="20" fill="#f8f1d6" fill-opacity=".9"/></g><rect x="${x0}" y="112" width="${x1-x0}" height="22" rx="11" fill="none" stroke="#9aa" stroke-width="1.5"/>
+   ${ticks}<text x="${x0+4}" y="104" font-size="10" font-family="sans-serif" fill="#555">clay</text></svg>`;
+  const A='Possible internal bleeding — tell the doctor now and make a blood smear';
+  const ch=shuffle(r,[A,'Dehydration — offer water and recheck later','Normal for this dog — no action needed','Bad sample — redraw tomorrow']);
+  return{cat:'PCV · emergency',svg,q:`The PCV is ${pcv}%. What could this point to, and what do you do?`,a:A,ch,
+    why:`A PCV of ${pcv}% is severe anemia (a dog is normally about 37–55%) — that’s why the blood looks like water. With ${rat?'possible rat bait':'white gums and a swollen belly'}, this can be internal bleeding: ${rat?'many rat and mouse poisons stop the blood from clotting':'often a bleeding tumor, commonly on the spleen'}${rat?', though a bleeding tumor is also possible':', though rat poison is also possible'}. Tell the doctor right away. Make a blood smear — it shows the platelets and whether the body is making new red cells. The doctor may also want clotting times and an ultrasound of the belly.`}}
+/* Lab Bench: "what do these results mean?" cases — emergencies, disease patterns and bad samples */
+const LBC_RNG=(a,b,d)=>r=>{const v=a+(b-a)*r();return d?+v.toFixed(d):Math.round(v)};
+const LB_CASES=[
+ {sp:'cat',k:'blocked',ages:[2,3,4,5,6,8],hx:['Male cat in and out of the litter box, crying, nothing coming out','Male cat straining in the box all day, now hiding and vomiting'],title:'STAT',
+  rows:[['K','mmol/L',3.5,5.8,LBC_RNG(7.4,9.6,1)],['BUN','mg/dL',16,36,LBC_RNG(90,180)],['CREA','mg/dL',0.8,2.4,LBC_RNG(5,12,1)],['PHOS','mg/dL',3.1,7.5,LBC_RNG(10,16,1)],['GLU','mg/dL',71,159],['Na','mmol/L',147,162]],
+  a:'Urinary blockage — tell the doctor now',w:['Constipation — give a laxative','Kidney disease — recheck next week','Normal stress values'],
+  why:V=>`A male cat who can’t pee, with potassium at ${V.K} (normal 3.5–5.8) and sky-high kidney values, is blocked. High potassium can slow or stop the heart — this is an emergency. Tell the doctor right away; they’ll stabilize the heart and unblock him.`},
+ {sp:'dog',k:'hypogly',ages:['10 wk','12 wk',4,9],hx:A=>typeof A==='string'?['Tiny toy-breed puppy, wobbly and twitching, hasn’t eaten today']:['Diabetic dog got a double dose of insulin — now trembling and wobbly'],title:'STAT',
+  rows:[['GLU','mg/dL',74,143,LBC_RNG(24,45)],['BUN','mg/dL',7,27],['CREA','mg/dL',0.5,1.8,null,1],['K','mmol/L',3.5,5.8,null,1],['TP','g/dL',5.2,8.2,null,1]],
+  a:'Low blood sugar — tell the doctor now',w:['Diabetes — needs insulin','Normal for this patient','Dehydration — offer water'],
+  why:V=>`Glucose is ${V.GLU} mg/dL (normal 74–143) — dangerously low. Low sugar causes wobbling, twitching, seizures and collapse. Tell the doctor right away; they may have you put syrup on the gums or give IV dextrose. Never give insulin to a pet with low sugar, and keep fingers out of a seizing pet’s mouth.`},
+ {sp:'dog',k:'antifreeze',ages:[2,4,6,8],hx:['Got into the garage yesterday, acted drunk and wobbly, now vomiting','Found licking a puddle under the truck; now wobbly'],title:'Chem + urinalysis',
+  rows:[['BUN','mg/dL',7,27,LBC_RNG(45,90)],['CREA','mg/dL',0.5,1.8,LBC_RNG(2.6,5,1)],['Ca','mg/dL',7.9,12,LBC_RNG(6,7.4,1)],['GLU','mg/dL',74,143],['Urine crystals','','','','Calcium oxalate monohydrate — many']],
+  a:'Possible antifreeze poisoning — tell the doctor now',w:['Normal bladder crystals — diet change','Diabetes','Bad sample — redraw'],
+  why:V=>`Calcium oxalate monohydrate crystals plus rising kidney values (BUN ${V.BUN}, CREA ${V.CREA}) are a classic sign of antifreeze (ethylene glycol). It destroys the kidneys, and treatment works best in the first hours — tell the doctor now and ask the owner exactly when the pet could have gotten into it.`},
+ {sp:'dog',k:'addisons',ages:[2,3,4,5,6],hx:['Young dog with on-and-off vomiting and weakness for weeks — worse after boarding','Comes and goes sick; today weak, shaky and slow heart rate'],title:'Chem + electrolytes',
+  rows:[['Na','mmol/L',144,160,LBC_RNG(122,132)],['K','mmol/L',3.5,5.8,LBC_RNG(6.6,8.2,1)],['BUN','mg/dL',7,27,LBC_RNG(35,60)],['CREA','mg/dL',0.5,1.8,null,1],['GLU','mg/dL',74,143,LBC_RNG(55,72)],['Cl','mmol/L',109,122,LBC_RNG(96,106)]],
+  a:'Possible Addison’s disease',w:['Kidney disease','Food allergy','Everything is normal'],
+  why:V=>`Low sodium (${V.Na}) with high potassium (${V.K}) — a sodium:potassium ratio of ${Math.round(V.Na/V.K)} (normally above 27). That’s the classic Addison’s pattern: the adrenal glands aren’t making enough hormones. It can turn into a crisis, so flag it; the doctor will likely run an ACTH stimulation test.`},
+ {sp:'dog',k:'pyo',ages:[6,7,8,9,10,11],hx:['Unspayed female, drinking a lot, smelly discharge — came out of heat a month ago','Unspayed female, lethargic, drinking a lot, belly sore — finished her heat 5 weeks ago'],title:'CBC',
+  rows:[['WBC','K/µL',6,17,LBC_RNG(36,60)],['Neutrophils','K/µL',3,11.5,LBC_RNG(28,33)],['PCV','%',37,55,LBC_RNG(30,36)],['Platelets','K/µL',175,500]],
+  a:'Possible pyometra — emergency',w:['Bladder infection — schedule a urine culture','Normal after a heat cycle','Diabetes'],
+  why:V=>`A white count of ${V.WBC}K (normal 6–17K) in an unspayed female a month or two after heat, drinking a lot, points to pyometra — an infected, pus-filled uterus. It can rupture, so tell the doctor; it’s usually an emergency spay. No discharge doesn’t rule it out (a closed pyo is even more dangerous).`},
+ {sp:'dog',k:'imha',ages:[3,4,5,6,7,8],hx:['Pale gums, weak, urine looks dark orange','Suddenly tired, pale, yellow tinge to the ears'],title:'CBC + slide',
+  rows:[['PCV','%',37,55,LBC_RNG(11,19)],['Plasma color','','','','Yellow (icteric)'],['TBIL','mg/dL',0,0.9,LBC_RNG(2.5,6,1)],['Saline slide test','','','','Clumps stay — agglutination']],
+  a:'Possible IMHA — the immune system is destroying red cells',w:['Internal bleeding','Liver failure','Lab error — redraw'],
+  why:V=>`Low PCV (${V.PCV}%) with yellow plasma and red cells that stay clumped after saline means the body is destroying its own red cells (IMHA), not losing blood. Tell the doctor. A blood smear may show spherocytes, and if a transfusion is needed the blood must be cross-matched first.`},
+ {sp:'dog',k:'parvo',ages:['9 wk','11 wk','14 wk','4 mo'],hx:['Unvaccinated puppy with bloody diarrhea and vomiting','Puppy from a free litter, one vaccine, now vomiting and won’t eat'],title:'CBC + SNAP',
+  rows:[['WBC','K/µL',6,17,LBC_RNG(0.8,2.6,1)],['PCV','%',37,55],['GLU','mg/dL',74,143,LBC_RNG(55,72)],['Parvo SNAP','','','','POSITIVE']],
+  a:'Parvo — isolate the puppy',w:['Ate something bad — bland diet at home','Coccidia only','Normal puppy values'],
+  why:V=>`A positive parvo test with a white count of only ${V.WBC}K (normal 6–17K) — parvo wipes out white cells. Move the puppy to isolation, wear gown and gloves, and follow your clinic’s parvo cleaning protocol. Tell the doctor; low sugar is common too.`},
+ {sp:'cat',k:'thyroid',ages:[11,12,13,14,15,17],hx:['Eating everything but losing weight; yowling at night','Vomits often, eats a ton, getting skinny, heart racing'],title:'Senior panel',
+  rows:[['T4','µg/dL',0.8,4.7,LBC_RNG(6,14,1)],['ALT','U/L',12,130,LBC_RNG(150,300)],['BUN','mg/dL',16,36],['CREA','mg/dL',0.8,2.4,null,1],['GLU','mg/dL',71,159]],
+  a:'Possible hyperthyroidism',w:['Diabetes','Kidney disease','Normal aging'],
+  why:V=>`T4 is ${V.T4} (normal 0.8–4.7) — an overactive thyroid. It’s very common in older cats and fits eating a lot but losing weight. Flag it; it’s very treatable (pills, special diet or radioiodine), and the doctor will also watch the kidneys and blood pressure.`},
+ {sp:'dog',k:'cushings',ages:[8,9,10,11,12,13],hx:['Pot belly, thin hair, panting, always hungry, drinking and peeing more','Hair loss on both sides, pot-bellied, drinking a lot'],title:'Chem + urine',
+  rows:[['ALKP','U/L',23,212,LBC_RNG(800,2500)],['ALT','U/L',10,125,LBC_RNG(140,260)],['Cholesterol','mg/dL',110,320,LBC_RNG(380,520)],['GLU','mg/dL',74,143],['Urine SG','',1.015,1.045,LBC_RNG(1.006,1.012,3)]],
+  a:'Possible Cushing’s disease',w:['Liver failure','Diabetes','Normal aging'],
+  why:V=>`Very high ALKP (${V.ALKP}) with high cholesterol and dilute urine (SG ${V['Urine SG']}) in a pot-bellied, panting dog fits Cushing’s — too much cortisol. Flag it; the doctor may run an ACTH stim or low-dose dexamethasone test.`},
+ {sp:'dog',k:'pancreas',ages:[5,6,7,8,9,10],hx:['Got into the holiday ham; now vomiting, belly painful, standing in a “praying” position','Mini schnauzer, vomiting, hunched and painful after eating bacon grease'],title:'Chem + SNAP',
+  rows:[['SNAP cPL','','','','ABNORMAL'],['Lipase','U/L',200,1800,LBC_RNG(3500,9000)],['WBC','K/µL',6,17,LBC_RNG(18,28)],['ALT','U/L',10,125,LBC_RNG(150,280)],['Serum','','','','Lipemic (milky)']],
+  a:'Possible pancreatitis',w:['Upset stomach — send home with food','Parvo','Kidney disease'],
+  why:V=>`An abnormal pancreatic lipase (SNAP cPL) with vomiting and belly pain after fatty food points to pancreatitis. The “praying” stretch is a sign of belly pain. Flag it; these dogs need pain control and fluids, and no fatty treats.`},
+ {sp:'horse',k:'belly',ages:[6,9,12,15,18],hx:['Colic for 5 hours, heart rate 80, not responding to pain meds','Severe colic since last night, rolling, gums turning purple'],title:'Belly tap',fluid:'#9b3b2a',
+  rows:[['Fluid color','','','','Red-brown, cloudy'],['Peritoneal lactate','mmol/L',0,2,LBC_RNG(8,14,1)],['Blood lactate','mmol/L',0.5,2,LBC_RNG(3,5,1)],['Fluid TP','g/dL',0,2.5,LBC_RNG(3,4.5,1)]],
+  a:'The gut is likely dying — tell the doctor now',w:['Normal belly fluid','Gas colic — keep walking him','Blood from the needle — ignore it'],
+  why:V=>`Normal belly fluid is clear and pale yellow. Red-brown, cloudy fluid with belly lactate (${V['Peritoneal lactate']}) higher than blood lactate (${V['Blood lactate']}) means a section of gut is losing its blood supply. Tell the doctor now — this horse needs surgery, and if that’s not an option, the owner may face a euthanasia decision. (Needle blood usually swirls in and can clot; this fluid is evenly colored.)`},
+ {sp:'horse',k:'lipemia',ages:[8,12,15,18],breed:['Mini horse','Donkey','Pony'],hx:B=>[`${B}, off feed for 3 days, quiet and depressed`,`Pregnant ${B.toLowerCase()} not eating, now weak`],title:'Chem',
+  rows:[['Triglycerides','mg/dL',10,90,LBC_RNG(600,2000)],['Serum','','','','Milky white'],['GGT','U/L',5,40,LBC_RNG(60,140)],['GLU','mg/dL',70,115]],
+  a:'Hyperlipemia — urgent, get calories in',w:['Lipemic because he just ate — redraw','Normal for a mini','Gas colic'],
+  why:V=>`Triglycerides of ${V.Triglycerides} (normal under 90) and milky serum in a mini, pony or donkey that’s off feed is hyperlipemia — the body is dumping fat into the blood, and it can be fatal. Tell the doctor; the goal is getting calories in fast (feeding, tubing or IV dextrose).`},
+ {sp:'horse',k:'strangles',ages:[1,2,3,4],hx:['New horse from a sale: fever, thick nasal discharge, swollen glands under the jaw','Fever 104°F, snotty nose, won’t eat, lumps under the jaw'],title:'CBC + inflammation',
+  rows:[['WBC','K/µL',5.5,12.5,LBC_RNG(15,22,1)],['Fibrinogen','mg/dL',100,400,LBC_RNG(600,900)],['SAA','mg/L',0,20,LBC_RNG(800,2500)],['PCV','%',32,48]],
+  a:'Possible strangles — isolate the horse',w:['Allergies','Choke','Everything is normal'],
+  why:V=>`Very high SAA (${V.SAA}) and fibrinogen mean active infection. With fever, snotty nose and swollen glands — especially a new horse — think strangles. It’s very contagious: isolate, separate buckets and gear, wash up between horses. The doctor may swab for a culture or PCR.`},
+ {sp:'cow',k:'milkfever',ages:[4,5,6,7,8],hx:['Calved yesterday, now down and can’t get up; ears cold, S-curve in her neck','Fresh cow down in the pen, wobbly before she went down, cold to touch'],title:'Chem',
+  rows:[['Ca','mg/dL',8.5,10.5,LBC_RNG(3.8,6.2,1)],['Mg','mg/dL',1.8,2.4,null,1],['PHOS','mg/dL',4,7,LBC_RNG(2.2,3.6,1)],['GLU','mg/dL',45,75]],
+  a:'Milk fever (low calcium) — needs calcium fast',w:['Calving injury — leave her alone','Grass tetany (low magnesium)','Normal after calving'],
+  why:V=>`Calcium is ${V.Ca} (normal 8.5–10.5) right after calving — milk fever. Magnesium is normal, so it isn’t grass tetany. Tell the doctor; IV calcium is given slowly while they listen to the heart.`},
+];
+const LB_BAD=[
+ {k:'hemo',note:'Sample note: plasma is pink-red (hemolyzed)',rows:[['K','mmol/L',3.5,5.8,LBC_RNG(6.6,7.8,1)],['PHOS','mg/dL',2.5,6.8,LBC_RNG(7.2,8.6,1)],['BUN','mg/dL',7,27],['CREA','mg/dL',0.5,1.8,null,1]],hx:'Healthy dog, pre-dental bloodwork, tough draw',
+  why:'Hemolyzed means red cells broke open — and red cells are full of potassium, so it leaks out and looks falsely high. This dog is bright and healthy. Don’t panic: redraw with a gentle, clean stick before anyone treats a number.'},
+ {k:'clot',note:'Sample note: small clots in the purple top',rows:[['Platelets','K/µL',175,500,LBC_RNG(40,90)],['WBC','K/µL',6,17],['PCV','%',37,55]],hx:'Healthy dog, wellness CBC',
+  why:'Clots in a purple top use up platelets, so the count reads falsely low. A healthy dog with no bruising — redraw, fill the tube to the line, and gently invert it 8–10 times right away.'},
+ {k:'lip',note:'Sample note: serum is milky (lipemic) — dog ate breakfast',rows:[['Triglycerides','mg/dL',20,150,LBC_RNG(400,800)],['ALT','U/L',10,125,LBC_RNG(140,200)],['TP','g/dL',5.2,8.2,LBC_RNG(8.4,9.2,1)]],hx:'Healthy dog, wellness panel — owner fed him this morning',
+  why:'Fat in the sample (he ate breakfast) can throw off the chemistry machine. Nothing here is an emergency — redraw after a 12-hour fast before anyone reads into these values.'}];
+function lbCase(r){
+  const allow=c=>SMALL()?['dog','cat'].includes(c.sp):EQUINE()?c.sp==='horse':true;
+  if(r()<.18&&!EQUINE()){const B=pick(r,LB_BAD),V={};
+    const tbl=B.rows.map(([n,u,lo,hi,g,d])=>{const bad=typeof g==='function',v=bad?g(r):+(lo+(hi-lo)*(.25+r()*.5)).toFixed(d||(hi-lo<20?1:0));V[n]=v;return `<tr${bad?' style="color:#c0392b"':''}><td>${n}</td><td><b>${v}</b> ${u}${bad?(v<lo?' L':' H'):''}</td><td>${lo}–${hi}</td></tr>`}).join('');
+    const A='Sample problem — redraw before calling it';
+    return{cat:'Reading results',svg:`<div class="chemprint"><div class="chh"><b>Chem / CBC</b><span>Canine</span></div><div style="font:700 12px Nunito,sans-serif;margin:0 0 4px;color:#555">History: ${B.hx}</div><div style="font:800 12px Nunito,sans-serif;margin:0 0 6px;color:#b7791f">${B.note}</div><table><tr><th>Test</th><th>Result</th><th>Normal</th></tr>${tbl}</table></div>`,
+      q:'What’s the best next step?',a:A,ch:shuffle(r,[A,'Emergency — tell the doctor to treat these values','Normal — file the results','Repeat the same sample on the machine']),why:B.why}}
+  const C=pick(r,LB_CASES.filter(allow)),age=pick(r,C.ages),br=C.breed?pick(r,C.breed):null;
+  const hxl=typeof C.hx==='function'?C.hx(br||age):C.hx,hx=pick(r,hxl),V={};
+  const tbl=C.rows.map(([n,u,lo,hi,g,d])=>{let v,flag='';
+    if(typeof g==='string'){v=g;flag=' style="color:#c0392b"'}
+    else if(typeof g==='function'){v=g(r);flag=' style="color:#c0392b"'}
+    else{const span=hi-lo;v=+(lo+span*(.25+r()*.5)).toFixed(d!=null?d:(span<5?1:0))}
+    V[n]=v;const hl=typeof v==='number'&&typeof g==='function'?(v<lo?' L':' H'):'';
+    return `<tr${flag}><td>${n}</td><td><b>${v}</b> ${u}${hl}</td><td>${lo===''?'—':`${lo}–${hi}`}</td></tr>`}).join('');
+  const SP={dog:'Canine',cat:'Feline',horse:'Equine',cow:'Bovine'}[C.sp],ag=typeof age==='number'?`${age} y`:age;
+  const fluid=C.fluid?`<svg viewBox="0 0 120 70" style="width:110px;float:right;margin:-2px 0 4px 8px"><rect x="40" y="6" width="40" height="58" rx="8" fill="#fff" stroke="#999" stroke-width="2"/><rect x="42" y="20" width="36" height="42" rx="6" fill="${C.fluid}" fill-opacity=".85"/><text x="60" y="16" text-anchor="middle" font-size="8" font-family="sans-serif" fill="#555">tap fluid</text></svg>`:'';
+  const svg=`<div class="chemprint"><div class="chh"><b>${C.title}</b><span>${br||SP} · ${ag}</span></div>${fluid}<div style="font:700 12px Nunito,sans-serif;margin:0 0 6px;color:#555">History: ${hx}</div><table style="clear:both"><tr><th>Test</th><th>Result</th><th>Normal</th></tr>${tbl}</table></div>`;
+  return{cat:'Reading results',svg,q:'What could these results point to?',a:C.a,ch:shuffle(r,[C.a,...C.w]),why:C.why(V)}}
 /* ---------- LAB BENCH, part 2: your in-house tests ---------- */
 const INHOUSE=['Small pre-op chem panel','Large chem panel with electrolytes','PT/PTT','SAA','Foal IgG','PCV/TP','Urinalysis','Fecal float','CBC','Lactate','Progesterone'];
 const LB_WHICH=[
@@ -4114,13 +4214,58 @@ function lbChem(r){const big=r()<.6,pool=big?CHEM_DOG:CHEM_DOG.filter(x=>['BUN',
   const nm={BUN:'kidney',CREA:'kidney',GLU:'blood sugar',ALT:'liver',ALKP:'liver',TP:'protein',ALB:'protein',Ca:'calcium',PHOS:'kidney/phosphorus',TBIL:'liver/bilirubin',Na:'electrolyte',K:'electrolyte',Cl:'electrolyte'}[bad[0]];
   return{cat:'Reading results',svg:table,q:'Which value is outside the normal range?',a:bad[0],ch:shuffle(r,[bad[0],...others]),why:`${bad[0]} is ${bv} (normal ${bad[2]}–${bad[3]}) — ${hi?'high':'low'} (${nm}). Flag it for the doctor.${bad[0]==='K'&&hi?' High potassium can affect the heart — tell the doctor right away.':''}`}}
 
+/* Lab Bench: read the pattern — very high glucose, kidney values or liver values */
+const CHEM_PAT={dog:{BUN:[7,27],CREA:[0.5,1.8],PHOS:[2.5,6.8],GLU:[74,143],ALT:[10,125],ALKP:[23,212],TBIL:[0,0.9],TP:[5.2,8.2],ALB:[2.3,4.0]},
+  cat:{BUN:[16,36],CREA:[0.8,2.4],PHOS:[3.1,7.5],GLU:[71,159],ALT:[12,130],ALKP:[14,111],TBIL:[0,0.9],TP:[5.7,8.9],ALB:[2.2,4.0]}};
+const CHEM_UNIT={BUN:'mg/dL',CREA:'mg/dL',PHOS:'mg/dL',GLU:'mg/dL',ALT:'U/L',ALKP:'U/L',TBIL:'mg/dL',TP:'g/dL',ALB:'g/dL'};
+/* horse version: colic lactate, tying up, liver */
+const CHEM_EQ={LAC:['mmol/L',0.5,2.0],CK:['U/L',100,470],AST:['U/L',160,410],GGT:['U/L',5,40],TBIL:['mg/dL',0.5,2.5],BUN:['mg/dL',10,25],CREA:['mg/dL',0.9,2.0],GLU:['mg/dL',70,115],TP:['g/dL',5.6,7.6]};
+function lbPatternHorse(r){const rr=(a,b)=>a+(b-a)*r(),kind=pick(r,['col','col','tie','tie','liv','ok']),bad={},age=pick(r,[4,7,9,12,16,19]);
+  if(kind==='col'){bad.LAC=+rr(6,12).toFixed(1);if(r()<.6)bad.GLU=Math.round(rr(140,210))}
+  if(kind==='tie'){bad.CK=Math.round(rr(8000,60000));bad.AST=Math.round(rr(900,3500))}
+  if(kind==='liv'){bad.GGT=Math.round(rr(150,450));bad.AST=Math.round(rr(600,1200));if(r()<.6)bad.TBIL=+rr(4,8).toFixed(1)}
+  const keys=Object.keys(CHEM_EQ),dec=k=>['LAC','TBIL','CREA','TP'].includes(k),V={};
+  keys.forEach(k=>{if(k in bad){V[k]=bad[k];return}const[,lo,hi]=CHEM_EQ[k],v=lo+(hi-lo)*(.2+r()*.6);V[k]=dec(k)?+v.toFixed(1):Math.round(v)});
+  const hx={col:pick(r,['Colic since this morning — rolling, pawing, not passing manure','Colic for 6 hours, heart rate 72 and climbing, not responding to pain meds']),
+    tie:pick(r,['Stiff, sweating and won’t walk after a hard ride','Cramped up halfway through a workout; urine looks dark brown']),
+    liv:pick(r,['Dull, losing weight, gums look yellow','Off feed and acting strange; pasture has a lot of weeds']),
+    ok:'Pre-purchase exam bloodwork — sound and bright'}[kind];
+  const fmt=n=>n>=10000?n.toLocaleString('en-US'):n;
+  const table=`<div class="chemprint"><div class="chh"><b>Chem panel + lactate</b><span>Equine · ${age} y</span></div><div style="font:700 12px Nunito,sans-serif;margin:0 0 6px;color:#555">History: ${hx}</div><table><tr><th>Test</th><th>Result</th><th>Normal</th></tr>${keys.map(k=>`<tr${k in bad?' style="color:#c0392b"':''}><td>${k==='LAC'?'Lactate':k}</td><td><b>${fmt(V[k])}</b> ${CHEM_EQ[k][0]}${k in bad?' H':''}</td><td>${CHEM_EQ[k][1]}–${CHEM_EQ[k][2]}</td></tr>`).join('')}</table></div>`;
+  const A={col:'Serious colic — may need surgery',tie:'Tying up (muscle damage)',liv:'Possible liver problem',ok:'Everything is normal'};
+  const why={col:`Lactate is ${V.LAC} mmol/L (normal under 2). In a colic, high lactate means the gut and body aren’t getting enough blood flow — a bad sign. Tell the doctor right away: this horse may need referral for surgery, and if that isn’t an option the owner may face a euthanasia decision.${bad.GLU?' The high glucose is likely stress and pain.':''}`,
+    tie:`CK is ${fmt(V.CK)} and AST is ${V.AST} — huge muscle enzymes. That’s tying up (exertional rhabdomyolysis). Don’t make the horse walk more; tell the doctor. Dark brown urine is muscle pigment, which can hurt the kidneys, so fluids may be needed.`,
+    liv:`GGT is ${V.GGT}${bad.TBIL?` and bilirubin is ${V.TBIL} (the yellow gums)`:''} — GGT is the horse liver value. AST is up too, but CK is normal, so it isn’t muscle. That points to a liver problem; flag it for the doctor.`,
+    ok:'Every value is in range, including lactate — nothing to flag.'}[kind];
+  return{cat:'Reading results',svg:table,q:`Horse, ${age} years old. What could these results point to?`,a:A[kind],ch:shuffle(r,Object.values(A)),why}}
+function lbPattern(r){if(EQUINE()||(!SMALL()&&r()<.34))return lbPatternHorse(r);const sp=pick(r,['dog','cat']),R=CHEM_PAT[sp],cat=sp==='cat',age=pick(r,cat?[9,11,12,14,15]:[8,9,10,11,12]);
+  const kind=pick(r,['dia','dia','kid','kid','liv','liv','ok']),bad={},rr=(a,b)=>a+(b-a)*r();
+  if(kind==='dia')bad.GLU=Math.round(cat?rr(420,600):rr(380,560));
+  if(kind==='kid'){bad.BUN=Math.round(rr(75,140));bad.CREA=+rr(cat?4:3.4,cat?9:6.5).toFixed(1);if(r()<.7)bad.PHOS=+rr(9,14).toFixed(1)}
+  if(kind==='liv'){bad.ALT=Math.round(rr(450,950));bad.ALKP=Math.round(cat?rr(250,500):rr(700,1600));if(r()<.5)bad.TBIL=+rr(1.6,4.5).toFixed(1)}
+  const keys=['BUN','CREA','PHOS','GLU','ALT','ALKP','TBIL','TP','ALB'],dec=k=>!['BUN','GLU','ALT','ALKP'].includes(k);
+  const val=k=>k in bad?bad[k]:(()=>{const[lo,hi]=R[k],v=lo+(hi-lo)*(.2+r()*.6);return dec(k)?+v.toFixed(1):Math.round(v)})();
+  const V={};keys.forEach(k=>V[k]=val(k));
+  const hx={dia:pick(r,['Drinking and peeing a lot, eating well but losing weight',cat?'Owner says the water bowl is always empty and the litter box is soaked':'Owner says the water bowl is always empty and he’s having accidents in the house']),
+    kid:pick(r,['Drinking and peeing more, losing weight, vomits now and then','Senior pet, drinking more, eating less, losing weight']),
+    liv:pick(r,['Vomiting and not eating much for a few days',kind==='liv'&&bad.TBIL?'Not eating, and the gums look a little yellow':'Vomiting, quiet, not eating well']),
+    ok:'Senior wellness bloodwork — doing great at home'}[kind];
+  const table=`<div class="chemprint"><div class="chh"><b>Chem panel</b><span>${cat?'Feline':'Canine'} · ${age} y</span></div><div style="font:700 12px Nunito,sans-serif;margin:0 0 6px;color:#555">History: ${hx}</div><table><tr><th>Test</th><th>Result</th><th>Normal</th></tr>${keys.map(k=>`<tr${k in bad?' style="color:#c0392b"':''}><td>${k}</td><td><b>${V[k]}</b> ${CHEM_UNIT[k]}${k in bad?' H':''}</td><td>${R[k][0]}–${R[k][1]}</td></tr>`).join('')}</table></div>`;
+  const A={dia:'Possible diabetes',kid:'Possible kidney disease',liv:'Possible liver problem',ok:'Everything is normal'};
+  const rg=k=>`${R[k][0]}–${R[k][1]}`;
+  const why={dia:`GLU is ${V.GLU} mg/dL (normal ${rg('GLU')}) — very high blood sugar. With drinking and peeing a lot plus weight loss, that fits diabetes. Flag it for the doctor; they may want a urine sample to check for glucose and ketones, or a fructosamine.${cat?' In cats, stress at the clinic can push glucose up too, so the doctor may want to recheck.':''}`,
+    kid:`BUN ${V.BUN} and CREA ${V.CREA} are both high${bad.PHOS?`, and so is phosphorus (${V.PHOS})`:''} — those are the kidney values. That pattern can point to kidney disease (dehydration can raise them too). Flag it; the doctor will likely want a urine specific gravity.`,
+    liv:`ALT ${V.ALT} and ALKP ${V.ALKP} are high${bad.TBIL?`, and bilirubin is ${V.TBIL} — that’s the yellow tinge`:''}. Those are liver values, so this can point to a liver problem. Flag it for the doctor.`,
+    ok:'Every value is inside its normal range — nothing to flag.'}[kind];
+  return{cat:'Reading results',svg:table,q:`${cat?'Cat':'Dog'}, ${age} years old. What could these results point to?`,a:A[kind],ch:shuffle(r,Object.values(A)),why}}
+
 const LB_N=10,LB_LIVES=3;
 let LB=null,lbT=null;
 function lbStop(){clearInterval(lbT);lbT=null}
 function lbHouse(r){const L=CFG.lab||{},inh=L.inhouse||[],lab=L.sendout||'our reference lab',all=LAB_TESTS.map(x=>x[0]);
   if(r()<.25||!inh.length){const labs=['IDEXX','Antech','Zoetis Reference Labs','A state diagnostic lab'],a=lab;return{cat:'Our lab',svg:'',q:'Where do our send-out lab samples go?',a,ch:shuffle(r,[a,...shuffle(r,labs.filter(x=>x!==a)).slice(0,3)]),why:'Our send-outs go to '+lab+'.'}}
   const t=pick(r,all),here=inh.includes(t);return{cat:'Our lab',svg:'',q:`A doctor orders a <b>${soEsc(t)}</b>. Do we run it here?`,a:here?'Yes — we run it in-house':'No — we send it out to '+lab,ch:['Yes — we run it in-house','No — we send it out to '+lab],why:here?t+' runs on our in-house machines.':t+' goes out to '+lab+'.'}}
-function lbMakers(){const la=SMALL()?[]:[lbIgG,lbEmbryo];if(CFG.lab&&(CFG.lab.inhouse||[]).length&&!isCVH())la.push(lbHouse,lbHouse);return myLevel()>=2?[lbFecal,lbFecal,lbSmear,lbSmear,lbUrine,lbEar,lbRefract,lbPCV,lbPCV,lbChem,lbChem,lbWhich,lbTubeQ,lbBlue,...la]:[lbFecal,lbFecal,lbEar,lbRefract,lbPCV,lbPCV,lbChem,lbWhich,lbWhich,lbTubeQ,lbBlue,...la]}
+function lbMakers(){const la=SMALL()?[]:[lbIgG,lbEmbryo];if(!EQUINE())la.push(lbBleed);if(CFG.lab&&(CFG.lab.inhouse||[]).length&&!isCVH())la.push(lbHouse,lbHouse);return myLevel()>=2?[lbFecal,lbFecal,lbSmear,lbSmear,lbUrine,lbEar,lbRefract,lbPCV,lbPCV,lbChem,lbChem,lbPattern,lbPattern,lbCase,lbCase,lbCase,lbWhich,lbTubeQ,lbBlue,...la]:[lbFecal,lbFecal,lbEar,lbRefract,lbPCV,lbPCV,lbChem,lbPattern,lbCase,lbWhich,lbWhich,lbTubeQ,lbBlue,...la]}
 function lbStart(r){lbStop();const mk=lbMakers();LB={r,list:Array.from({length:LB_N},()=>pick(r,mk)(r)),i:0,score:0,lives:LB_LIVES,res:null,done:false,started:false,log:[]};lbDraw()}
 const LB_SECS=20;
 function lbBegin(){LB.started=true;LB.end=Date.now()+LB_SECS*1000;lbDraw();lbStop();lbT=setInterval(()=>{if(!LB||mode!=='lab'||LB.done||LB.res)return;const l=Math.max(0,Math.ceil((LB.end-Date.now())/1000)),e=document.getElementById('lbclock');if(e){e.textContent='⏱ '+l+'s';e.classList.toggle('low',l<=6)}if(l<=0)lbJudge(-1)},250)}
@@ -4145,7 +4290,7 @@ function lbClick(e){if(!LB)return false;const b=e.target.closest('[data-lbj],[da
 function sdRushQ(ev){return r=>({cat:'Shift Rush',q:`${ev.e} <b>${soEsc(ev.t)}</b>. ${soEsc(ev.q)}`,a:ev.a,ch:shuffle(r,[ev.a,...ev.w]),why:ev.why})}
 function sdCaseQ(lv){return r=>{const pool=CFCASES.filter(c=>c.role===['front','assistant','tech'][lv]);const c=pick(r,pool),st=pick(r,c.steps.filter(s=>!s.if)),a=st.o.find(x=>x[1]);
   return{cat:'Case File',q:`${c.pet} <b>${soEsc(c.name)}</b> — ${soEsc(st.n)} ${soEsc(st.q)}`,a:a[0],ch:shuffle(r,st.o.map(x=>x[0])),why:a[4]}}}
-function sdLabQ(r){const S=pick(r,[lbFecal,lbFecal,lbSmear,lbUrine,lbEar,lbRefract,lbPCV,lbChem,lbBlue,lbWhich])(r);return{cat:'Lab Bench',q:S.q,svg:S.svg,a:S.a,ch:S.ch,why:S.why}}
+function sdLabQ(r){const S=pick(r,[lbFecal,lbFecal,lbSmear,lbUrine,lbEar,lbRefract,lbPCV,lbChem,lbPattern,lbCase,lbBlue,lbWhich])(r);return{cat:'Lab Bench',q:S.q,svg:S.svg,a:S.a,ch:S.ch,why:S.why}}
 function sdGens(lv){const role=['front','assistant','tech'][lv],p=PATHS.find(x=>x.lv===lv),g=[];
   for(const m of (p?p.mods:[]))g.push(m[1]);
   const evs=RUSH_EV[role].filter(e=>!(e.la&&SMALL())),rq=r=>sdRushQ(pick(r,evs))(r);g.push(rq,rq,rq);
