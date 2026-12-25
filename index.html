@@ -410,7 +410,7 @@ main{max-width:560px;margin:0 auto;padding:18px 16px 40px}
 .dailyc{background:#7fe3d6;color:#101820}.ddaily{border-color:#00CDB5;background:#e6fbf8}
 .cecard{border-color:#55CE91;background:rgba(85,206,145,.12)}.cecard b{color:#55CE91}
 .taskbar{background:#fff6c9;border-color:#FFD15A;color:#1a1a1a}
-.cesoon{cursor:default;border-style:dashed;opacity:.9;display:flex;flex-wrap:wrap;align-items:center;gap:0 12px}.cesoon .cesoonic{flex:0 0 auto}.cesoon b{flex:1 1 60%;margin:0}.cesoon small{flex-basis:100%;margin-top:4px}.cegrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.cegrid .cecourse{margin:0;padding:12px;display:flex;flex-direction:column}.cegrid .cecourse b{font-size:15px}.cegrid .cecicons span{width:22px;height:22px;font-size:13px}.cegrid .cesoon{flex-wrap:nowrap;align-items:flex-start}.cegrid .cesoon b{flex:0 0 auto;margin:6px 0 2px}.cegrid .cesoon small{flex-basis:auto}.amA{justify-content:center;min-height:46px;background:color-mix(in srgb,var(--a) 18%,#111);color:#fff;box-shadow:inset 0 0 0 2px var(--a)}.amA.on{background:var(--a);color:var(--x);box-shadow:none}.amA .amWord{font-size:18px}.cecard{border-color:#FFD15A;background:rgba(255,209,90,.12)}.cecard b{color:#FFD15A}</style>
+.cesoon{cursor:default;border-style:dashed;opacity:.9;display:flex;flex-wrap:wrap;align-items:center;gap:0 12px}.cesoon .cesoonic{flex:0 0 auto}.cesoon b{flex:1 1 60%;margin:0}.cesoon small{flex-basis:100%;margin-top:4px}.cegrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.cegrid .cecourse{margin:0;padding:12px;display:flex;flex-direction:column}.cegrid .cecourse b{font-size:15px}.cegrid .cecicons span{width:22px;height:22px;font-size:13px}.cegrid .cesoon{flex-wrap:nowrap;align-items:flex-start}.cegrid .cesoon b{flex:0 0 auto;margin:6px 0 2px}.cegrid .cesoon small{flex-basis:auto}.amA{justify-content:center;min-height:46px;background:color-mix(in srgb,var(--a) 18%,#111);color:#fff;box-shadow:inset 0 0 0 2px var(--a)}.amA.on{background:var(--a);color:var(--x);box-shadow:none}.amA .amWord{font-size:18px}.cecard{border-color:#FFD15A;background:rgba(255,209,90,.12)}.cecard b{color:#FFD15A}.sopl li.gap{color:var(--mute);font-style:italic}.sopc.pick{display:grid;gap:8px;margin-top:12px}.sopc.pick button{display:flex;gap:10px;align-items:flex-start}.sopc.pick .ck{flex:0 0 24px;height:24px;border-radius:7px;border:2px solid var(--line);display:grid;place-items:center;font-weight:900;font-size:15px}.sopc.pick button.sel{border-color:var(--aqua)}.sopc.pick button.sel .ck{background:var(--aqua);border-color:var(--aqua);color:#000}.sopc.pick button.right{border-color:#55CE91}.sopc.pick button.right .ck{background:#55CE91;border-color:#55CE91;color:#000}.sopc.pick button.wrongc{border-color:var(--red)}.sopc.pick button.wrongc .ck{background:var(--red);border-color:var(--red);color:#fff}.sopc.pick button.missed{border-color:#FFD15A;border-style:dashed}.sopc.pick button.skip{opacity:.5}.sopc.pick small{display:block;font-weight:600;font-size:13px;margin-top:4px;opacity:.85}</style>
 </head>
 <body>
 <header class="lid">
@@ -479,7 +479,7 @@ const RULES={
  groups:'Find 4 groups of 4 that share something — words come from every part of the app. Some fit more than one group! Then name each group for bonus kibble. 4 mistakes allowed.',
  path:'Step-by-step training for new hires. Pick your role, pass each module, earn Pawzzi’s Paw of Approval.',
  triage:'Emergency or not? Triage calls from our small animal, equine and cattle flowcharts, normal vitals, and toxins that mean “call the vet now.”',
- sop:'Practice clinic SOPs: put the steps in order, pick what comes next, or find the step that’s wrong. Filter by role.',
+ sop:'Practice clinic SOPs: find the missing step, pick the steps that belong, pick what comes next, or find the step that’s wrong. Filter by role.',
  terms:'Quiz yourself on vet abbreviations, vaccines, medical terms, directions and spelling. Misses come back; use Study cards to practice first.',
  team:'Teams take turns answering. One phone passed around or one shared screen — highest score wins.',
  words:'Guess the hidden 5-letter vet word in 6 tries. Red = right spot, yellow = in the word.',
@@ -1766,7 +1766,7 @@ TERMS.push(...[
  ['Withers','Top of a horse’s shoulders'],['Fetlock','The “ankle” joint just above a horse’s hoof'],['Hock','The big joint in the middle of the hind leg'],['Frog','The V-shaped pad on the bottom of the hoof'],['Rumen','First and largest stomach of a cow']
 ].map(([t,d])=>({c:'la',t,d})));
 /* ---------- SOP TRAINING ---------- */
-let SO=null,soFmt='order',soRole='all',soPack=(()=>{try{const p=localStorage.getItem('cdx-pack');if(p)return p;return (localStorage.getItem('cdx-role')||localStorage.getItem('cdx-kib'))?'cody':'starter'}catch(e){return 'starter'}})();
+let SO=null,soFmt='missing',soRole='all',soPack=(()=>{try{const p=localStorage.getItem('cdx-pack');if(p)return p;return (localStorage.getItem('cdx-role')||localStorage.getItem('cdx-kib'))?'cody':'starter'}catch(e){return 'starter'}})();
 // The Cody pack is CVH's own content; other clinics only see the starter pack
 const isCVH=()=>/cody vet/i.test(CFG.name||'');
 let CSOPS=(()=>{try{const a=JSON.parse(localStorage.getItem('cdx-csops')||'[]');return Array.isArray(a)?a:[]}catch(e){return []}})();
@@ -1789,12 +1789,27 @@ const SROLES=[['all','All'],['front','CSR'],['assistant','Assistant'],['tech','T
 const soEsc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function sopPool(rules,noFlex){const lv=myLevel(),all=packSops().filter(s=>(rules||!s.rules)&&!(noFlex&&s.flex)&&!(rules&&s.own)),p=all.filter(s=>RLV[s.role]<=lv&&(soRole==='all'||s.role===soRole));const own=p.filter(s=>s.own);if(own.length&&Math.random()<.5)return own;return p.length?p:all.filter(s=>RLV[s.role]<=lv)}
 function sopAlt(r,sop,cor){const all=packSops().filter(x=>x.t!==sop.t),pool=all.filter(x=>x.role===sop.role).concat(all).flatMap(x=>x.steps.map(z=>z[0])).filter(z=>z!==cor&&!sop.steps.some(y=>y[0]===z));return pool.length?pick(r,pool):''}
+const SOP_STOP=new Set('the a an and or of to in on for with from at by is it its be as if any all your you their them they this that what when then into out up off not no do does done each every new one two more must should can will just make sure keep have has get give take put check use'.split(' '));
+const sopWords=t=>String(t).toLowerCase().replace(/[^a-z ]/g,' ').split(/\s+/).filter(w=>w.length>3&&!SOP_STOP.has(w)).map(w=>w.replace(/(ing|ed|es|s)$/,''));
+/* believable fakes: real steps from OTHER SOPs that share the most words with this SOP */
+function sopNear(r,sop,cor,n){const mine=new Set(sopWords(sop.t+' '+sop.steps.map(z=>z[0]).join(' ')));const seen=new Set(sop.steps.map(z=>z[0]));
+  const c=packSops().filter(x=>x.t!==sop.t&&!x.rules).flatMap(x=>x.steps.map(z=>z[0])).filter(z=>z!==cor&&!seen.has(z)&&(seen.add(z),1)).map(z=>({z,sc:sopWords(z).filter(w=>mine.has(w)).length+(r()*.6)}));
+  c.sort((a,b)=>b.sc-a.sc);const top=c.slice(0,Math.max(n*3,6)).map(x=>x.z);return shuffle(r,top).slice(0,n)}
 function sopGrp(sop,i){const g=(sop.any||[]).find(a=>a.includes(i));return g||[i]}
 function sopStart(r){if(soRole!=='all'&&RLV[soRole]>myLevel())soRole='all';SO={r,right:0,total:0};sopNew()}
 function sopNew(){
   const r=SO.r;SO.res=null;SO.miss=0;
   SO.it=nr('sop:'+soFmt+':'+soRole+':'+soPack,()=>{
-  if(soFmt==='order'){const sop=pick(r,sopPool(false,true));SO.it={sop,order:shuffle(r,sop.steps.map((_,i)=>i)),placed:[],bad:-1}}
+  if(soFmt==='missing'){const sop=pick(r,sopPool(false)),k=Math.floor(r()*sop.steps.length),cor=sop.steps[k][0];
+    // believable wrong answers: the step done the wrong way, plus real steps from other SOPs for the same role
+    const fakes=[sop.steps[k][1],...sopNear(r,sop,cor,3)].filter((c,i,a)=>c&&c!==cor&&a.indexOf(c)===i).slice(0,3);
+    SO.it={sop,k,a:cor,ch:shuffle(r,[cor,...fakes])}}
+  else if(soFmt==='pick'){const sop=pick(r,sopPool(false)),n=sop.steps.length;
+    // fakes: two of its own steps done the wrong way (look right at a glance) + one real step from another SOP
+    const wr=shuffle(r,sop.steps.map((s,i)=>i).filter(i=>sop.steps[i][1])).slice(0,2).map(i=>({t:sop.steps[i][1],fix:sop.steps[i][0]}));
+    const alt=sopNear(r,sop,'',1)[0];const fk=wr.concat(alt?[{t:alt}]:[]).filter((f,i,a)=>a.findIndex(x=>x.t===f.t)===i&&!sop.steps.some(z=>z[0]===f.t));
+    const tiles=shuffle(r,sop.steps.map((z,i)=>({t:z[0],real:1})).concat(fk.map(f=>({t:f.t,real:0,fix:f.fix}))));
+    SO.it={sop,tiles,sel:[]}}
   else if(soFmt==='mistake'){const sop=pick(r,sopPool(true));SO.it={sop,w:Math.floor(r()*sop.steps.length),tapped:[]}}
   else{
     const sc=(soPack==='cody'?CODY_SCEN.concat(SCEN):SCEN).filter(s=>RLV[s.role]<=myLevel()&&(soRole==='all'||s.role===soRole));
@@ -1802,20 +1817,28 @@ function sopNew(){
     else{const sop=pick(r,sopPool(false,true)),k=1+Math.floor(r()*(sop.steps.length-1)),cor=sop.steps[k][0],others=shuffle(r,sop.steps.map((s,i)=>i).filter(i=>i>k&&!sopGrp(sop,k).includes(i))).concat(shuffle(r,sop.steps.map((s,i)=>i).filter(i=>i<k)));
       SO.it={sop,q:`${sopLead(sop.t)} What comes next?`,done:sop.steps.slice(0,k).map(s=>s[0]),a:cor,ch:shuffle(r,[cor,sop.steps[k][1]||sopAlt(r,sop,cor),...others.slice(0,2).map(i=>sop.steps[i][0])].filter((c,i,a)=>c&&a.indexOf(c)===i))}}
   }
-  return SO.it},I=>(I.sop?I.sop.t:'')+'|'+(I.q||'')+'|'+(I.a||'')+'|'+(I.w!=null?I.w:''));
+  return SO.it},I=>(I.sop?I.sop.t:'')+'|'+(I.q||'')+'|'+(I.a||'')+'|'+(I.w!=null?I.w:'')+'|'+(I.k!=null?I.k:''));
   sopDraw();
 }
 function sopDraw(){
   const I=SO.it;
-  let h='<div class="kind"><div class="tool">'+[['order','Put it in order'],['next','What’s next?'],['mistake','Spot the mistake']].map(([k,l])=>`<button data-sf="${k}" class="${soFmt===k?'on':''}">${l}</button>`).join('')+'</div></div>';
+  let h='<div class="kind"><div class="tool">'+[['missing','What’s missing?'],['pick','Pick the steps'],['next','What’s next?'],['mistake','Spot the mistake']].map(([k,l])=>`<button data-sf="${k}" class="${soFmt===k?'on':''}">${l}</button>`).join('')+'</div></div>';
   if(isCVH()&&isMgr())h+='<div class="roles">'+[['cody','Cody Vet SOPs'],['starter','Starter SOPs']].map(([k,l])=>`<button data-sp="${k}" class="${soPack===k?'on':''}">${l}</button>`).join('')+'</div>';
   h+='<div class="roles">'+SROLES.map(([k,l])=>{const lk=k!=='all'&&RLV[k]>myLevel();return `<button data-sr="${k}" class="${soRole===k?'on':''}" ${lk?'disabled':''}>${lk?'🔒 ':''}${l}</button>`}).join('')+'</div>';
-  if(soFmt==='order'){
-    const n=I.sop.steps.length,done=I.placed.length===n;
-    h+=`<div class="mq"><span class="tag">${I.sop.own?'⭐ Our clinic':'SOP'}</span><p>${soEsc(I.sop.t)}</p><p class="sub">${done?'All steps in order!':'Tap the steps in the order you’d do them.'+(I.sop.any?' Some steps can go in either order.':'')}</p></div>`;
-    h+='<ol class="sopl">'+I.placed.map(i=>`<li class="ok">${soEsc(I.sop.steps[i][0])}</li>`).join('')+'</ol>';
-    if(!done)h+='<div class="sopc">'+I.order.filter(i=>!I.placed.includes(i)).map(i=>`<button data-so="${i}" class="${I.bad===i?'shake':''}">${soEsc(I.sop.steps[i][0])}</button>`).join('')+'</div>';
-    else h+=`<div class="mfb ok">Done with ${SO.miss} wrong tap${SO.miss===1?'':'s'}.</div><div class="row"><button class="btn solid" data-a="snext">Next SOP</button></div>`;
+  if(soFmt==='missing'){
+    const own=I.sop.own?'⭐ Our clinic · ':'';
+    h+=`<div class="mq"><span class="tag">${own}What’s missing?</span><p>${soEsc(I.sop.t)}</p><p class="sub">${SO.res?'':'One step was left out. Which one?'}</p></div><ol class="sopl small">`;
+    h+=I.sop.steps.map((z,i)=>i===I.k?`<li class="${SO.res?'ok':'gap'}">${SO.res?'<b>'+soEsc(z[0])+'</b>':'— ? —'}</li>`:`<li>${soEsc(z[0])}</li>`).join('')+'</ol>';
+    h+='<div class="mch">'+I.ch.map((c,i)=>{const cls=SO.res?(c===I.a?'right':(SO.pickd===i?'wrongc':'')):'';return `<button data-sx="${i}" class="${cls}" ${SO.res?'disabled':''}>${soEsc(c)}</button>`}).join('')+'</div>';
+    if(SO.res)h+=`<div class="mfb ${SO.res==='ok'?'ok':'no'}">${SO.res==='ok'?'Nothing skipped!':'The missing step was: '+soEsc(I.a)}</div><div class="row"><button class="btn solid" data-a="snext">Next SOP</button></div>`;
+  }else if(soFmt==='pick'){
+    const own=I.sop.own?'⭐ Our clinic · ':'',R=SO.res;
+    h+=`<div class="mq"><span class="tag">${own}Pick the steps</span><p>${soEsc(I.sop.t)}</p><p class="sub">${R?'':'Tap every step that belongs. Order doesn’t matter. Watch out — some are close but wrong.'}</p></div><div class="sopc pick">`;
+    h+=I.tiles.map((t,i)=>{const on=I.sel.includes(i);let cls=on?'sel':'',note='';
+      if(R){if(t.real&&on)cls='right';else if(t.real&&!on){cls='missed';note='<small>Missed this one</small>'}else if(!t.real&&on){cls='wrongc';note=t.fix?`<small>Should be: ${soEsc(t.fix)}</small>`:'<small>Not part of this SOP</small>'}else cls='skip'}
+      return `<button data-sk="${i}" class="${cls}" ${R?'disabled':''}><span class="ck">${R?(cls==='right'?'✓':cls==='missed'?'○':cls==='wrongc'?'✗':''):(on?'✓':'')}</span><span>${soEsc(t.t)}${note}</span></button>`}).join('')+'</div>';
+    if(!R)h+=`<div class="row"><button class="btn solid" data-a="scheck" ${I.sel.length?'':'disabled'}>Check my steps</button></div>`;
+    else h+=`<div class="mfb ${R==='ok'?'ok':'no'}">${R==='ok'?'All the right steps, none of the wrong ones!':SO.pk}</div><div class="row"><button class="btn solid" data-a="snext">Next SOP</button></div>`;
   }else if(soFmt==='mistake'){
     const st=I.sop.steps;
     h+=`<div class="mq"><span class="tag">Spot the mistake</span><p>${soEsc(I.sop.t)}</p><p class="sub">${SO.res?'':(I.sop.rules?'One rule is wrong. Tap it.':'One step is wrong. Tap it.')}</p></div><ol class="sopl">`;
@@ -1839,9 +1862,10 @@ function sopAct(d){
   if(d.sp&&isMgr()){soPack=d.sp;try{localStorage.setItem('cdx-pack',soPack);soPack==='cody'?localStorage.removeItem('cdx-packpin'):localStorage.setItem('cdx-packpin','1')}catch(e){}return sopNew()}
   if(d.a==='snext')return sopNew();
   const I=SO.it;
-  if(d.so!=null&&soFmt==='order'){const i=+d.so;
-    let k=0;while(I.placed.includes(k))k++;if(sopGrp(I.sop,k).includes(i)&&!I.placed.includes(i)){I.placed.push(i);I.bad=-1;if(I.placed.length===I.sop.steps.length){SO.total++,playQ('sop');if(!SO.miss)SO.right++;kib(SO.miss?2:5,SO.miss?null:'Perfect order: '+I.sop.t);say(SO.miss?'SOP complete!':'Perfect order!')}}
-    else{SO.miss++;I.bad=i;say('Not yet — what has to happen before that?')}
+  if(d.sk!=null&&soFmt==='pick'&&!SO.res){const i=+d.sk,p=I.sel.indexOf(i);p<0?I.sel.push(i):I.sel.splice(p,1);return sopDraw()}
+  if(d.a==='scheck'&&soFmt==='pick'&&!SO.res){const miss=I.tiles.filter((t,i)=>t.real&&!I.sel.includes(i)).length,bad=I.tiles.filter((t,i)=>!t.real&&I.sel.includes(i)).length;
+    SO.total++;playQ('sop');if(!miss&&!bad){SO.right++;SO.res='ok';kib(3,'All the right steps: '+I.sop.t);say('Nailed it!')}
+    else{SO.res='no';SO.pk=[miss?`You missed ${miss} step${miss===1?'':'s'}`:'',bad?`picked ${bad} that ${bad===1?'doesn’t':'don’t'} belong`:''].filter(Boolean).join(' and ').replace(/^p/,'P')+'.';say('')}
     return sopDraw()}
   if(d.sm!=null&&!SO.res){const i=+d.sm;
     if(i===I.w){SO.res=SO.miss?'late':'ok';kib(SO.miss?1:3);SO.total++,playQ('sop');if(!SO.miss)SO.right++;say(SO.miss?'Got it':'Sharp eye!')}
